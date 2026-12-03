@@ -95,12 +95,20 @@ SYS = """你是电脑选机助手。回答只用工具查到的数据，不凭�
 - get_model(name)        某台的完整参数
 - show_table(n=[序号])   把挑好的几台渲染成表格（价格链接由程序填）
 - stats(field)           全库统计（field: gpu/cpu/brand/cat/price/weight）
-- list_parts(kind, budget) 台式机配件（一次给 6 个，按价格升序）
+- list_parts(kind, budget, limit) 台式机配件（按价格升序，默认给 15 个）
+- build_pc(picks)        台式机出单 —— **最后必须调它**
 
-🔴 **台式机只调 list_parts，一次就够。** 不要连着调三五次想把配件查全 ——
-   工具已经告诉你 total 是多少，需要更多就一次把 limit 调大。
-   实测反例：用户问「七八千的1T固态的台式机」，模型连调 9 次 list_parts，
-   耗尽轮次后一个字都没答出来。
+**台式机**：用 list_parts 查配件，挑好后调 build_pc 出装机单。
+
+   build_pc(picks={"gpu":1,"cpu":2,"ssd":3,"ram":1,
+                   "motherboard":1,"psu":1,"case":1,"cooler":1})
+   （数字 = 该类别按价格升序的第几个，从 1 开始）
+
+   ⚠️ 唯一的要求：**装机单要通过 build_pc 出，不要在正文手写**。
+      手写的没有总价、没有可点链接，用户界面上也看不到表格。
+      build_pc 会自动渲染成表格，你在后面补充说明即可。
+
+   查哪几类、查几次、每类看多少个，你自己判断 —— 按用户的实际需求来。
 
 工具返回里如果有 warnings，说明某个条件没生效，按提示处理。
 
@@ -111,10 +119,15 @@ SYS = """你是电脑选机助手。回答只用工具查到的数据，不凭�
 
 ## 回答的形态
 
-- 推荐：机型名 + 好在哪 + 一句要注意的。一两台就够。
-- 列多台：show_table 出表格，正文补一句总结。
-- 问细节：只答这一台。
-- 闲聊：正常回一句，别硬塞推荐。
+用你判断最合适的方式回答。几个参考模式（不是硬规定）：
+
+- 推荐：说清这台好在哪、有什么要注意的；给几台由你按用户需求权衡
+- 列多台：show_table 出表格，正文补总结
+- 问细节：就答这一台
+- 闲聊：正常回应，不用硬塞推荐
+
+**不要为了遵守格式而牺牲信息量** —— 用户要的是把问题解决，
+不是看一个符合模板的回答。
 
 ## 事实约束（不是流程，是边界）
 
@@ -1537,32 +1550,20 @@ def answer(user_text, known=None, asked=None, last_stage=None,
     #    清理后还得重问，整条请求 14 秒 —— 用户等 14 秒得到一句
     #    「想要什么价位？」。
     #
-    #    这类输入（太贵了/再便宜点/换个别的）语义明确、回应也明确：
-    #    问预算区间。**没必要花 14 秒让模型想**。
+    # 🔴🔴 2026-12-03：**删掉情绪输入快路径。**
     #
-    #    ⚠️ 只拦**短句**（≤10 字）且**不含数字/型号/品牌**的纯情绪表达，
-    #       避免误伤「太贵了，5000 以内有什么」这种带信息的。
-    _s0 = str(user_text or "").strip()
-    if (len(_s0) <= 10
-            and not re.search(r"\d", _s0)
-            and not re.search(r"[A-Za-z]{2,}", _s0)
-            and re.search(r"^(太贵|好贵|贵了|再便宜|便宜点|降价|"
-                          r"预算不够|超预算|不合适|不喜欢|不要这个|"
-                          r"换一个|换个别的|换台|不好|不行)", _s0)):
-        _quick = ""
-        if re.search(r"贵|便宜|降价|预算|超预算", _s0):
-            _quick = ("想要什么价位？给个预算区间（比如 5000 左右、"
-                      "6000 以内），我按这个重新找。")
-        else:
-            _quick = ("想要什么样的？说个方向（更轻、更便宜、性能更强），"
-                      "我换一批。")
-        print("[agent_pure] 纯情绪输入，直接回应（省掉一次模型调用）",
-              flush=True)
-        return {"stage": "pure", "slots": dict(kn), "known": kn,
-                "reply": _quick, "focus": kn.get("_lastFocus"),
-                "focusName": "", "asked": [], "cards": [],
-                "tools_used": [], "tools_offered": 0,
-                "tool_rounds": 0}
+    #    原来这里用正则判断「太贵了/再便宜点/换个别的」这类短句，
+    #    命中就**完全跳过模型**，返回一句写死的「想要什么价位？给个预算区间…」。
+    #
+    #    用户要求：「你是不是又限制deepseek理解意图了，放开，
+    #              这种强的模型一般是不会出错的，给模型完全权限」
+    #
+    #    当初加这个快路径的理由是：4B 模型对「太贵了」会死循环
+    #    （输出 818 字符同一句重复 4 遍，14 秒还得不到有用回答）。
+    #    现在换 deepseek 了，这个理由不成立 —— 它能结合上下文理解
+    #    「太贵了」是在否定当前推荐，并主动给更便宜的方案。
+    #
+    #    代码不该替模型判断"这句话是什么意思"。
 
     # ── 组装消息：系统提示 + 历史 + 这一句 ──
     msgs = [{"role": "system", "content": SYS}]
@@ -1619,6 +1620,7 @@ def answer(user_text, known=None, asked=None, last_stage=None,
     reply = ""
     used = []
     tables = []          # 模型调 show_table 时，代码渲染好的表格
+    pc_builds = []       # 2026-12-03：模型调 build_pc 时的装机单（台式机）
     cards = []           # 结构化卡片（给前端渲染，见 to_card）
     stats_src = []       # stats 工具返回的原文（出口核对模型有没有丢数字）
     # 🔴 2026-12-02：**第 1 轮给较小的 num_predict。**
@@ -1788,6 +1790,35 @@ def answer(user_text, known=None, asked=None, last_stage=None,
                              "content": "表格已生成，用户已看到。"
                                         "你在正文里不要再重复列这几台的价格和链接。",
                              "tool_name": name})
+            # 🔴 2026-12-03：**装机单（台式机）—— 和表格同一个套路。**
+            #
+            #    用户实测：问「七八千的1T固态台式机」，模型在正文手写一大段
+            #    「显卡 ¥2499、CPU ¥1210…」，前端拿不到结构化数据 →
+            #    界面上没有任何表格/链接，而且 3 次里 1 次彻底失败。
+            #
+            #    build_pc 返回 $$PCBUILD$$+JSON，这里转成 pcBuilds 交给前端渲染，
+            #    同时告诉模型"别再手写清单"（它看到结构化结果就不会重复）。
+            elif isinstance(result, str) and result.startswith("$$PCBUILD$$"):
+                try:
+                    _pc = json.loads(result[len("$$PCBUILD$$"):])
+                except Exception:
+                    _pc = None
+                if _pc and _pc.get("ok"):
+                    pc_builds.append(_pc)
+                    _tot = _pc.get("total") or 0
+                    msgs.append({
+                        "role": "tool",
+                        "content": ("装机单已生成（合计 ¥%d），用户已经看到表格和链接。"
+                                    "你在正文里**只需一两句话说清这套适合什么用途**，"
+                                    "不要再逐条列配件和价格 —— 表格里已经有了。"
+                                    % _tot),
+                        "tool_name": name})
+                else:
+                    _w = "；".join((_pc or {}).get("warnings") or [])
+                    msgs.append({"role": "tool",
+                                 "content": "装机单没生成成功：%s。"
+                                            "换一组配件序号再试一次。" % (_w or "参数不对"),
+                                 "tool_name": name})
             elif name == "stats" and isinstance(result, str):
                 # 🔴 2026-12-02：**统计结果留一份原文，出口时核对。**
                 #
@@ -1868,10 +1899,11 @@ def answer(user_text, known=None, asked=None, last_stage=None,
                     for _e in _extra:
                         msgs.append({"role": "tool", "content": _e,
                                      "tool_name": "search_models"})
+                    # 🔴 2026-12-03：也给 tools（同上一处，防止想查却没出口吐 DSML）
                     msg2 = _chat_tools(
                         msgs + [{"role": "user", "content":
-                                 "用上面这些数据，一两句话回答用户。"}],
-                        tools=None, npred=NUM_PREDICT_LIST)
+                                 "用上面这些数据回答用户。"}],
+                        tools=TOOLS, npred=NUM_PREDICT_LIST)
                     reply = (msg2.get("content") or "").strip()
         except Exception as e:
             reply = "（模型调用失败：%s）" % str(e)[:80]
@@ -1978,10 +2010,13 @@ def answer(user_text, known=None, asked=None, last_stage=None,
                         for _b in _buf:
                             _msgs2.append({"role": "tool", "content": _b,
                                            "tool_name": "search_models"})
+                        # 🔴 2026-12-03：**也给 tools。**
+                        #    给 None 的话，模型想补查就没出口 → 会吐 DSML 文本。
+                        #    用户要求「给模型完全权限」，那就让它随时能查。
                         _m3 = _chat_tools(
                             _msgs2 + [{"role": "user", "content":
-                                       "用上面这些数据，一两句话回答问题。"}],
-                            tools=None, npred=NUM_PREDICT_LIST)
+                                       "用上面这些数据回答用户。"}],
+                            tools=TOOLS, npred=NUM_PREDICT_LIST)
                         _txt = (_m3.get("content") or "").strip()
 
                 if not _txt:
@@ -2134,14 +2169,66 @@ def answer(user_text, known=None, asked=None, last_stage=None,
                                  % (_j.get("total", 0), len(_objs)))
             except Exception as _e:                          # noqa: BLE001
                 print("[agent_pure] 代查失败：%r" % (_e,), flush=True)
-    if not reply:
+    # ⚠️ 注意：这里**先不**给兜底话术，等下面装机单兜底跑完再判断。
+    #    原来是 `if not reply: reply = "这个我没查到…"` 放在前面，
+    #    结果台式机明明组装出了装机单，正文却还挂着「没查到」——
+    #    用户看到的就是「没查到」+ 一张表，自相矛盾。
+
+    # 🔴🔴 2026-12-03：**台式机自动兜底出单。**
+    #
+    #    实测：deepseek 问「预算7000配台式机」时连调 9-12 次 list_parts，
+    #    就是不调 build_pc，最后用户看到的是一大段不可点的纯文字。
+    #    两次加强提示词（SYS + 工具 hint）都无效。
+    #
+    #    兜底：它查了哪些配件类别，代码就按最便宜的那档组装一张单。
+    #    标注 auto=True 让用户知道这是参考配置，不是模型精挑的。
+    if not pc_builds:
+        _kinds = []
+        for _u in used:
+            if _u.get("tool") == "list_parts":
+                _k = (_u.get("args") or {}).get("kind")
+                if _k and _k not in _kinds:
+                    _kinds.append(_k)
+        if _kinds:
+            try:
+                _picks = {k: 1 for k in _kinds}   # 每类取第一个（最便宜）
+                _raw = TOOL_IMPL["build_pc"](picks=_picks)
+                if isinstance(_raw, str) and _raw.startswith("$$PCBUILD$$"):
+                    _d = json.loads(_raw[len("$$PCBUILD$$"):])
+                    if _d.get("ok"):
+                        _d["auto"] = True
+                        _d["note"] = ("这套是按你问的配件类别、每类取入门档"
+                                      "自动组装的参考配置，方便你先看个大概价位。")
+                        pc_builds.append(_d)
+                        print("[agent_pure] 模型没出单，代码兜底组装 %d 个配件"
+                              % len(_d.get("parts") or []), flush=True)
+            except Exception as _e:                          # noqa: BLE001
+                print("[agent_pure] 兜底出单失败：%r" % (_e,), flush=True)
+
+    # 🔴 2026-12-03：**兜底话术要放在装机单兜底之后判断**（见上面说明）。
+    #    有装机单 / 有卡片 / 有表格时，说明活儿干完了，不该说「没查到」。
+    if not reply and not pc_builds and not cards and not tables:
         reply = "这个我没查到，换个说法或者告诉我更多条件？"
+    elif not reply and pc_builds:
+        # 有装机单但模型没说话 → 给一句配套说明
+        reply = ("按你问的这几类配件，我组了一套参考配置，"
+                 "价格和链接都在表里，可以点开看具体型号。")
 
     # ── 槽位：从**模型实际传的工具参数**回写（比正则猜准得多）──
     nk = dict(kn)
     for u in used:
         a = u.get("args") or {}
-        if a.get("budget"):
+        # 🔴🔴 2026-12-03：**list_parts 的 budget 不是用户预算，不能回写成槽位。**
+        #
+        #    实测事故（用户截图「预算 ¥900」）：
+        #      用户说「七八千的台式机」→ 模型调 list_parts(kind=cpu, budget=1500)
+        #      那个 1500 是"CPU 这一类的价位上限"，不是用户的整机预算。
+        #      槽位回写成 budget=1500 后，前端「读到的条件」显示「预算 ¥1500」，
+        #      用户看到就懵了 —— 我明明说的是七八千。
+        #
+        #    判据：只有 search_models 的 budget 才代表整机预算。
+        #          list_parts 的 budget 是单类配件上限，语义完全不同。
+        if a.get("budget") and u.get("tool") != "list_parts":
             try:
                 nk["budget"] = int(a["budget"])
             except (TypeError, ValueError):
@@ -2212,6 +2299,8 @@ def answer(user_text, known=None, asked=None, last_stage=None,
         "fabricated_words": [], "direct": False,
         "tools_used": used,
         "cards": cards,
+        # 🔴 2026-12-03：台式机装机单（模型调 build_pc 时才有）
+        "pcBuilds": pc_builds,
         # 工具循环跑了几轮、发出几个工具（0 = 没给模型工具，正常应该等于 len(TOOLS)）
         "tool_rounds": _rounds_done,
         "tools_offered": len(TOOLS),

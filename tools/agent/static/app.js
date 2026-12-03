@@ -789,6 +789,52 @@ function ansCard(a){
      用户反馈「表格在手机上太挤、五列挤成一坨」。
      markdown 表格列宽是死的，卡片能自适应。
    ────────────────────────────────────────────────────────── */
+/* ── 台式机装机单（2026-12-03）─────────────────────────────────────
+   用户实测：「台式机推荐没渲染输出吗」—— 之前模型在正文手写一大段
+   「显卡 ¥2499、CPU ¥1210…」，前端拿不到结构化数据，界面上既没有
+   表格也没有可点链接，等于把结构化能力白扔了。
+
+   后端 build_pc 现在返回 pcBuilds: [{parts:[{label,name,price,url}],
+   total, warnings}]，这里渲染成商品清单式的表。
+   ────────────────────────────────────────────────────────────────── */
+function pcBuildsHTML(builds){
+  if(!builds || !builds.length) return '';
+  var out = '';
+  builds.forEach(function(b, gi){
+    var parts = b.parts || [];
+    var total = b.total || 0;
+
+    out += '<div class="pc-build">';
+    out += '<div class="pcb-hd">'
+         + '<b>装机清单</b>'
+         + '<span class="pcb-total">合计 <em>¥' + money(total) + '</em></span>'
+         + '</div>';
+
+    out += '<table class="pcb-tb">';
+    out += '<thead><tr><th>配件</th><th>型号</th><th class="num">价格</th></tr></thead><tbody>';
+    parts.forEach(function(p){
+      var nm = esc(p.name || '');
+      // 有链接就做成可点（链接由后端从库里取，不是编的）
+      var nameHtml = p.url
+        ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + nm + '</a>'
+        : nm;
+      out += '<tr>'
+           + '<td class="pcb-k">' + esc(p.label || '') + '</td>'
+           + '<td class="pcb-n">' + nameHtml + '</td>'
+           + '<td class="num">¥' + money(p.price) + '</td>'
+           + '</tr>';
+    });
+    out += '</tbody></table>';
+
+    // 缺项提醒（后端给的，不是前端猜的）
+    if((b.warnings || []).length){
+      out += '<div class="pcb-warn">' + (b.warnings || []).map(esc).join('；') + '</div>';
+    }
+    out += '</div>';
+  });
+  return out;
+}
+
 function cardsHTML(cards){
   if(!cards || !cards.length) return '';
   var out = '<div class="mcards">';
@@ -1005,6 +1051,18 @@ function render(d){
     if(stage==='followup'&&(d.outside||[]).length){
       h+='<div class="warnbar">提到了库里没有的机型：'+esc(d.outside.join('、'))+'，没有拿别的机器顶替。</div>';
     }
+
+  } else if(d.pcBuilds && d.pcBuilds.length){
+    /* 🔴 2026-12-03：台式机装机单（build_pc 生成）。
+       用户实测：「台式机推荐没渲染输出吗」—— 之前模型在正文手写一大段，
+       前端拿不到结构化数据，界面上没有表格也没有链接。
+       现在后端返回 parts[]+total，这里渲染成表。 */
+    h = pcBuildsHTML(d.pcBuilds);
+    var prose2 = parseReply(d.reply || '');
+    if(prose2 && prose2.html && !/^\s*\|/.test(String(d.reply||'').trim())){
+      h += '<div class=cards-prose>' + prose2.html + '</div>';
+    }
+    h += chipBox('接着问','',['换一套便宜点的','显卡再强一点','这套能玩什么'],d.slots,d.asked);
 
   } else if(d.cards && d.cards.length){
     /* 🔴 2026-12-02：**pure 版走卡片渲染，不再解析 markdown 表格。**

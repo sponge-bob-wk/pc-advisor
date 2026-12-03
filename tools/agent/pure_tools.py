@@ -149,6 +149,17 @@ TOOLS = [
                             "description": "true 时表格带好处/短板两列"},
         }}}},
     {"type": "function", "function": {
+        "name": "build_pc",
+        "description": ("把挑好的配件组装成装机单（价格/链接由代码填，你不写数字）。"
+                        "台式机场景的最后一步必须调它，否则用户看不到表格。"
+                        "**不要自己在正文里手写装机单** —— 手写的没有总价和链接。"),
+        "parameters": {"type": "object", "properties": {
+            "picks": {"type": "object",
+                      "description": ("{配件类别: 第几个}，序号按价格升序从 1 开始。"
+                                      "如 {\"gpu\": 1, \"cpu\": 2, \"ssd\": 3}"),
+                      "additionalProperties": {"type": "integer"}},
+        }, "required": ["picks"]}}},
+    {"type": "function", "function": {
         "name": "list_parts",
         "description": ("列出台式机配件。一次只返回 6 个（按价格从低到高），"
                           "带总数方便判断。**不要为了『查全』反复调用** —— "
@@ -846,6 +857,99 @@ def t_stats(field, keyword=None):
     return "不支持的统计字段：%s（可用：brand/cat/gpu/cpu/price/weight）" % field
 
 
+def t_build_pc(picks):
+    """把挑好的配件组装成装机单（结构化）。
+
+    🔴 2026-12-03 新增：台式机路径缺"出单"工具。
+
+       原来只有 list_parts（列配件），模型得自己在正文手写一段话，
+       前端拿不到结构化数据 → cards=0，界面上就是一大段纯文字，
+       没有表格、没有链接、没有总价。实测 3 次里 1 次还完全失败。
+
+       这里对应笔记本的 show_table：模型只输出「哪类选第几个」，
+       代码取真实数据、算总价、渲染成结构化清单。
+
+    picks 形如：
+      {"gpu": 1, "cpu": 2, "ssd": 3, "ram": 1, "motherboard": 1,
+       "psu": 1, "case": 1, "cooler": 1}
+
+      · 键是配件类别（同 list_parts 的 kind）
+      · 值是**该类别按价格升序的第几个**（1 起）
+      · 没选到的类别可以不传
+    """
+    if not isinstance(picks, dict) or not picks:
+        return json.dumps({
+            "ok": False,
+            "warnings": ["picks 要是 {类别: 序号} 的对象"],
+        }, ensure_ascii=False)
+
+    # 类别 → 中文名
+    LABEL = {"cpu": "CPU", "gpu": "显卡", "ram": "内存", "ssd": "固态",
+             "storage": "硬盘", "motherboard": "主板", "psu": "电源",
+             "case": "机箱", "cooler": "散热"}
+    # 装机单展示顺序（主机箱电源散热放最后）
+    ORDER = ["cpu", "gpu", "motherboard", "ram", "ssd",
+             "cooler", "psu", "case"]
+
+    rows = []
+    total = 0
+    warnings = []
+    for kind in ORDER:
+        if kind not in picks:
+            continue
+        try:
+            idx = int(picks[kind])
+        except (TypeError, ValueError):
+            warnings.append("%s 的序号「%s」不是数字，已跳过"
+                            % (LABEL.get(kind, kind), picks[kind]))
+            continue
+        if idx < 1:
+            warnings.append("%s 的序号要从 1 开始" % LABEL.get(kind, kind))
+            continue
+        items, _lab = AP.lookup_parts(kind, None)
+        if not items:
+            warnings.append("库里没有「%s」的配件" % LABEL.get(kind, kind))
+            continue
+        items = sorted(items, key=lambda x: x.get("price") or 9e9)
+        if idx > len(items):
+            warnings.append("%s 只有 %d 个，第 %d 个不存在"
+                            % (LABEL.get(kind, kind), len(items), idx))
+            continue
+        it = items[idx - 1]
+        pr = it.get("price") or 0
+        total += pr
+        rows.append({
+            "kind": kind,
+            "label": LABEL.get(kind, kind),
+            "name": (it.get("name") or "")[:48],
+            "price": pr,
+            "url": it.get("url") or "",
+        })
+
+    if not rows:
+        return json.dumps({
+            "ok": False, "parts": [], "total": 0,
+            "warnings": warnings or ["一个配件都没选到"],
+        }, ensure_ascii=False)
+
+    # 提醒该选没选的
+    MUST = ["cpu", "gpu", "motherboard", "ram", "ssd", "psu", "case"]
+    missing = [LABEL[k] for k in MUST if k not in picks]
+    if missing:
+        warnings.append("还差这几样没配：" + "、".join(missing))
+
+    out = {
+        "ok": True,
+        "parts": rows,
+        "total": total,
+        "count": len(rows),
+        "warnings": warnings,
+        "hint": ("装机单已生成，用户能看到表格。正文不要再逐条列价格，"
+                 "一两句话说清这套适合什么用途即可。"),
+    }
+    return "$$PCBUILD$$" + json.dumps(out, ensure_ascii=False)
+
+
 def t_list_parts(kind, budget=None, limit=6):
     """列配件。
 
@@ -889,7 +993,10 @@ def t_list_parts(kind, budget=None, limit=6):
     # 按价格排序（便宜的在前，模型好挑）
     items = sorted(items, key=lambda x: x.get("price") or 9e9)
 
-    n = max(1, min(int(limit or 6), 20))
+    # 🔴 2026-12-03：默认从 6 放宽到 15（用户要求给模型完全权限）。
+    #    原来默认 6 是为了防模型面对几十个选项收敛不了，但那是 4B 的问题；
+    #    deepseek 能自己决定看多少个。上限仍保留 40（防刷屏）。
+    n = max(1, min(int(limit or 15), 40))
     shown = items[:n]
 
     rows = []
@@ -908,7 +1015,8 @@ def t_list_parts(kind, budget=None, limit=6):
         "total_all": total_all,       # 全量数量
         "shown": len(rows),
         "items": rows,
-        "hint": "挑配件时用序号；价格已从低到高排序",
+        "hint": ("挑好后**立刻调 build_pc 出单**，不要再查下一类。"
+                 "形如 build_pc(picks={'gpu':5})。序号就是上面的 n。"),
     }
     if budget:
         out["budget"] = budget
@@ -1013,6 +1121,7 @@ TOOL_IMPL = {
     "get_model": t_get_model,
     "stats": t_stats,
     "list_parts": t_list_parts,
+    "build_pc": t_build_pc,      # 2026-12-03：台式机出单
     "show_table": t_show_table,
 }
 

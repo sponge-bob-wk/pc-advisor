@@ -1617,3 +1617,69 @@ summary::marker{content:""}
   .cover-stats b{font-size:22px}
   .cover-eyebrow{margin-bottom:18px}
 }
+/* ══════════════════════════════════════════════════════════════════
+   台式机装机单（2026-12-03）
+   ──────────────────────────────────────────────────────────────────
+   用户实测：「台式机推荐没渲染输出吗」—— 之前只有纯文字。
+   这里给 build_pc 的结果一套商品清单式样式。
+   ══════════════════════════════════════════════════════════════════ */
+.pc-build{
+  border:2px solid var(--line-soft);
+  border-radius:var(--radius);
+  padding:14px 16px;
+  background:var(--surface);
+  margin:2px 0 10px;
+}
+.pcb-hd{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;
+  padding-bottom:9px;margin-bottom:9px;
+  border-bottom:1px solid var(--line-soft);
+}
+.pcb-hd b{font-size:14px;color:var(--ink)}
+.pcb-total{font-size:12.5px;color:var(--ink3)}
+.pcb-total em{
+  font-style:normal;font-size:19px;font-weight:800;
+  color:var(--price);font-variant-numeric:tabular-nums;
+  margin-left:4px;
+}
+
+.pcb-tb{width:100%;border-collapse:collapse;font-size:12.5px}
+.pcb-tb th{
+  text-align:left;font-weight:700;color:var(--ink3);
+  font-size:11.5px;padding:0 6px 6px;
+  border-bottom:1px solid var(--line2);
+}
+.pcb-tb th.num,.pcb-tb td.num{text-align:right}
+.pcb-tb td{
+  padding:7px 6px;
+  border-bottom:1px solid var(--line2);
+  color:var(--ink2);vertical-align:top;
+}
+.pcb-tb tr:last-child td{border-bottom:none}
+.pcb-tb .pcb-k{
+  white-space:nowrap;color:var(--ink3);font-size:12px;
+  width:1%;padding-right:12px;
+}
+.pcb-tb .pcb-n a{
+  color:var(--accent);text-decoration:none;
+}
+.pcb-tb .pcb-n a:hover{text-decoration:underline}
+.pcb-tb td.num{
+  font-variant-numeric:tabular-nums;font-weight:600;
+  color:var(--ink);white-space:nowrap;
+}
+
+.pcb-warn{
+  margin-top:9px;padding:7px 9px;
+  background:var(--warn-bg);border-radius:6px;
+  font-size:11px;line-height:1.55;color:var(--warn);
+}
+
+/* 窄屏：配件名换行，价格贴着右侧 */
+@media (max-width:640px){
+  .pc-build{padding:11px 12px}
+  .pcb-tb{font-size:11.5px}
+  .pcb-tb td{padding:6px 4px}
+  .pcb-tb .pcb-k{padding-right:8px;font-size:11px}
+}
