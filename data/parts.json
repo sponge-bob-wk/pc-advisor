@@ -1204,7 +1204,9 @@
     "onSaleNote": "有电商链接",
     "capGB": 16,
     "capSrc": "title",
-    "sticks": 2
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index1403967.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿叛逆者Renegade 32GB(16G*2) DDR5 6000 灯条RGB白",
@@ -1242,7 +1244,9 @@
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
     "capGB": 8,
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1109479.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "芝奇皇家戟 EXPO版  DDR5 6000 32GB（2×16GB）银色AMD EXPO",
@@ -1267,7 +1271,9 @@
     "onSale": "unconfirmed",
     "onSaleNote": "无经销商无电商价",
     "capGB": 16,
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1708969.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金百达银爵 32GB（2×16GB）DDR5 6000",
@@ -1292,7 +1298,9 @@
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
     "capGB": 16,
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1327689.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿FURY Beast 32GB DDR5 6000",
@@ -1330,7 +1338,9 @@
     "onSale": "unconfirmed",
     "onSaleNote": "无经销商无电商价",
     "capGB": 32,
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1984003.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿FURY Beast 32GB（2×16GB）DDR5 6000（KF560C40BBK2-32）支持",
@@ -1410,7 +1420,9 @@
     "onSale": "unconfirmed",
     "onSaleNote": "无经销商无电商价",
     "capGB": 32,
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index2116894.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿FURY Beast 16GB DDR5 6000（KF560C40BB-16）支持",
@@ -1434,7 +1446,9 @@
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
     "capGB": 16,
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1270269.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "光威天策系列 DDR5 4800 16GB",
@@ -1472,7 +1486,9 @@
     "onSaleNote": "有电商链接",
     "capGB": 16,
     "capSrc": "title",
-    "sticks": 2
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index1270273.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "佰维DW100 时空行者 DDR5 6000 C28 48GB（2×24GB）白色RGB灯条",
@@ -1484,7 +1500,9 @@
     "onSaleNote": "无经销商无电商价",
     "capGB": 48,
     "capSrc": "title",
-    "sticks": 2
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index2133089.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金百达银爵 32GB（2×16GB）DDR4 3600",
@@ -1509,7 +1527,9 @@
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
     "capGB": 8,
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1383143.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "芝奇幻锋戟 32GB（2×16GB）DDR5 6000流线美学",
@@ -1573,7 +1593,9 @@
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
     "capGB": 16,
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1336582.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "海盗船统治者铂金 RGB 128GB（8×16GB）DDR4 3200",
@@ -1651,7 +1673,9 @@
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
     "capGB": 8,
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index2171392.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿FURY Beast 16GB DDR5 6000 白色款",
@@ -1675,7 +1699,9 @@
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
     "capGB": 16,
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1275790.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿4GB DDR3 1600",
@@ -1686,7 +1712,9 @@
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
     "capGB": 4,
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1137181.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "七彩虹16GB DDR4 3200 8GB",
@@ -1711,7 +1739,9 @@
     "onSaleNote": "有电商链接",
     "capGB": 32,
     "capSrc": "title",
-    "sticks": 2
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index1382784.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "芝奇皇家戟 DDR5 6400 64GB（2×32GB）银色电镀镜面",
@@ -1749,7 +1779,9 @@
     "onSale": "unconfirmed",
     "onSaleNote": "无经销商无电商价",
     "capGB": 32,
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index2181481.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "芝奇皇家戟 DDR5 7200 32GB（2×16GB）金色电镀镜面",
@@ -2588,7 +2620,9 @@
     "modular": "模组电源",
     "psuType": "台式机电源",
     "onSale": "unconfirmed",
-    "onSaleNote": "无经销商无电商价"
+    "onSaleNote": "无经销商无电商价",
+    "buyUrl": "https://detail.zol.com.cn/power/index1342457.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "海韵FOCUS GX-850",
@@ -2599,7 +2633,9 @@
     "modular": "全模组电源",
     "psuType": "台式机电源",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/power/index1379628.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "长城G7 GW-ATX750BL14cm睡眠级风扇",
@@ -2649,7 +2685,9 @@
     "modular": "全模组电源",
     "psuType": "台式机电源",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/power/index1379618.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "航嘉GX850全模组金牌全",
@@ -2672,7 +2710,9 @@
     "modular": "全模组化",
     "psuType": "台式机电源",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/power/index2170269.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "鑫谷全模750",
@@ -2684,7 +2724,9 @@
     "specConflict": true,
     "nameHint": 750,
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/power/index1265387.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "鑫谷GM850W冰山版80PLUS金牌认证",
@@ -2695,7 +2737,9 @@
     "modular": "全模组电源",
     "psuType": "台式机电源",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/power/index1397008.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "鑫谷GM650W",
@@ -2719,7 +2763,9 @@
     "modular": "全模组化",
     "psuType": "台式机电源",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/power/index2170268.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "海韵FOCUS v5 GX 850W白金认证",
@@ -2730,7 +2776,9 @@
     "modular": "全模组化",
     "psuType": "台式机电源",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/power/index2164677.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "海盗船AX1600i钛金全模组",
@@ -2741,7 +2789,9 @@
     "modular": "模组电源",
     "psuType": "台式机电源，游戏电源",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/power/index1229188.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "利民TR-KG750-WATX3.1金牌电源",
@@ -2842,7 +2892,9 @@
     "modular": "非模组电源",
     "psuType": "台式机电源",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/power/index363405.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "航嘉WD500K",
@@ -2905,7 +2957,9 @@
     "modular": "全模组电源",
     "psuType": "台式机电源",
     "onSale": "unconfirmed",
-    "onSaleNote": "无经销商无电商价"
+    "onSaleNote": "无经销商无电商价",
+    "buyUrl": "https://detail.zol.com.cn/power/index1823231.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "航嘉WD850K全模组",
@@ -2942,7 +2996,9 @@
     "modular": "全模组化",
     "psuType": "台式机电源",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/power/index1913327.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "海韵SPX750",
@@ -2994,7 +3050,9 @@
     "modular": "全模组电源",
     "psuType": "台式机电源",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/power/index1348130.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "航嘉WD650K",
@@ -3005,7 +3063,9 @@
     "modular": "非模组电源",
     "psuType": "台式机电源",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/power/index1319776.shtml",
+    "buyUrlKind": "zol"
    }
   ]
  },
@@ -3091,7 +3151,9 @@
     "url": "https://detail.zol.com.cn/case/index2150533.shtml",
     "caseType": "台式机箱（中塔）",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index2150533.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "先马趣造2桌面小机箱",
@@ -3119,7 +3181,9 @@
     "url": "https://detail.zol.com.cn/case/index1389602.shtml",
     "caseType": "台式机箱（mini）",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index1389602.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Phanteks追风者P500APH-EC500ATG,追风者侧透水",
@@ -3127,7 +3191,9 @@
     "url": "https://detail.zol.com.cn/case/index1358420.shtml",
     "caseType": "台式机箱",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index1358420.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "微星MPG VIXTA 300R AIRFLOW PZ35mm背部理线",
@@ -3135,7 +3201,9 @@
     "url": "https://detail.zol.com.cn/case/index2180704.shtml",
     "caseType": "台式机箱（中塔）",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index2180704.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "华硕海王星 标准高效散热",
@@ -3251,7 +3319,9 @@
     "url": "https://detail.zol.com.cn/case/index1313096.shtml",
     "caseType": "台式机箱（mini）",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index1313096.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金河田预见 海景房 Mini1 plus支持M",
@@ -3259,7 +3329,9 @@
     "url": "https://detail.zol.com.cn/case/index1948579.shtml",
     "caseType": "MINI机箱",
     "onSale": "unconfirmed",
-    "onSaleNote": "无经销商无电商价"
+    "onSaleNote": "无经销商无电商价",
+    "buyUrl": "https://detail.zol.com.cn/case/index1948579.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "动力火车未知玩家X100 USB3.0版ITX手提",
@@ -3317,7 +3389,9 @@
     "url": "https://detail.zol.com.cn/case/index1099796.shtml",
     "caseType": "游戏机箱",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index1099796.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "酷冷至尊HAF II 500低风阻设计",
@@ -3365,7 +3439,9 @@
     "url": "https://detail.zol.com.cn/case/index1373371.shtml",
     "caseType": "台式机箱（全塔）",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index1373371.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "微星MPG VIXTA 300R AIRFLOW PZ W35mm背部理线",
@@ -3383,7 +3459,9 @@
     "url": "https://detail.zol.com.cn/case/index2136119.shtml",
     "caseType": "MINI机箱",
     "onSale": "unconfirmed",
-    "onSaleNote": "无经销商无电商价"
+    "onSaleNote": "无经销商无电商价",
+    "buyUrl": "https://detail.zol.com.cn/case/index2136119.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "玩嘉孤勇者",
@@ -3411,7 +3489,9 @@
     "url": "https://detail.zol.com.cn/case/index2157711.shtml",
     "caseType": "台式机箱（中塔）",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index2157711.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "酷冷至尊MB520",
@@ -3419,7 +3499,9 @@
     "url": "https://detail.zol.com.cn/case/index1277799.shtml",
     "caseType": "台式机箱（中塔）",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index1277799.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "航嘉GS500C",
@@ -3427,7 +3509,9 @@
     "url": "https://detail.zol.com.cn/case/index1235067.shtml",
     "caseType": "台式机箱（中塔）",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index1235067.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "ICE（玩嘉）绝尘玩家支持M",
@@ -3455,7 +3539,9 @@
     "url": "https://detail.zol.com.cn/case/index1389598.shtml",
     "caseType": "台式机箱",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index1389598.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "联力包豪斯-O11",
@@ -3463,7 +3549,9 @@
     "url": "https://detail.zol.com.cn/case/index1277230.shtml",
     "caseType": "台式机箱（全塔）",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index1277230.shtml",
+    "buyUrlKind": "zol"
    }
   ]
  },
@@ -3562,7 +3650,9 @@
     "form": "m.2接口(nvme协议)",
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2168764.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "三星850 EVO SATA III（1TB）",
@@ -3652,7 +3742,9 @@
     "form": "m.2接口(nvme协议)",
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2167443.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "三星860 EVO SATA III（250GB）",
@@ -3661,7 +3753,9 @@
     "capGB": 250,
     "form": "SATA3（6Gbps）",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1207057.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "西部数据SN3000（500GB）",
@@ -3946,7 +4040,9 @@
     "capGB": 256,
     "form": "M.2 PCIe接口",
     "onSale": "unconfirmed",
-    "onSaleNote": "无经销商无电商价"
+    "onSaleNote": "无经销商无电商价",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1408388.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "海力士BC711（512GB）",
@@ -4014,7 +4110,9 @@
     "form": "M.2 PCIe接口",
     "onSale": "unconfirmed",
     "onSaleNote": "无经销商无电商价",
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1994803.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "长城GW3500（512GB）",
@@ -4136,7 +4234,9 @@
     "capGB": 960,
     "form": "SATA6.0Gbps",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1410573.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "闪迪X400（128GB）",
@@ -4168,7 +4268,9 @@
     "form": "M.2 PCIe接口",
     "onSale": "unconfirmed",
     "onSaleNote": "无经销商无电商价",
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2149739.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "三星970 EVO NVMe M.2（250GB）",
@@ -4188,7 +4290,9 @@
     "capGB": 128,
     "form": "M.2 SATA接口（NGFF）",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1238681.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "影驰战将（60GB）",
@@ -4197,7 +4301,9 @@
     "capGB": 60,
     "form": "SATA3（6Gbps）",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index362303.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "希捷酷鱼 SATA SSD（256MB）",
@@ -4218,7 +4324,9 @@
     "form": "SATA3（6Gbps）",
     "onSale": "unconfirmed",
     "onSaleNote": "无经销商无电商价",
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2115133.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿NV2 512GB",
@@ -4238,7 +4346,9 @@
     "onSale": "unconfirmed",
     "onSaleNote": "无经销商无电商价",
     "capGB": 4096,
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1977728.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "长城GW7000 1TB",
@@ -4248,7 +4358,9 @@
     "form": "M.2 PCIe接口",
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1977726.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "铨兴C201 4TB",
@@ -4258,7 +4370,9 @@
     "form": "SATA3（6Gbps）",
     "onSale": "unconfirmed",
     "onSaleNote": "无经销商无电商价",
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1975460.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "梵想S790C 2TB",
@@ -4314,7 +4428,9 @@
     "capGB": 512,
     "form": "SATA3（6Gbps）",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1975457.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "西部数据GREEN SATA M.2 2280（240GB）",
@@ -4323,7 +4439,9 @@
     "capGB": 240,
     "form": "M.2 SATA接口",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1225824.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "朗科朗盛LN7000（1TB）",
@@ -4380,7 +4498,9 @@
     "form": "M.2 PCIe接口",
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1384340.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Intel 660P M.2 2280（1TB）",
@@ -4401,7 +4521,9 @@
     "capGB": 512,
     "form": "M.2 SATA接口（NGFF）",
     "onSale": "confirmed",
-    "onSaleNote": "有电商链接"
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1238677.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "爱国者S500T（512GB）",
@@ -4422,7 +4544,9 @@
     "form": "SATA3（6Gbps）",
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2136643.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "海力士BC501 2242双通道（256GB）",
@@ -4465,7 +4589,9 @@
     "form": "SATA3（6Gbps）",
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
-    "capSrc": "title"
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2123673.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Acer RE100（1TB）",
