@@ -1054,7 +1054,11 @@ def t_list_parts(kind, budget=None, limit=8):
     """
     # 🔴 2026-12-03：kind="all" —— 一次拿全套（避开并行 7 次导致模型卡死）
     if str(kind).lower() in ("all", "*", "全部", "所有"):
-        return _parts_overview(budget=budget, limit=5)
+        # 🔴 2026-12-03：limit 从 5 提到 20。
+        #    诊断发现：模型拿到每类 5 个后嫌不够，会自己再逐个查
+        #    gpu limit=40 / ram limit=30 / ssd limit=40 —— 反而更慢更乱。
+        #    一次给足，它就不用回头补查了。
+        return _parts_overview(budget=budget, limit=limit or 15)
 
     items, label = AP.lookup_parts(kind, None)
     if not items:

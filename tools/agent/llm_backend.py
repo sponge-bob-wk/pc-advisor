@@ -117,6 +117,61 @@ def _args_to_obj(args):
     return {}
 
 
+def _msgs_to_openai(msgs):
+    """把内部的 Ollama 消息格式投影成 OpenAI/百炼格式。
+
+    🔴🔴 2026-12-03：**这是台式机路径不稳的真正根因。**
+
+       内部一律用 Ollama 格式（tool_name / arguments 是对象），
+       但百炼走 OpenAI 协议（tool_call_id / arguments 是 JSON 字符串）。
+       之前 _call_bailian 把 msgs 原样发过去，导致：
+
+         · tool 消息缺 tool_call_id → 服务端认不出这是哪次调用的结果
+         · assistant.tool_calls 的 arguments 是 dict → 结构不合法
+
+       症状：模型一轮轮调 list_parts，却始终"看不到"之前的查询结果，
+       于是继续查，几轮后返回空（content='' tool_calls=[]）。
+
+       修法：发请求前投影一次，内部代码完全不用动。
+    """
+    out = []
+    for m in (msgs or []):
+        role = m.get("role")
+        if role == "tool":
+            # Ollama: {"role":"tool","content":...,"tool_name":"x"}
+            # OpenAI: {"role":"tool","content":...,"tool_call_id":"call_x"}
+            out.append({
+                "role": "tool",
+                "content": m.get("content") or "",
+                "tool_call_id": m.get("tool_call_id") or m.get("tool_name") or "call_0",
+            })
+            continue
+        if role == "assistant" and m.get("tool_calls"):
+            tcs = []
+            for c in m["tool_calls"]:
+                fn = c.get("function") or {}
+                nm = fn.get("name") or ""
+                if not nm:
+                    continue
+                args = fn.get("arguments")
+                if not isinstance(args, str):
+                    args = json.dumps(args or {}, ensure_ascii=False)
+                tcs.append({
+                    "id": c.get("id") or ("call_%d" % len(tcs)),
+                    "type": "function",
+                    "function": {"name": nm, "arguments": args},
+                })
+            out.append({
+                "role": "assistant",
+                "content": m.get("content") or "",
+                "tool_calls": tcs,
+            })
+            continue
+        # 其他消息：只留 role + content，丢掉 Ollama 专有字段
+        out.append({"role": role, "content": m.get("content") or ""})
+    return out
+
+
 def _normalize_tool_calls(tcs):
     """把任意后端的 tool_calls 转成 Ollama 结构。
 
@@ -170,7 +225,8 @@ def _call_bailian(msgs, tools, npred):
 
     body = {
         "model": BAILIAN_MODEL,
-        "messages": msgs,
+        # 🔴 投影成 OpenAI 格式（tool_call_id / arguments 字符串）
+        "messages": _msgs_to_openai(msgs),
         "stream": False,
         "temperature": 0,
         "max_tokens": npred,

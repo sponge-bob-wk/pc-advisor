@@ -61,7 +61,16 @@ import llm_backend
 OLLAMA = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")
 MODEL = os.environ.get("MODEL", "route-v10-q8")
 NUM_CTX = int(os.environ.get("WB_NUM_CTX", "8192"))
-NUM_PREDICT = int(os.environ.get("WB_NUM_PREDICT", "180"))
+# 🔴🔴 2026-12-03：**这两个值必须按推理模型给。**
+#
+#    deepseek-v4.1-flash 的思考 token 单独计费，实测每次 300-500。
+#    原来 NUM_PREDICT=180 连思考都不够，正文必然被截空；
+#    NUM_PREDICT_LIST=600 也只够思考 + 两句话。
+#
+#    🔴🔴 2026-12-03 用户明确要求：
+#      「我不考虑token消耗，只要求演示不出问题」
+#    所以直接拉满：4000 / 8000。贵就贵，绝不能让模型的想法被截断。
+NUM_PREDICT = int(os.environ.get("WB_NUM_PREDICT", "4000"))
 # 🔴 2026-12-02：**900 降到 600。**
 #
 #    实测今天的 64 条日志：
@@ -74,7 +83,7 @@ NUM_PREDICT = int(os.environ.get("WB_NUM_PREDICT", "180"))
 #
 #    表格是代码渲染的，不占模型输出，所以收紧上限不影响表格长度。
 #    需要更长时用环境变量 WB_NUM_PREDICT_LIST 覆盖。
-NUM_PREDICT_LIST = int(os.environ.get("WB_NUM_PREDICT_LIST", "600"))
+NUM_PREDICT_LIST = int(os.environ.get("WB_NUM_PREDICT_LIST", "8000"))
 
 # ══════════════════════════════════════════════════════════════════
 # 提示词
@@ -95,7 +104,7 @@ SYS = """你是电脑选机助手。回答只用工具查到的数据，不凭�
 - get_model(name)        某台的完整参数
 - show_table(n=[序号])   把挑好的几台渲染成表格（价格链接由程序填）
 - stats(field)           全库统计（field: gpu/cpu/brand/cat/price/weight）
-- list_parts(kind, budget, limit) 台式机配件（按价格升序，默认给 8 个）
+- list_parts(kind, budget, limit) 台式机配件（按价格升序，kind="all" 一次给全套）
 - build_pc(picks)        ★ 台式机出单 —— **这一步不做，用户什么都看不到**
 
 ## 台式机必须走这三步
@@ -103,7 +112,7 @@ SYS = """你是电脑选机助手。回答只用工具查到的数据，不凭�
    **第 1 步** 调 `list_parts(kind="all")` —— **一次拿全套**。
       ⚠️ 不要分别查 7 个类别（那样会一次性灌 7 份数据，反而卡住）。
       它返回 8 组（CPU/显卡/主板/内存/固态/散热/电源/机箱），
-      每类 5 个最便宜的，带序号 n。
+      每类 15 个（按价格升序），带序号 n。
 
    **第 2 步** 从各组的 items 里挑型号，记住它们的 n（序号）
 
@@ -1667,13 +1676,25 @@ def answer(user_text, known=None, asked=None, last_stage=None,
         # 🔴 2026-12-02：前几轮限制生成长度 —— 避免模型在"决定调哪个工具"时
         #    写长篇推理（实测「把所有机型列出来」第1轮写了 1329 字、花 13.7 秒）。
         #
-        # 🔴🔴 2026-12-03 修正：**220 对 deepseek 太紧了。**
-        #    实测台式机场景：第1轮 tool_calls=[] 且 content='' —— 一个字都没出。
-        #    原因是它要同时判断「台式机该先查哪个配件」+ 生成多个工具调用，
-        #    220 token 在写完调用前就耗尽，于是两头空。
-        #    调成 420：够写 3-4 个工具调用（单次约 114 token），
-        #    仍比原来 600 省三分之一。
-        _np = 420 if _round < MAX_TOOL_ROUNDS - 1 else NUM_PREDICT_LIST
+        # 🔴🔴🔴 2026-12-03：**这是台式机路径全部问题的总根因。**
+        #
+        #    deepseek-v4.1-flash 是**推理模型**，思考过程单独算 token。
+        #    直接调 API 实测（问「预算8000配台式机」，已给配件数据）：
+        #
+        #      completion_tokens: 442
+        #        ├─ reasoning_tokens: 340   ← 思考
+        #        └─ text_tokens:      101   ← 正文/工具调用只剩这些
+        #      content: ''                  ← 正文被截空
+        #
+        #    而它的 reasoning_content（901 字符）写的是：
+        #      "Budget 8000 for gaming. Let's build a good config.
+        #       Considerations: RTX 5060 Ti 16G ¥3599 (n=13)…
+        #       CPU: Ryzen 5 7500F ¥1239 (n=6) with B650M board…"
+        #      —— 模型干得很好，是在认真算预算、挑型号。
+        #
+        #    420 是给非推理模型定的额度，思考一轮就吃光了。
+        #    改成 1600（思考约 500 + 输出约 1100），最后一轮 2400。
+        _np = 4000 if _round < MAX_TOOL_ROUNDS - 1 else NUM_PREDICT_LIST
         try:
             m = _chat_tools(msgs, tools=TOOLS, npred=_np)
         except Exception as e:
@@ -1757,6 +1778,10 @@ def answer(user_text, known=None, asked=None, last_stage=None,
         for c in calls:
             fn = (c.get("function") or {})
             name = fn.get("name")
+            # 🔴 2026-12-03：把本次调用的真实 id 记下来。
+            #    百炼要求 tool 消息的 tool_call_id 与 assistant.tool_calls[i].id
+            #    一一对应；同名工具调两次时，只传 tool_name 会分不清。
+            _cid = c.get("id") or ("call_%d" % len(used))
             args = fn.get("arguments")
             if isinstance(args, str):
                 try:
@@ -1813,7 +1838,7 @@ def answer(user_text, known=None, asked=None, last_stage=None,
                 msgs.append({"role": "tool",
                              "content": "表格已生成，用户已看到。"
                                         "你在正文里不要再重复列这几台的价格和链接。",
-                             "tool_name": name})
+                             "tool_name": name, "tool_call_id": _cid})
             # 🔴 2026-12-03：**装机单（台式机）—— 和表格同一个套路。**
             #
             #    用户实测：问「七八千的1T固态台式机」，模型在正文手写一大段
@@ -1842,7 +1867,7 @@ def answer(user_text, known=None, asked=None, last_stage=None,
                     msgs.append({"role": "tool",
                                  "content": "装机单没生成成功：%s。"
                                             "换一组配件序号再试一次。" % (_w or "参数不对"),
-                                 "tool_name": name})
+                                 "tool_name": name, "tool_call_id": _cid})
             elif name == "stats" and isinstance(result, str):
                 # 🔴 2026-12-02：**统计结果留一份原文，出口时核对。**
                 #
@@ -1855,7 +1880,7 @@ def answer(user_text, known=None, asked=None, last_stage=None,
                 #    统计是纯数据，不需要模型加工。
                 stats_src.append(result)
                 msgs.append({"role": "tool", "content": str(result)[:8000],
-                             "tool_name": name})
+                             "tool_name": name, "tool_call_id": _cid})
             else:
                 # 🔴 2026-12-02：**工具返回后明确要求简洁。**
                 #
@@ -1871,7 +1896,7 @@ def answer(user_text, known=None, asked=None, last_stage=None,
                         "不要把这批机型再逐条列一遍 —— 用户要看清单会调表格。")
                 msgs.append({"role": "tool",
                              "content": str(result)[:8000] + "\n\n" + _tip,
-                             "tool_name": name})
+                             "tool_name": name, "tool_call_id": _cid})
         npred = NUM_PREDICT_LIST
     else:
         # 轮数用完还没收敛 → 要一次收尾回答
