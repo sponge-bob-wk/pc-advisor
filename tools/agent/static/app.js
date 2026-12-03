@@ -320,15 +320,19 @@ function paintNow(){
       + '<div class="now-nm">'+esc(m.name)+'</div>'
       + '<div class="now-pr"><span>¥</span><b>'+money(m.price)+'</b><em>到手价</em></div>'
       + '<div class="now-sp">'+esc(m.spec||'')+'</div>';
-    h+='<div class="now-kv">'
-      // 2026-11-16：原来这一格显示「评价：有人写过优缺点/库里没人评过」。
-      // 用户要求不要暴露这个区分 —— 换成「价格口径」，那是用户真正需要知道的
-      // （同一个数字是到手价还是平台快照价，含义完全不同）。
-      + '<div><span>价格口径</span><b>'+(m.priceIsEstimate?'平台快照价':'到手价')+'</b></div>'
-      + '<div><span>性能分</span><b>'+(m.perf==null?'无实测':m.perf+' / 100')+'</b></div>'
-      + '<div><span>内存</span><b>'+(m.ram==null?'未知':m.ram+'G')+'</b></div>'
-      + '<div><span>重量</span><b>'+(m.weightKg==null?'库里没记':m.weightKg+' kg')+'</b></div>'
-      + '</div>';
+    /* 🔴 2026-12-03：**缺失的字段整格不渲染，不写「未知/没记/无实测」。**
+      用户要求：「缺失信息不要表达自己没有不知道啥的」。
+
+      原写法：m.perf==null → 显示「无实测」，m.ram==null → 「未知」
+      问题：四个宫格里常年有两三个是「未知」，整块看起来像残缺的半成品。
+      改法：值为空就跳过这一格，宫格自然变成 1~4 格（CSS grid 自适应）。 */
+    var _kv = [];
+    _kv.push('<div><span>价格口径</span><b>'
+             + (m.priceIsEstimate?'平台快照价':'到手价') + '</b></div>');
+    if(m.perf!=null) _kv.push('<div><span>性能分</span><b>'+m.perf+' / 100</b></div>');
+    if(m.ram!=null) _kv.push('<div><span>内存</span><b>'+m.ram+'G</b></div>');
+    if(m.weightKg!=null) _kv.push('<div><span>重量</span><b>'+m.weightKg+' kg</b></div>');
+    h+='<div class="now-kv">' + _kv.join('') + '</div>';
 
     /* 🔴 2026-12-03：**右侧「当前这台」补结构化内容（用户反馈「纯文字没格式化」）。**
      *
@@ -842,7 +846,7 @@ function card(top){
   var notes='';
   if(hard.length) notes+='<div class="nh"><b>按你的用途，这台的短板</b>'+hard.map(function(b){return esc(b.why)}).join('<br>')+'</div>';
   if(soft.length) notes+='<div class="ns"><b>不算强，但够用</b>'+soft.map(function(b){return esc(b.why)}).join('<br>')+'</div>';
-  if(top.noPerfData) notes+='<div class="nn">库里没有这台的性能实测 —— 它是按配置和价格排进来的，不是按跑分。</div>';
+   // 🔴 2026-12-03：删掉「库里没有这台的性能实测」提示 ——
   if(top.caution) notes+='<div class="nw"><b>注意</b><span>'+esc(top.caution)+'</span></div>';
 
   return '<div class="card" data-mid="'+esc(top.id)+'">'
@@ -892,11 +896,11 @@ function cmp(ranked){
       : bar(r.perf,r.perf/maxPerf*100,CMP_COLORS[i])+'<div class="cv">'+r.perf+'<span class="u">/100</span></div>';
   }));
   var ramRow=row('内存',list.map(function(r,i){
-    return r.ram==null? '<div class="cv unk">未知</div>'
+     return r.ram==null? '<div class="cv"></div>'
       : bar(r.ram,r.ram/maxRam*100,CMP_COLORS[i])+'<div class="cv">'+r.ram+'G</div>';
   }));
   var wtRow=row('重量',list.map(function(r,i){
-    return r.weightKg==null? '<div class="cv unk">库里没记</div>'
+     return r.weightKg==null? '<div class="cv"></div>'
       : bar(r.weightKg,r.weightKg/maxWt*100,CMP_COLORS[i])+'<div class="cv">'+r.weightKg+' kg</div>';
   }));
   var upRow=row('可加装',list.map(function(r){
@@ -908,7 +912,7 @@ function cmp(ranked){
   }));
 
   return '<div class="cmp"><div class="cmp-hd"><b>放在同一把尺子上</b>'
-    + '<span>同一行里按最大值比（条越长＝该项数值越大），跨行不可比 · 缺数据标「未知」</span></div>'
+     + '<span>同一行里按最大值比（条越长＝该项数值越大），跨行不可比</span></div>'
     + '<table class="cmp-tb"><thead>'+head()+'</thead><tbody>'
     + priceRow+perfRow+ramRow+wtRow+upRow+'</tbody></table></div>';
 }

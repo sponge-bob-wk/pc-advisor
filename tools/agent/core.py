@@ -1034,12 +1034,18 @@ def _fresh_notes(o):
         # 去掉旧缓存再算，避免 derive 内部若读 derivedNotes 会自我循环
         raw = {k: v for k, v in o.items() if k != "derivedNotes"}
         got = _dn.derive(raw)
-        if got:
-            return _norm(got)
+        # 🔴🔴 2026-12-03：**derive 返回空也是有效结果，不能退回缓存。**
+        #
+        #    实测踩坑：某台机型 derive() 返回 []（规格里确实推不出什么），
+        #    于是走到下面的 return _norm(缓存)，把旧缓存里的
+        #    「未查到能效备案」又带回来了 —— 用户看到的还是旧数据。
+        #
+        #    判据：能算出结果（哪怕是空列表）就信它。
+        #    只有**抛异常**才退回缓存。
+        return _norm(got)
     except Exception:
-        pass
-    # 算不出来就退回缓存，总比没有强
-    return _norm(o.get("derivedNotes") or [])
+        # 真算不出来才退回缓存，总比没有强
+        return _norm(o.get("derivedNotes") or [])
 
 
 def _brief_pros(o, limit=4):

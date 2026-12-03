@@ -183,7 +183,9 @@ def _fmt_one(o, with_review=False):
         bits.append(o["url"])
     line = " | ".join(bits)
     if with_review:
-        dn = o.get("derivedNotes") or []
+        # 🔴 2026-12-03：走实时计算（core._fresh_notes），不读旧缓存 ——
+        #    缓存里有「未查到能效备案」等已废弃的条目。
+        dn = core._fresh_notes(o)
         ps = [str(x.get("text")) for x in dn
               if x.get("kind") == "pro" and x.get("text")]
         cs = [str(x.get("text")) for x in dn
@@ -628,7 +630,8 @@ def t_search_models(keyword=None, budget=None, cat=None, limit=15,
               "cat": AP.CAT_CN.get(o.get("cat") or "", o.get("cat")),
               "spec": AP._short_spec(o.get("spec"), 60)}
         if with_review:
-            dn = o.get("derivedNotes") or []
+            # 🔴 2026-12-03：实时算，不读旧缓存（见 core._fresh_notes）
+            dn = core._fresh_notes(o)
             it["pro"] = [str(x.get("text")) for x in dn
                          if x.get("kind") == "pro" and x.get("text")][:4]
             it["con"] = [str(x.get("text")) for x in dn
@@ -687,7 +690,8 @@ def t_get_model(name):
                 "可以问用户确认型号，或用 search_models 按条件搜。" % nm)
 
     o = cands[0]
-    dn = o.get("derivedNotes") or []
+    # 🔴 2026-12-03：实时算，不读旧缓存（见 core._fresh_notes）
+    dn = core._fresh_notes(o)
     ps = [str(x.get("text")) for x in dn
           if x.get("kind") == "pro" and x.get("text")]
     cs = [str(x.get("text")) for x in dn
@@ -1052,7 +1056,8 @@ def render_table_by_obj(picked, with_review=False):
         lines = ["| 机型 | 到手价 | 配置 | 好处 | 短板 |",
                  "|---|---|---|---|---|"]
         for o in picked:
-            dn = o.get("derivedNotes") or []
+            # 🔴 2026-12-03：实时算，不读旧缓存（见 core._fresh_notes）
+            dn = core._fresh_notes(o)
             ps = "；".join(str(x.get("text")) for x in dn
                           if x.get("kind") == "pro" and x.get("text"))[:60]
             cs = "；".join(str(x.get("text")) for x in dn
