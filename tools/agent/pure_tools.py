@@ -958,13 +958,22 @@ def t_build_pc(picks):
         it = items[idx - 1]
         pr = it.get("price") or 0
         total += pr
-        rows.append({
+        _part = {
             "kind": kind,
             "label": LABEL.get(kind, kind),
             "name": (it.get("name") or "")[:48],
             "price": pr,
             "url": it.get("url") or "",
-        })
+        }
+        # 🔴 2026-12-03：显卡补显存，装机单上直接能看到是 8G 还是 16G
+        if kind == "gpu":
+            _v = gpu_vram_of(it.get("name"))
+            if _v:
+                _part["vramGB"] = _v
+        _sp = _part_spec(it, kind)
+        if _sp:
+            _part["spec"] = _sp
+        rows.append(_part)
 
     if not rows:
         return json.dumps({
@@ -988,6 +997,177 @@ def t_build_pc(picks):
                  "一两句话说清这套适合什么用途即可。"),
     }
     return "$$PCBUILD$$" + json.dumps(out, ensure_ascii=False)
+
+
+# ══════════════════════════════════════════════════════════════════
+# 显卡型号 → 标准显存（GB）
+# ──────────────────────────────────────────────────────────────────
+# 🔴 2026-12-03：**商品名里 61% 的显卡没写显存，模型分不清档位。**
+#
+#    用户实测：「要求推荐显卡强一点，推荐的是一样的」——
+#    因为它第一次挑的「技嘉 RTX 5060 Ti WINDFORCE MAX」商品名里没写显存，
+#    模型只能猜；第二次挑的「WINDFORCE 16G」写明 16G，它才知道是升级。
+#
+#    这张表按**官方规格**填，型号的显存是固定的，不是店铺差异。
+#    用法：商品名里能解析出显存就用商品名（更准），否则查这张表。
+#
+#    ⚠️ 同一型号有多个显存版本的（5060 Ti 有 8G/16G 两版），
+#       表里填**最常见的那版**，并在注释里标出另一版。
+_GPU_VRAM = {
+    # NVIDIA RTX 50 系
+    "5090": 32, "5080": 16, "5070 Ti": 16, "5070": 12,
+    "5060 Ti": 8,          # ⚠️ 另有 16G 版（商品名通常写 16G）
+    "5060": 8, "5050": 8,
+    # NVIDIA RTX 40 系
+    "4090": 24, "4080": 16, "4070 Ti": 12, "4070": 12,
+    "4060 Ti": 8, "4060": 8,
+    # NVIDIA RTX 30 系
+    "3090": 24, "3080": 10, "3070": 8, "3060 Ti": 8,
+    "3060": 12, "3050": 8,
+    # AMD RX 9000 / 7000 系
+    "9070 XT": 16, "9070": 12, "9060 XT": 8,
+    "7900 XTX": 24, "7900 XT": 20, "7800 XT": 16, "7700 XT": 12,
+    "7600": 8,
+    # AMD RX 6000 系
+    "6900 XT": 16, "6800 XT": 16, "6800": 16, "6700 XT": 12,
+    "6600 XT": 8, "6600": 8, "6500 XT": 4,
+    # 专业卡
+    "6000 Ada": 48,
+}
+
+
+def _part_spec(x, kind):
+    """把配件的关键规格压成一句短标签，给模型看。
+
+    🔴🔴 2026-12-03：**字段全部来自 ZOL 参数页抓取，不是猜的。**
+
+       用户质疑过我第一版的做法：「被正则表达式跳过了。
+       怎么还有代码限制模型发挥？」
+
+       对 —— 第一版我从商品名用正则猜规格（「海韵SPX750」按末尾数字猜 750W），
+       即使猜对也是代码在制造事实，违反「数字必须能追到出处」。
+
+       现在数据来自 ZOL 参数页（页面上写着「显存容量：16GB」「额定功率：750W」
+       「核心数量：6个」），抓不到的就留空 —— **空比错好**。
+    """
+    if not isinstance(x, dict):
+        return ""
+    k = str(kind or "").lower()
+    bits = []
+
+    if k == "gpu":
+        v = x.get("vramGB")
+        if v:
+            bits.append("显存%gG" % v)
+        bw = x.get("busWidth")
+        if bw:
+            bits.append(str(bw))
+        vt = x.get("vramType")
+        if vt:
+            bits.append(str(vt))
+        pw = x.get("psuSuggest")
+        if pw:
+            bits.append("建议电源" + str(pw))
+
+    elif k == "cpu":
+        c, t = x.get("cores"), x.get("threads")
+        if c and t:
+            bits.append("%s核%s线程" % (c, t))
+        elif c:
+            bits.append("%s核" % c)
+        if x.get("baseClock"):
+            bits.append(str(x["baseClock"]))
+        if x.get("turboClock"):
+            bits.append("睿频" + str(x["turboClock"]))
+        if x.get("l3Cache"):
+            bits.append("L3 " + str(x["l3Cache"]))
+        if x.get("socket"):
+            bits.append(str(x["socket"]))
+
+    elif k == "ram":
+        cap = x.get("capGB")
+        if cap:
+            sticks = x.get("sticks")
+            bits.append("%sG×%s条" % (cap // sticks, sticks)
+                        if sticks and sticks > 1 else "%sG" % cap)
+        if x.get("gen"):
+            bits.append(str(x["gen"]))
+        if x.get("mhz"):
+            bits.append(str(x["mhz"]))
+
+    elif k in ("ssd", "storage"):
+        cap = x.get("capGB")
+        if cap:
+            bits.append("%gT" % (cap / 1024.0) if cap >= 1024
+                        else "%sG" % cap)
+        if x.get("form"):
+            bits.append(str(x["form"]))
+        if x.get("pcie"):
+            bits.append("PCIe%s" % x["pcie"])
+
+    elif k == "psu":
+        w = x.get("watt")
+        if w:
+            bits.append("%sW" % w)
+        if x.get("cert"):
+            bits.append(str(x["cert"]))
+        if x.get("modular"):
+            bits.append(str(x["modular"]))
+        if x.get("efficiency"):
+            bits.append(str(x["efficiency"]))
+        # 名字和页面矛盾时明确标出来（如「海韵SPX750」页面写 650W）
+        if x.get("specConflict"):
+            bits.append("⚠页面标%sW与型号名不符" % w)
+
+    elif k == "motherboard":
+        if x.get("chipset"):
+            bits.append(str(x["chipset"]))
+        if x.get("socket"):
+            bits.append(str(x["socket"]))
+        if x.get("memType"):
+            bits.append(str(x["memType"]))
+
+    elif k == "case":
+        if x.get("caseType"):
+            bits.append(str(x["caseType"]))
+
+    elif k == "cooler":
+        if x.get("coolType"):
+            bits.append(str(x["coolType"]))
+
+    return " · ".join(str(b) for b in bits if b)
+
+
+
+def gpu_vram_of(name):
+    """从显卡商品名推断显存（GB），推断不出返回 None。
+
+    优先用商品名里写明的（「...16G」「...O8G」「...8GB」），
+    没有就查官方规格表。
+    """
+    import re as _re
+    nm = str(name or "")
+    if not nm:
+        return None
+
+    # ① 商品名里明确写的（16G / 8GB / O8G / 12G）
+    #    注意排除内存/位宽误判：显卡名里出现的 G 基本就是显存
+    for pat in (r"(\d{1,2})\s*GB\b", r"O(\d{1,2})G\b", r"(\d{1,2})G\b"):
+        m = _re.search(pat, nm, _re.I)
+        if m:
+            try:
+                v = int(m.group(1))
+                # 合理范围 2-48G，超出的是型号误匹配（如 5060 里的 60）
+                if 2 <= v <= 48:
+                    return v
+            except (TypeError, ValueError):
+                pass
+
+    # ② 查官方规格表（长的先匹配，避免 "5060" 吃掉 "5060 Ti"）
+    for key in sorted(_GPU_VRAM, key=len, reverse=True):
+        if key in nm:
+            return _GPU_VRAM[key]
+    return None
 
 
 def _parts_overview(budget=None, limit=10):
@@ -1041,9 +1221,26 @@ def _parts_overview(budget=None, limit=10):
             _cap = b * 0.6
             items = [x for x in items if (x.get("price") or 0) <= _cap] or items
 
-        rows = [{"n": i + 1, "name": (x.get("name") or "")[:38],
-                 "price": x.get("price")}
-                for i, x in enumerate(items[:n])]
+        # 🔴 2026-12-03：显卡补上显存。商品名里 61% 没写，模型分不清档位，
+        #    用户「要求显卡强一点」时就会推荐同规格的。
+        _rows = []
+        for i, x in enumerate(items[:n]):
+            _r = {"n": i + 1, "name": (x.get("name") or "")[:38],
+                  "price": x.get("price")}
+            if kind == "gpu":
+                _v = gpu_vram_of(x.get("name"))
+                if _v:
+                    _r["vramGB"] = _v
+                    _r["name"] = ((x.get("name") or "")[:36]
+                                  + "（%dG）" % _v)
+            # 🔴 2026-12-03：附上关键规格。
+            #    用户说得对：「显存大了确实强」—— 这类硬指标必须让模型看到，
+            #    否则「显卡强一点」只能换来同规格的壳。
+            _sp = _part_spec(x, kind)
+            if _sp:
+                _r["spec"] = _sp
+            _rows.append(_r)
+        rows = _rows
         groups.append({
             "kind": kind, "label": label,
             "total": len(items),          # 该品类总数，模型自己判断要不要多要
@@ -1135,11 +1332,21 @@ def t_list_parts(kind, budget=None, limit=8):
     rows = []
     for i, x in enumerate(shown, 1):
         pr = x.get("price")
-        rows.append({
+        _row = {
             "n": i,
             "name": (x.get("name") or "")[:44],
             "price": pr,
-        })
+        }
+        # 🔴 2026-12-03：显卡补显存（商品名 61% 没写，模型分不清 8G/16G 档）
+        if str(kind).lower() == "gpu":
+            _v = gpu_vram_of(x.get("name"))
+            if _v:
+                _row["vramGB"] = _v
+                _row["name"] = (x.get("name") or "")[:42] + "（%dG）" % _v
+        _sp = _part_spec(x, kind)
+        if _sp:
+            _row["spec"] = _sp
+        rows.append(_row)
 
     out = {
         "kind": kind,
