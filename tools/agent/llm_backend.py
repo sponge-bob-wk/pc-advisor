@@ -58,6 +58,18 @@ if hasattr(sys.stdout, "reconfigure"):
 # ── 配置 ──────────────────────────────────────────────────────────
 BACKEND = (os.environ.get("WB_BACKEND") or "ollama").strip().lower()
 
+# 🔴 2026-12-03：**默认关闭 deepseek 的思考。**
+#
+#    实测（收尾轮，同输入）：
+#      思考开启  3.1-3.7 秒，思考 341-378 token，其中一次回复 0 字
+#      思考关闭  1.3-2.4 秒，思考 0，回复 369/174 字（更详细）
+#
+#    快 1.5-2.3 倍，且避免「思考吃光 max_tokens 导致正文为空」。
+#    本项目的判断（调哪个工具、挑哪几台、怎么说）不需要长链推理。
+#
+#    要打开就设 WB_THINKING=1
+THINKING = os.environ.get("WB_THINKING", "0").strip() in ("1", "true", "yes")
+
 BAILIAN_KEY = (os.environ.get("BAILIAN_API_KEY")
                or os.environ.get("DASHSCOPE_API_KEY") or "").strip()
 BAILIAN_URL = (os.environ.get("BAILIAN_BASE_URL")
@@ -231,6 +243,9 @@ def _call_bailian(msgs, tools, npred):
         "temperature": 0,
         "max_tokens": npred,
     }
+    # 🔴 2026-12-03：关闭思考（详见文件顶部 THINKING 的说明）
+    if not THINKING:
+        body["enable_thinking"] = False
     if tools:
         # 百炼要标准 OpenAI 工具结构，我们的 TOOLS 已经是了
         body["tools"] = tools

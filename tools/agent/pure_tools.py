@@ -1000,6 +1000,13 @@ def _parts_overview(budget=None, limit=10):
 
     n = max(1, min(int(limit or 10), 40))
 
+    # 预算（用于粗筛，不做分配）
+    try:
+        b = _parse_budget(budget) if budget else 0
+    except (TypeError, ValueError):
+        b = 0
+    b = b or 0
+
     groups = []
     for kind, label in LABEL:
         try:
@@ -1009,6 +1016,22 @@ def _parts_overview(budget=None, limit=10):
         if not items:
             continue
         items = sorted(items, key=lambda x: x.get("price") or 9e9)
+
+        # 🔴 2026-12-03：**按预算做粗筛（这是执行常识，不是替代选择）。**
+        #
+        #    实测瓶颈：模型要 4-5 轮才能凑齐配件，每轮 2-4 秒。
+        #    因为它第一次只看到一两类，不够做整机决策，只能一类一类补查。
+        #
+        #    这里按预算排除「明显装不进去」的候选：
+        #    单类价格 > 总预算 60% 的不列 —— 一个配件占掉六成预算，
+        #    剩下七类没得配，那本来就不是可行配置。
+        #
+        #    ⚠️ 这不是替模型分配预算（那是之前犯的错），
+        #       只是排除物理上组不出来的选项。
+        if b > 0:
+            _cap = b * 0.6
+            items = [x for x in items if (x.get("price") or 0) <= _cap] or items
+
         rows = [{"n": i + 1, "name": (x.get("name") or "")[:38],
                  "price": x.get("price")}
                 for i, x in enumerate(items[:n])]
@@ -1018,12 +1041,23 @@ def _parts_overview(budget=None, limit=10):
             "items": rows,
         })
 
+    # 🔴 2026-12-03：**note 措辞会诱导模型补查，必须改。**
+    #
+    #    原来写「想看更多就再调一次并传更大的 limit」——
+    #    实测模型拿到 all 后还是去调 list_parts(kind=psu, limit=15)，
+    #    而 all 里明明已经有 psu 的 15 个，内容完全一样，纯属白跑一轮。
+    #    每补一轮多 1-2 秒。
+    #
+    #    改成明确说「已经全给了，别再查」，直接进 build_pc。
     return json.dumps({
         "kind": "all",
-        "note": ("每类按价格升序给前 %d 个，n 是序号。"
-                 "想看更多就再调一次并传更大的 limit。" % n),
+        "note": ("这是**全部 8 类配件**，每类按价格升序给前 %d 个。"
+                 "已经够组装整套了 —— 不要再单独查任何一个类别，"
+                 "直接挑序号调 build_pc。" % n),
+        "complete": True,
         "groups": groups,
-        "hint": "挑好后调 build_pc，把类别映射到 n，如 picks={'gpu':5,'cpu':2}。",
+        "hint": ("8 类都在上面了。挑好型号后立刻调 build_pc，"
+                 "把类别映射到 n，如 picks={'gpu':5,'cpu':2,'ssd':3}。"),
     }, ensure_ascii=False)
 
 
@@ -1058,7 +1092,9 @@ def t_list_parts(kind, budget=None, limit=8):
         #    诊断发现：模型拿到每类 5 个后嫌不够，会自己再逐个查
         #    gpu limit=40 / ram limit=30 / ssd limit=40 —— 反而更慢更乱。
         #    一次给足，它就不用回头补查了。
-        return _parts_overview(budget=budget, limit=limit or 15)
+        # 明确给 15：all 分支按预算粗筛后总量不大，一次给够
+        # 以免模型嫌少再补查（每补一轮多 2-4 秒）
+        return _parts_overview(budget=budget, limit=15)
 
     items, label = AP.lookup_parts(kind, None)
     if not items:
