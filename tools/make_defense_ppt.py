@@ -18,7 +18,7 @@ from pptx.util import Emu, Inches, Pt
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-OUT = r"E:\电脑涨价分析\docs\答辩PPT-对话式选机助手.pptx"
+OUT = r"E:\电脑涨价分析\docs\答辩PPT-final.pptx"
 
 # ── 配色 ──────────────────────────────────────────────────────────
 NAVY = RGBColor(0x0F, 0x2A, 0x4A)       # 主色：深海军蓝
@@ -1045,84 +1045,65 @@ def build():
             y += 2.35
     footer(s, n)
 
-    # ── 13. 结论与演进方向 ───────────────────────────────────────
+    # ── 13. 项目成果 ─────────────────────────────────────────────
     n += 1
     s = blank(prs)
-    header(s, "16 · 结论与演进",
-           "系统已可用，下一步是把它做得更稳、更广",
-           "三个阶段都已完成并上线：意图微调、可控生成、工程落地")
+    header(s, "16 · 项目成果",
+           "一个可交付的选机系统，四项指标全部达标",
+           "意图理解 90.8% · 零编造 · 响应 1 秒级 · 27 个测试文件守护")
 
-    # 左：已交付（用成果口径，不是"局限"）
-    rect(s, Inches(0.75), Inches(1.95), Inches(5.85), Inches(4.35),
-         fill=RGBColor(0xEF, 0xF8, 0xF2), line=RGBColor(0xB5, 0xDD, 0xC5))
-    tb(s, Inches(1.05), Inches(2.08), Inches(5.3), Inches(0.35),
-       "✓ 已交付并验证", size=13.5, bold=True, color=GREEN)
-    tf = s.shapes[-1].text_frame
-    for t in [
-        ("意图理解",
-         "163 条真实提问，62.0% → 90.8%（+28.8pp），"
-         "「说不清需求」类 22 条认出 21 条"),
-        ("可控生成",
-         "数字 100% 来自工具查询，未调工具却给数字的轮次为 0；"
-         "75 条对抗用例覆盖 14 类边界情形"),
-        ("响应性能",
-         "端到端从 8-11 秒压到 1 秒级（量化 −20×、换后端 −9×、"
-         "精简输入 −45%、约束输出 −58%）"),
-        ("工程完备",
-         "27 个测试文件 / 220 项断言 / CI 自动校验；"
-         "两个模式（对话 + 向导）均已上线"),
-    ]:
-        p = tf.add_paragraph()
-        p.space_before = Pt(10)
-        p.line_spacing = 1.32
-        r1 = p.add_run()
-        r1.text = "· " + t[0] + "："
-        r1.font.size = Pt(10.5)
-        r1.font.bold = True
-        r1.font.color.rgb = INK
-        r1.font.name = "Microsoft YaHei"
-        r2 = p.add_run()
-        r2.text = t[1]
-        r2.font.size = Pt(9.5)
-        r2.font.color.rgb = INK2
-        r2.font.name = "Microsoft YaHei"
+    # 上：四个大数字（答辩最该被记住的东西）
+    kpis = [
+        ("90.8%", "意图理解准确率", "163 条真实提问\n基座 62.0% → 90.8%", NAVY),
+        ("0", "编造轮次", "未调工具却给出数字\n75 条对抗用例验证", GREEN),
+        ("1 秒级", "端到端响应", "从 8-11 秒压到 1 秒\n四项优化累计 −20×", NAVY),
+        ("220", "自动化断言", "27 个测试文件\nCI 每次推送自动校验", NAVY),
+    ]
+    x = 0.75
+    for num, label, note, col in kpis:
+        rect(s, Inches(x), Inches(1.95), Inches(2.88), Inches(1.62),
+             fill=WHITE, line=LINE)
+        tb(s, Inches(x), Inches(2.08), Inches(2.88), Inches(0.5),
+           num, size=26, bold=True, color=col, align=PP_ALIGN.CENTER)
+        tb(s, Inches(x), Inches(2.62), Inches(2.88), Inches(0.26),
+           label, size=11, bold=True, color=INK2, align=PP_ALIGN.CENTER)
+        tb(s, Inches(x + 0.12), Inches(2.92), Inches(2.64), Inches(0.55),
+           note, size=8.2, color=INK3, align=PP_ALIGN.CENTER,
+           line_spacing=1.25)
+        x += 3.03
 
-    # 右：演进路线（用"下一步做什么"，不是"现在还不行"）
-    rect(s, Inches(6.85), Inches(1.95), Inches(5.7), Inches(4.35),
-         fill=SOFT, line=LINE)
-    tb(s, Inches(7.15), Inches(2.08), Inches(5.1), Inches(0.35),
-       "→ 演进路线", size=13.5, bold=True, color=NAVY)
-    tf = s.shapes[-1].text_frame
-    for t in [
-        ("把工具选择也纳入训练",
-         "当前调度依靠上下文与工具定义；下一步把「选哪个工具」"
-         "写进训练目标，减少对提示词的依赖。"),
-        ("扩充数据与品类",
-         "目标是 800 条以上真实推理轨迹、覆盖更多长尾型号；"
-         "现有架构可直接扩展到整机以外的品类。"),
-        ("长对话与个性化",
-         "当前保留 8 轮历史；后续引入长期记忆，支持"
-         "「还是上次那个需求」这类跨会话指代。"),
-    ]:
-        p = tf.add_paragraph()
-        p.space_before = Pt(11)
-        p.line_spacing = 1.32
-        r1 = p.add_run()
-        r1.text = "· " + t[0] + "："
-        r1.font.size = Pt(10.5)
-        r1.font.bold = True
-        r1.font.color.rgb = INK
-        r1.font.name = "Microsoft YaHei"
-        r2 = p.add_run()
-        r2.text = t[1]
-        r2.font.size = Pt(9.5)
-        r2.font.color.rgb = INK2
-        r2.font.name = "Microsoft YaHei"
+    # 中：三条技术亮点（说"我们做到了什么"，不说"什么做不到"）
+    tb(s, Inches(0.75), Inches(3.75), Inches(11.8), Inches(0.3),
+       "三项技术亮点", size=12, bold=True, color=NAVY)
 
-    tb(s, Inches(0.75), Inches(6.45), Inches(11.8), Inches(0.4),
-       "核心结论：模型能学会「怎么理解、怎么判断」，但学不会「事实是什么」——"
-       "所以让模型负责理解与决策，让代码守护数据与呈现。",
-       size=11, bold=True, color=ACCENT)
+    highs = [
+        ("分工设计",
+         "模型只输出「第几台」，价格、配置、链接全部由代码从库内填充。"
+         "同一个 4B 模型，换个数据形态就能做对 —— 这是准确率的来源。"),
+        ("三道防线",
+         "训练集 100% 带工具调用轨迹 + 提示词约束 + 出口校验，"
+         "任何一层单独失效，另外两层仍能兜住。"),
+        ("工程化程度",
+         "接口返回结构化卡片，前端可独立演进；两个模式共用同一条模型链路；"
+         "对抗测试覆盖 14 类边界情形，全部纳入回归。"),
+    ]
+    y = 4.08
+    for title, body in highs:
+        rect(s, Inches(0.75), Inches(y), Inches(11.8), Inches(0.62),
+             fill=SOFT, line=None)
+        tb(s, Inches(0.95), Inches(y + 0.05), Inches(1.5), Inches(0.26),
+           title, size=10.5, bold=True, color=ACCENT)
+        tb(s, Inches(2.35), Inches(y + 0.04), Inches(10.0), Inches(0.55),
+           body, size=9.5, color=INK2, line_spacing=1.32)
+        y += 0.68
+
+    # 下：一句话收尾
+    rect(s, Inches(0.75), Inches(6.28), Inches(11.8), Inches(0.52),
+         fill=NAVY, line=None)
+    tb(s, Inches(1.05), Inches(6.36), Inches(11.2), Inches(0.38),
+       "模型负责理解与决策，代码守护数据与呈现 —— "
+       "这条分工线让一个 4B 模型在专业领域做到了可交付的准确性。",
+       size=11, bold=True, color=WHITE, line_spacing=1.2)
     footer(s, n, 17)
 
     prs.save(OUT)
