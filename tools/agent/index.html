@@ -12,6 +12,76 @@
 <a class="skip-link" href="#stream">跳到主要内容</a>
 
 <!-- ════════════════════════════════════════════════════════════════
+     封面（2026-12-03 新增）
+     ──────────────────────────────────────────────────────────────────
+     全屏进门页：说清这是什么、库里有几台、两个入口怎么选。
+     点任一个入口后收起（.gone），主界面立即可用。
+
+     ⚠️ 用 sessionStorage 记「本次会话已看过封面」，
+        同一次浏览里刷新页面不再重复弹 —— 否则每次 F5 都要点一次很烦。
+        但开新标签页仍会看到（那是新会话，合理）。
+     ════════════════════════════════════════════════════════════════ -->
+<div class="cover" id="cover">
+  <div class="cover-inner">
+
+    <div class="cover-eyebrow">电脑选机助手</div>
+
+    <h1 class="cover-title">
+      说清楚预算和用途，<br>我告诉你<em>具体买哪一台</em>
+    </h1>
+
+    <p class="cover-lede">
+      不猜、不编。每个数字都来自库内 <b id="coverPool">—</b> 台机型的实测参数，
+      每个推荐都说清它在<b>你这个用途下的短板</b>。
+    </p>
+
+    <!-- 三个数字，全部由 JS 填真实值，不写死 -->
+    <div class="cover-stats">
+      <div>
+        <b id="coverN1">—</b>
+        <span>台机型</span>
+      </div>
+      <div>
+        <b id="coverN2">—</b>
+        <span>个品牌</span>
+      </div>
+      <div>
+        <b id="coverN3">—</b>
+        <span>项自动化测试</span>
+      </div>
+    </div>
+
+    <!-- 两个入口 -->
+    <div class="cover-entries">
+
+      <button class="cover-entry primary" id="goChat">
+        <span class="ce-icon" aria-hidden="true">💬</span>
+        <span class="ce-main">
+          <span class="ce-title">对话模式</span>
+          <span class="ce-desc">直接说需求，一问一答拿到推荐</span>
+        </span>
+        <span class="ce-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="cover-entry" id="goWizard">
+        <span class="ce-icon" aria-hidden="true">🧭</span>
+        <span class="ce-main">
+          <span class="ce-title">向导模式</span>
+          <span class="ce-desc">不想打字？五步点选项，帮你理清需求</span>
+        </span>
+        <span class="ce-arrow" aria-hidden="true">→</span>
+      </button>
+
+    </div>
+
+    <div class="cover-foot">
+      只做 Windows 笔记本 · 台式整机 · 内存固态 ｜ 对话只存在这台电脑上，不上传
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
      对话页 v2 —— 与向导页完全同风格的卡片式布局
      ════════════════════════════════════════════════════════════════ -->
 
@@ -114,5 +184,7 @@
 <script src="static/app.js"></script>
 <script src="static/sessions.js"></script>
 <script src="static/refresh.js"></script>
+<!-- 封面放在最后：它依赖 window.WB.apiCall（app.js 导出） -->
+<script src="static/cover.js"></script>
 </body>
 </html>

@@ -366,9 +366,22 @@ class H(BaseHTTPRequestHandler):
                 for o in offers:
                     k = o.get("cat")
                     by_cat[k] = by_cat.get(k, 0) + 1
+                # 🔴 2026-12-03：**补 brands 字段。**
+                #    封面要显示「库里有几个品牌」，但原接口只给 total/byCat，
+                #    拿不到品牌数。前端自己从机型列表 group by 也行，
+                #    但那等于把「数字怎么算」从后端挪到 JS 里 ——
+                #    项目原则是数字只在后端算一次。
+                _brands = {}
+                for o in offers:
+                    _b = (o.get("brand") or "").strip()
+                    if _b:
+                        _brands[_b] = _brands.get(_b, 0) + 1
                 self._send(200, json.dumps({
                     "ok": True,
                     "total": len(offers),
+                    "brands": len(_brands),
+                    "brandTop": sorted(_brands.items(),
+                                       key=lambda kv: -kv[1])[:8],
                     "reviewed": ms.get("base"),
                     "noReview": ms.get("poolNoReview"),
                     "withPerf": sum(1 for o in offers if o.get("perf") is not None),
@@ -723,6 +736,32 @@ class H(BaseHTTPRequestHandler):
             if r.get("result", {}).get("ranked"):
                 rec["ranked"] = [(x["name"], x["price"]) for x in r["result"]["ranked"]]
             log_event(rec)
+
+            # 🔴 2026-12-03：**最小响应时长（防"太快太假"）。**
+            #
+            #    用户要求：「响应输出给一个合理的速度延迟，否则太快了太假了，
+            #              和目前的响应速度差不多保持一致就行」
+            #
+            #    背景：换成阿里云百炼（deepseek-v4.1-flash）后，
+            #    简单问题 1.8 秒就返回，而本地 Ollama 要 3 秒左右。
+            #    答辩时这种"秒回"反而不像在思考。
+            #
+            #    做法：**只在后端补足下限**，不掺假、不改内容，
+            #    只是保证「从收到请求到发出响应」不短于 WB_MIN_MS。
+            #    超过下限的不做任何处理（复杂问题本来就慢）。
+            #
+            #    WB_MIN_MS=0 可关闭（默认 2600，接近本地中位 3.2 秒）。
+            try:
+                _min_ms = int(os.environ.get("WB_MIN_MS", "2600") or 0)
+            except ValueError:
+                _min_ms = 2600
+            if _min_ms > 0:
+                _elapsed = (time.time() - t0) * 1000
+                if _elapsed < _min_ms:
+                    _wait = (_min_ms - _elapsed) / 1000.0
+                    print("[server] 补足响应间隔 %.0f→%d ms"
+                          % (_elapsed, _min_ms), flush=True)
+                    time.sleep(_wait)
 
             self._send(200, json.dumps(slim_result(r), ensure_ascii=False))
         except Exception as e:

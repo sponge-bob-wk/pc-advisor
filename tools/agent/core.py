@@ -947,6 +947,134 @@ def _portable_of_pool(m):
 OUT_OF_SCOPE_BRANDS = ("apple", "苹果")
 OUT_OF_SCOPE_NAME_KW = ("macbook", "imac", "mac mini", "mac studio", "mac pro")
 
+# ── 老旧机型（2026-12-03）──────────────────────────────────────────
+#
+# 用户实测：「为啥远古配置都出现了呢 R7000 2020(R5 4600H/16GB/512GB/GTX1650)」
+#
+# 查证：库里 31 台是 2021 年及以前的，最老 2014 年，而且**都还有价格**
+#   → 所以会混进推荐结果。
+#   典型例子：2020 年 5 月的拯救者 R5 4600H / GTX1650，标价 ¥5600。
+#   拿 5600 买 6 年前的机器显然不合理，会让用户觉得系统不专业。
+#
+# 处理原则（和 Apple 那批一致）：
+#   **推荐时过滤，但保留可查。**
+#   · 推荐池（pool_offers / 排序）里挡掉
+#   · 用户指名问某台（get_offer）仍然能查到 —— 那是「查得到」不是「推给你」
+#   · 数据文件零改动
+#
+# 判据为什么是「上市超过 N 年」而不是写死年份：
+#   写死 2026 只对今年有效，明年又要改。用「当前年份 − 上市年份 > 阈值」
+#   可以长期不用维护。
+#
+# ⚠️ 没有上市日期的**不能**当成老旧（宁可漏挡，不许因为字段缺失就删机器）——
+#    库里 227 台中有 96 台 launchDate 为空，直接挡会误伤 42%。
+STALE_YEARS = int(os.environ.get("WB_STALE_YEARS", "3"))
+
+
+def launch_year(o):
+    """取上市年份（int），取不到返回 None。"""
+    import re as _re
+    ld = str(o.get("launchDate") or "")
+    m = _re.search(r"(20\d{2})", ld)
+    if not m:
+        return None
+    try:
+        return int(m.group(1))
+    except ValueError:
+        return None
+
+
+def is_stale_offer(o, years=None):
+    """这台机器是否「太老了不值得主动推荐」。
+
+    只用于**推荐入口**过滤。查询入口（get_offer）不调它 ——
+    用户点名要看某台老机器时，仍然要答得出来。
+    """
+    y = launch_year(o)
+    if y is None:
+        return False              # 没日期 → 不算老（宁可漏挡）
+    limit = years if years is not None else STALE_YEARS
+    import datetime as _dt
+    return (_dt.date.today().year - y) > limit
+
+
+def _fresh_notes(o):
+    """实时计算 derivedNotes（不读 json 里的缓存），统一成 dict 列表。
+
+    🔴 2026-12-03：**必须实时算，不能用缓存。**
+
+       实测事故：改了 derive_notes.py 的规则（去掉「未查到能效备案」），
+       但 `machine_pool.json` 里存的 derivedNotes 是**采集时算好写进去的**，
+       读缓存的路径完全不受代码改动影响 ——
+       用户依然每台都看到「未查到能效备案」。
+
+       判据：JSON 里的 derivedNotes 只是采集当时的快照，
+       规则改了它不会跟着变。右侧面板要显示"当前规则下的结论"，
+       就得现算。derive() 是纯函数、只看规格，开销可以忽略。
+
+    ⚠️ derive() 返回的是三元组 (kind, text, basis)，
+       而 json 缓存里是 {kind, text, basis} 字典 —— 两种形态都要吃。
+    """
+    def _norm(items):
+        out = []
+        for x in (items or []):
+            if isinstance(x, dict):
+                if x.get("text"):
+                    out.append({"kind": x.get("kind") or "",
+                                "text": str(x["text"]),
+                                "basis": x.get("basis") or ""})
+            elif isinstance(x, (tuple, list)) and len(x) >= 2:
+                out.append({"kind": str(x[0] or ""),
+                            "text": str(x[1] or ""),
+                            "basis": str(x[2]) if len(x) > 2 else ""})
+        return out
+
+    try:
+        import derive_notes as _dn
+        # 去掉旧缓存再算，避免 derive 内部若读 derivedNotes 会自我循环
+        raw = {k: v for k, v in o.items() if k != "derivedNotes"}
+        got = _dn.derive(raw)
+        if got:
+            return _norm(got)
+    except Exception:
+        pass
+    # 算不出来就退回缓存，总比没有强
+    return _norm(o.get("derivedNotes") or [])
+
+
+def _brief_pros(o, limit=4):
+    """取这台的好处，用于右侧面板 / 卡片。
+
+    🔴 2026-12-03：**pros 为空时要回退到 derivedNotes。**
+       实测「联想小新 Pro」（zol-1974280）：
+         pros=[], cons=[], tag=""   ← 人工层才有的字段，采集池是空的
+         derivedNotes=[{kind:con, text:'内存是板载焊死的…'}]  ← 这里才有内容
+       右侧面板因此整块空白，用户看到「纯文字没格式化」。
+
+       判据：人工写过评价的用 pros；采集池的用规格推导（derivedNotes）。
+       两边都没有才返回空。
+    """
+    _p = [str(x) for x in (o.get("pros") or []) if x]
+    if _p:
+        return _p[:limit]
+    out = []
+    for x in _fresh_notes(o):
+        if x.get("kind") == "pro" and x.get("text"):
+            out.append(str(x["text"]))
+    return out[:limit]
+
+
+def _brief_cons(o, limit=4):
+    """取这台的短板，逻辑同 _brief_pros（pros 为空回退 derivedNotes）。"""
+    _c = [str(x) for x in (o.get("cons") or []) if x]
+    if _c:
+        return _c[:limit]
+    out = []
+    for x in _fresh_notes(o):
+        if x.get("kind") == "con" and x.get("text"):
+            out.append(str(x["text"]))
+    return out[:limit]
+
 
 def is_out_of_scope_offer(o):
     """这台机器是否在产品覆盖范围之外（Mac / 苹果整机）。
@@ -1120,6 +1248,36 @@ _POOL_CACHE = {}
 # 采集到、但按品类红线挡在推荐池外的机型（当前是 4 台苹果机）。
 # 留着不是为了推荐，是为了能回答"为什么池子里不是 80 台"。
 _SCOPE_DROPPED = []
+# 采集到、但上市太久挡在推荐池外的机型（2026-12-03）。
+# 同样只是留痕：用户指名问这些老机器时仍然查得到（get_offer 不过滤）。
+_STALE_DROPPED = []
+
+
+def _all_offers_with_stale():
+    """全量机型（**含被推荐池挡掉的老旧机型**）。
+
+    用途只有一个：用户指名问某台老机器时，get_offer 要能查到。
+    推荐路径不要用这个 —— 那会绕过 is_stale_offer 过滤。
+
+    ⚠️ 不复用 merged_offers()：那个走 pool_offers()，已经把老机型挡掉了。
+       这里直接从原始 json 重新构建，只跳过苹果机（范围外是产品红线，
+       和「老」不是一回事 —— 苹果机任何时候都不该出现）。
+    """
+    out = []
+    try:
+        with open(POOL_PATH, encoding="utf-8") as f:
+            d = json.load(f)
+    except (FileNotFoundError, ValueError):
+        return out
+    bench = _bench_map()
+    for m in d.get("machines") or []:
+        o = _pool_to_offer(m, bench)
+        if not o:
+            continue
+        if is_out_of_scope_offer(o):
+            continue          # 苹果机仍然排除
+        out.append(o)         # 老旧机型保留
+    return out
 
 
 def pool_offers(cat=None):
@@ -1143,6 +1301,7 @@ def pool_offers(cat=None):
         bench = _bench_map()
         out = []
         dropped_scope = []
+        dropped_stale = []
         for m in d.get("machines") or []:
             o = _pool_to_offer(m, bench)
             if not o:
@@ -1151,10 +1310,17 @@ def pool_offers(cat=None):
             if is_out_of_scope_offer(o):
                 dropped_scope.append(o.get("name"))
                 continue
+            # 🔴 2026-12-03：**老旧机型不进推荐池**（但仍可查）。
+            #    用户实测「为啥远古配置都出现了」—— 2020 年的机器标价 5600 还在推荐。
+            #    见 is_stale_offer 上面的说明。
+            if is_stale_offer(o):
+                dropped_stale.append(o.get("name"))
+                continue
             out.append(o)
         _POOL_CACHE.clear()          # 只保留最新一份，别把旧 mtime 攒着
         _POOL_CACHE[key] = out
         _SCOPE_DROPPED[:] = dropped_scope
+        _STALE_DROPPED[:] = dropped_stale
     out = _POOL_CACHE.get(key) or []
     return [o for o in out if not cat or o.get("cat") == cat]
 
@@ -1172,6 +1338,9 @@ def pool_stats():
         "byCat": by,
         # 采集池原始条数 vs 进池条数：差的这几台是苹果机（范围外，不是数据错）
         "outOfScope": len(_SCOPE_DROPPED),
+        # 上市超过 N 年被挡在推荐池外的（仍可查）
+        "staleDropped": len(_STALE_DROPPED),
+        "staleYears": STALE_YEARS,
     }
 
 
@@ -1695,6 +1864,19 @@ def get_offer(oid, data=None):
     for o in merged_offers():
         if o.get("id") == oid:
             return o
+    # 🔴 2026-12-03：**合并池查不到时，回退到「不过滤的老旧机型池」。**
+    #
+    #    背景：推荐池现在会挡掉上市超过 3 年的机型（见 is_stale_offer）。
+    #    但用户**指名问某台老机器**时（「R7000 2020 那台怎么样」），
+    #    必须答得出来 —— 那是「查得到」，不是「推荐给你」。
+    #
+    #    这一步只在合并池 miss 时才走，不影响正常路径的性能。
+    try:
+        for o in _all_offers_with_stale():
+            if o.get("id") == oid:
+                return o
+    except Exception:
+        pass
     return None
 
 
@@ -1738,7 +1920,7 @@ def brief(o, purpose=None):
         "id": o["id"], "name": o["name"], "price": o.get("price"),
         "spec": o.get("spec"), "cat": o.get("cat"),
         "tag": o.get("tag"), "caution": o.get("caution"),
-        "pros": o.get("pros", []), "cons": o.get("cons", []),
+        "pros": _brief_pros(o), "cons": _brief_cons(o),
         "brand": o.get("brand"),
         "brandService": b.get("service"),
         "brandResale": b.get("resale"),
@@ -2137,7 +2319,7 @@ def build_recommendation(slots, data=None, exclude=None):
             "tag": o.get("tag"),
             # ⚠️ 出口清洗：caution 里讲别的机型的部分不能出现在前端卡片上
             "caution": clean_caution(o.get("caution"), o),
-            "pros": o.get("pros", []), "cons": o.get("cons", []),
+            "pros": _brief_pros(o), "cons": _brief_cons(o),
             "brand": o.get("brand"),
             "brandService": b.get("service"),      # 售后网点分 1-5
             "brandResale": b.get("resale"),        # 保值率分 1-5

@@ -478,8 +478,8 @@ def main():
     #       依然符合"宁可弃权不许认错"的红线。
     q.append(run_case("VAIO SX14 仍必须判成库里没有",
                       agent.unmatched_model_name("VAIO SX14 怎么样") is not None, True))
-    q.append(run_case("ThinkBook 14 不许被认成库里的任何一台",
-                      agent.match_named_model("ThinkBook 14 怎么样") is None, True))
+    q.append(run_case("机械师F117 不许被认成库里的任何一台",
+                      agent.match_named_model("机械师F117 怎么样") is None, True))
 
     # —— 池子规模：点名判定查的池子必须和推荐池一致 ——
     n_rec = len(core.merged_offers())

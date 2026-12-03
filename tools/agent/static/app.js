@@ -329,6 +329,77 @@ function paintNow(){
       + '<div><span>内存</span><b>'+(m.ram==null?'未知':m.ram+'G')+'</b></div>'
       + '<div><span>重量</span><b>'+(m.weightKg==null?'库里没记':m.weightKg+' kg')+'</b></div>'
       + '</div>';
+
+    /* 🔴 2026-12-03：**右侧「当前这台」补结构化内容（用户反馈「纯文字没格式化」）。**
+     *
+     *    背景：/api/model 返回的字段其实很全（tag / pros / cons /
+     *    brandNote / 品牌服务与保值分 / 补贴明细），但面板只显示了
+     *    价格口径、性能分、内存、重量四格，其余全被丢掉了。
+     *    用户看到的就是一段 spec 文字 + 四个数字，信息密度很低。
+     *
+     *    做法：按信息层级补四块，全部用已有的结构化字段，**前端不新造事实**：
+     *      ① 定位标签（tag）        —— 一句话说清这台是什么定位
+     *      ② 优点 / 短板（pros/cons） —— 分两栏，各带色标
+     *      ③ 补贴明细（subsidy）     —— 原价 / 省了多少
+     *      ④ 品牌服务（brandService/brandResale/brandNote）
+     *
+     *    ⚠️ 这些字段可能为空（采集池机型 pros/cons 常为空），
+     *       空就不渲染整块，不留空壳。
+     */
+
+    // ① 定位标签
+    if(m.tag){
+      h+='<div class="now-tag">'+esc(m.tag)+'</div>';
+    }
+
+    // ② 补贴明细（有原价且确实便宜才显示，避免「省 0 元」这种）
+    var sub=m.subsidy||{};
+    if(sub.original && sub.paid && sub.original>sub.paid){
+      h+='<div class="now-sub">'
+        + '<div><span>原价</span><s>¥'+money(sub.original)+'</s></div>'
+        + '<div><span>补贴</span><b>'+(sub.subsidy?('省 ¥'+money(sub.subsidy)):'有优惠')+'</b></div>'
+        + '</div>';
+    }
+
+    // ③ 优点 / 短板：分两栏。这是用户最想看的东西。
+    var pros=(m.pros||[]).filter(Boolean);
+    var cons=(m.cons||[]).filter(Boolean);
+    if(pros.length||cons.length){
+      h+='<div class="now-pc">';
+      if(pros.length){
+        h+='<div class="pcol"><div class="pcol-h ok">好在</div>';
+        pros.slice(0,4).forEach(function(t){
+          h+='<div class="pli"><i>+</i><span>'+esc(t)+'</span></div>';
+        });
+        h+='</div>';
+      }
+      if(cons.length){
+        h+='<div class="pcol"><div class="pcol-h bad">短板</div>';
+        cons.slice(0,4).forEach(function(t){
+          h+='<div class="pli"><i>−</i><span>'+esc(t)+'</span></div>';
+        });
+        h+='</div>';
+      }
+      h+='</div>';
+    }
+
+    // ④ 品牌服务（分是 1-5 分制，用点阵表示比裸数字好读）
+    if(m.brandService!=null || m.brandResale!=null){
+      function dots(n){
+        if(n==null) return '<em>无</em>';
+        var s='';
+        for(var i=1;i<=5;i++) s+='<u class="'+(i<=n?'on':'')+'"></u>';
+        return s;
+      }
+      h+='<div class="now-brand">'
+        + '<div><span>服务网点</span><b class="dotscale">'+dots(m.brandService)+'</b></div>'
+        + '<div><span>二手保值</span><b class="dotscale">'+dots(m.brandResale)+'</b></div>'
+        + '</div>';
+      if(m.brandNote){
+        h+='<div class="now-bnote">'+esc(m.brandNote)+'</div>';
+      }
+    }
+
     if(hard.length||soft.length){
       h+='<div class="now-gaps">';
       hard.forEach(function(x){ h+='<div class="gap hard"><i>硬伤</i><span>'+esc(x.why)+'</span></div>' });
@@ -990,9 +1061,44 @@ function render(d){
   bindChips(t);
   bindCands(t);   /* 🔴 2026-11-26：候选机型点击跳转 */
   bindCmp(t);
+  revealIn(t);    /* 🔴 2026-12-03：渐进显现（防"秒回"太假） */
   toBottom();
     return t;   /* 🔴 2026-11-26：返回节点，send() 要靠它取 innerHTML 存会话 */
   }
+
+/* 🔴 2026-12-03：**渐进显现 —— 让回答"像是刚写完的"。**
+ *
+ * 用户要求：「响应输出给一个合理的速度延迟，否则太快了太假了」
+ *
+ * 分两层做：
+ *   ① 后端（server.py 的 WB_MIN_MS）保证从请求到响应不短于 2.6 秒
+ *   ② 前端这里让**文字部分**逐段浮现，卡片/表格一次性出现
+ *
+ * 为什么卡片不做打字效果：
+ *   卡片是一块完整信息（价格+配置+链接），逐字浮现会让人看不全，
+ *   而且价格数字一个个蹦出来反而更假。
+ *   只让纯文字段（模型写的说明）渐显，视觉上就像"思考完在打字"。
+ *
+ * 为什么用 CSS 而不是 JS 逐字：
+ *   逐字 JS 要维护定时器，切换会话/快速连发时容易残留。
+ *   这里只加一个 class，CSS 做 0.28s 的位移+淡入，几乎零成本，
+ *   而且 prefers-reduced-motion 下自动关掉（她那边已经写了这条规则）。
+ */
+function revealIn(root){
+  if(!root) return;
+  var prose = root.querySelectorAll('.cards-prose, .mc-notes, .ans-kv, .banner, p');
+  for(var i=0;i<prose.length;i++){
+    (function(n, idx){
+      n.style.opacity = '0';
+      // 每段间隔 70ms，最多等 700ms，避免长文拖太久
+      var delay = Math.min(idx * 70, 700);
+      setTimeout(function(){
+        n.classList.add('reveal');
+        n.style.opacity = '';
+      }, delay);
+    })(prose[i], i);
+  }
+}
 
 /* 🔴 2026-11-26 新增：候选机型点击跳转
    点击后：① 当前这台记进 seen ② focus 设成目标 ③ 发「这台怎么样」

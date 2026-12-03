@@ -27,6 +27,7 @@
 本文件只放工具（纯数据操作，不涉及任何意图判断）。
 """
 import json
+import os
 import re
 import threading
 
@@ -417,10 +418,41 @@ def t_search_models(keyword=None, budget=None, cat=None, limit=15,
             if len(hit) < before:
                 dropped["keyword"] = before - len(hit)
         else:
-            # 🔴 关键：匹配不到 → 忽略，不归零，并明确告知
-            warnings.append(
-                "关键词「%s」在库里匹配不到任何机型，已忽略它、"
-                "按其他条件检索" % kw)
+            # 🔴 2026-12-03：**先看这个关键词是不是只命中了「被挡掉的老机型」。**
+            #
+            #    用户实测：搜「4600H」返回全库 192 台 + warning「匹配不到」。
+            #    但那台 R5 4600H 确实在数据里 —— 只是上市 2020 年，
+            #    被推荐池挡掉了（见 core.is_stale_offer）。
+            #
+            #    这时候给「匹配不到」是错的：用户明确指名要这台。
+            #    正确做法：从全量（含老机型）里找，找到就返回，并注明「已停产/老款」。
+            _stale_hit = []
+            try:
+                import core as _c
+                _kl = re.sub(r"\s+", "", kw.lower())
+                for _o in _c._all_offers_with_stale():
+                    _blob = re.sub(
+                        r"\s+", "",
+                        ((_o.get("name") or "") + (_o.get("spec") or "")
+                         + str(_o.get("gpuModel") or "")
+                         + str(_o.get("chip") or "")).lower())
+                    if _kl in _blob:
+                        _stale_hit.append(_o)
+            except Exception:
+                _stale_hit = []
+
+            if _stale_hit:
+                hit = _stale_hit
+                dropped["keyword"] = before - len(hit)
+                warnings.append(
+                    "关键词「%s」只匹配到已停产的旧款机型（上市超过 %d 年），"
+                    "已单独列出而不是混在在售推荐里"
+                    % (kw, getattr(_c, "STALE_YEARS", 3)))
+            else:
+                # 🔴 关键：匹配不到 → 忽略，不归零，并明确告知
+                warnings.append(
+                    "关键词「%s」在库里匹配不到任何机型，已忽略它、"
+                    "按其他条件检索" % kw)
 
     # ── 重量上限 ──
     # 🔴 2026-12-02：重量是笔记本选购的核心维度，之前完全没有这个入口。
@@ -486,6 +518,76 @@ def t_search_models(keyword=None, budget=None, cat=None, limit=15,
             hit = sorted(hit, key=lambda o: o.get("price") or 9e9)
     else:
         hit = sorted(hit, key=lambda o: o.get("price") or 9e9)
+
+    # 🔴🔴 2026-12-03：**价位窗口收窄 —— 推荐结果不许跨度太大。**
+    #
+    #    用户原话：「每次推荐推荐价位上下就行，每次推荐很多差别很大的
+    #              问题很大啊」
+    #    追加要求：「1.25 还是太大了，价格越高差别越大」
+    #
+    #    ⚠️ 为什么不能用百分比：
+    #      百分比窗口在低价段和小价段效果完全不同 ——
+    #        预营 5000 的 25% = 1250 元（可接受）
+    #        预营 15000 的 25% = 3750 元（完全不是一个档次）
+    #      用户感知的是**绝对差价**（「差 3000 块」），不是倍数。
+    #
+    #    修法：**用绝对价差**。
+    #      ① 先按预算排序取前 limit 台
+    #      ② 找这批里最高价 P_max
+    #      ③ 只保留 P_max − max_gap 以上的
+    #
+    #    max_gap 默认 1500 元（可用 WB_PRICE_GAP 调）。
+    #    1500 元的意父：同一价位段（比如都是 8000-9500）才好横向对比，
+    #    差 1500 以上已经是不同档次了。
+    #
+    #    ⚠️ 高价段适当放宽：15000 以上差 1500 占比很小，
+    #       用户反而不在意。所以用「固定值 + 极少量弹性」：
+    #       gap = max(1500, P_max × 8%)。15000 时上限 1500（8%=1200 更小），
+    #       30000 时上限 2400。这样高低价段都合理。
+    if budget and hit:
+        try:
+            # ⚠️ 必须用 _parse_budget 的结果，不能 int(budget) ——
+            #    实测 bug：模型传 '9000元' 时 int() 抛异常，
+            #    整个价差窗口被静默跳过，于是字符串写法和整数写法
+            #    返回不同的台数（90 vs 35），看起来像随机行为。
+            _b = _parse_budget(budget)
+            if _b is None or _b <= 0:
+                raise ValueError("no budget")
+            _gap0 = float(os.environ.get("WB_PRICE_GAP", "1500") or 1500)
+
+            # 🔴 锚点用**用户预算**，不用「结果里最贵的」。
+            #    实测踩坑：用 _pmax 当锚时，limit 不同 → 头部不同 →
+            #    锚点不同 → 同一预算不同写法返回不同台数（35 vs 72），
+            #    看起来像随机行为，实际是锚点在漂。
+            #
+            #    用预算当锚就稳定了：预算 9000 → 窗口固定 [7500, 9000]，
+            #    与 limit、与写法都无关。
+            #
+            #    高价段按 8% 放宽（但不少于 1500），避免 3 万预算被切太碎。
+            _gap = max(_gap0, _b * 0.08)
+            _lo = _b - _gap
+            _kept = [o for o in hit if (o.get("price") or 0) >= _lo]
+            if _kept and len(_kept) < len(hit):
+                dropped["price_band"] = len(hit) - len(_kept)
+                hit = _kept
+        except (TypeError, ValueError):
+            pass
+
+
+    # 🔴 2026-12-03：**预算过低导致筛空时，必须给一句能转述的话。**
+    #    实测 budget=2000 → total=0、warnings 为空，
+    #    模型只能猜「库里没有」，用户不知道真实原因（最低 ¥3699）。
+    if not hit and budget:
+        try:
+            _b2 = int(budget)
+            _cheap = min((o.get("price") or 9e9) for o in pool if o.get("price"))
+            if _cheap < 9e9:
+                warnings.append(
+                    "预算 ¥%d 低于库内最低价 ¥%d，没有机型符合"
+                    % (_b2, int(_cheap)))
+        except (TypeError, ValueError):
+            pass
+
 
     n = max(1, min(int(limit or 15), 40))
     shown = hit[:n]

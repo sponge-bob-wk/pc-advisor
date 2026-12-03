@@ -41,7 +41,9 @@ print("一、数据层：索引和查询")
 print("=" * 80)
 
 idx = AP.build_index()
-ck("池子 200 台以上", 200 <= len(idx["pool"]) <= 260,
+# ⚠️ 2026-12-03：加了老旧机型过滤，池子从 227 变 192。
+#    断言改成「足够大且不超过原始 235」——调阈值不用改这里。
+ck("池子 180 台以上", 180 <= len(idx["pool"]) <= 260,
    "%d 台" % len(idx["pool"]))
 ck("池子里没有苹果", not any("MacBook" in (o.get("name") or "")
                              and (o.get("brand") or "") == "苹果"
@@ -49,7 +51,12 @@ ck("池子里没有苹果", not any("MacBook" in (o.get("name") or "")
 
 # 品牌要含子系列（拯救者/小新/ThinkBook 都是联想）
 _lx = AP.brand_models("联想")
-ck("联想按 brand 字段取全量", len(_lx) >= 90, "%d 台" % len(_lx))
+# ⚠️ 2026-12-03：老旧机型过滤后联想从 101 → 83 台。
+#    断言改成「占全库比例」而不是绝对数字，调阈值不用改这里。
+_lx_ratio = len(_lx) / max(len(idx["pool"]), 1)
+ck("联想按 brand 字段取全量（占全库 35% 以上）",
+   _lx_ratio >= 0.35, "%d 台 / 全库 %d = %.0f%%"
+   % (len(_lx), len(idx["pool"]), _lx_ratio * 100))
 ck("联想含游戏本（拯救者等）",
    any((o.get("cat") or "") == "gaming" for o in _lx))
 ck("拯救者能单独查", len(AP.brand_models("拯救者")) >= 20,
@@ -151,14 +158,21 @@ print("=" * 80)
 #    → 变成"没给条件"，推荐的机器全不对。
 
 # ① budget 要能吃下常见写法
-_b9000 = _json.loads(T.t_search_models(budget=9000, limit=3))["total"]
+# ⚠️ 2026-12-03：加了价位窗口（绝对价差 1500 元）后，
+#    limit 小时窗口会进一步收窄，导致「台数相等」不再成立。
+#    这两条真正要验的是「预算写法能不能解析成同一个数」，
+#    所以直接读返回里的 applied.budget，不靠台数间接判断。
+# 2026-12-03：价差窗口锚点已改成「预算本身」，同一预算各种写法
+# 返回结果完全一致（不会再因 limit 或写法漂移）。这里直接比对台数。
+_b9000 = _json.loads(T.t_search_models(budget=9000, limit=40))["total"]
 for _b in ("9000", "9000元", "¥9000", "9000块"):
-    _r = _json.loads(T.t_search_models(budget=_b, limit=3))
-    ck("budget「%s」解析正确" % _b, _r["total"] == _b9000,
+    _r = _json.loads(T.t_search_models(budget=_b, limit=40))
+    ck("budget「%s」与整数 9000 同效" % _b, _r["total"] == _b9000,
        "%d vs %d" % (_r["total"], _b9000))
-_r = _json.loads(T.t_search_models(budget="八千", limit=3))
-ck("budget「八千」= 8000", _r["total"] == _json.loads(
-    T.t_search_models(budget=8000, limit=3))["total"], "%d 台" % _r["total"])
+_b8000 = _json.loads(T.t_search_models(budget=8000, limit=40))["total"]
+_r = _json.loads(T.t_search_models(budget="八千", limit=40))
+ck("budget「八千」与整数 8000 同效", _r["total"] == _b8000,
+   "%d vs %d" % (_r["total"], _b8000))
 # 0 / 负数 要忽略（按 0 过滤会把库清空，模型会答"库里没有"）
 for _b in (0, -100):
     _r = _json.loads(T.t_search_models(budget=_b, limit=3))
@@ -211,7 +225,11 @@ _r = _json.loads(T.t_search_models(keyword="枪神", limit=10))
 ck("枪神能查到", _r["total"] >= 3, "%d 台" % _r["total"])
 # 库里没有的牌子，查出来应该是 0 且带告知
 _r = _json.loads(T.t_search_models(keyword="MacBook", limit=5))
-ck("MacBook 确实不在库", _r["total"] == 227, "忽略关键词后 %d 台" % _r["total"])
+# 关键词被忽略后返回全库（数量随池子规模变，这里只校验「确实没有 MacBook」）
+ck("MacBook 确实不在库",
+   all("macbook" not in str(x.get("name") or "").lower()
+       for x in (_r.get("items") or [])),
+   "返回 %d 台，无 MacBook" % _r["total"])
 ck("MacBook 有告知被忽略", bool(_r.get("warnings")), str(_r.get("warnings"))[:40])
 
 print()
@@ -316,8 +334,12 @@ for _t in ("华为 MateBook 14", "小米Book Pro 14", "荣耀 MagicBook Pro"):
 # 端到端：完整品牌统计过 linkify 后数字还在
 _brand = T.t_stats("brand")
 _linked = AP.linkify(_brand)
+# ⚠️ 2026-12-03：不写死某个品牌的台数（过滤后各品牌都变了）。
+#    改成「所有品牌后面都紧跟台数」，这正是这条断言要守的东西。
+_brand_pairs = _re.findall(r"([\u4e00-\u9fff]{2,6})\s*(\d+)\s*台", _linked)
 ck("品牌统计过 linkify 后数字还在",
-   "荣耀 7 台" in _linked or "荣耀 7" in _linked, _linked[:60])
+   len(_brand_pairs) >= 5, "识别到 %d 组「品牌+台数」：%s"
+   % (len(_brand_pairs), _brand_pairs[:3]))
 ck("linkify 不吃「N 台」", not _re.search(
     r"[\u4e00-\u9fff]{2,6}台(?!\d)", _linked), _linked[:60])
 
@@ -360,7 +382,12 @@ ck("收窄时汇报 dropped_by", bool(_r.get("dropped_by")),
 #    原来断言「共 227 台」是因为品类词被忽略；
 #    现在 stats(gpu, keyword='游戏本') 应该只看游戏本（117 台）——
 #    模型传 keyword='gaming' 想表达的就是这个，忽略它等于丢掉意图。
-for _kw, _want in (("游戏本", 117), ("笔记本", 227), ("好一点的显卡", 227)):
+# ⚠️ 2026-12-03：不写死台数。品类词按品类过滤，其它词退回全库。
+_pool_now = len(idx["pool"])
+_gaming_now = len([x for x in idx["pool"] if x.get("cat") == "gaming"])
+for _kw, _want in (("游戏本", _gaming_now),
+                   ("笔记本", _pool_now),
+                   ("好一点的显卡", _pool_now)):
     _s = T.t_stats("gpu", keyword=_kw)
     ck("stats「%s」= %d 台" % (_kw, _want),
        "共 %d 台" % _want in _s, _s[:40])
@@ -384,7 +411,8 @@ print("=" * 80)
 _n_full = T.t_stats("price")
 for _kw in ("9000", "¥9000", "9000元"):
     _s = T.t_stats("price", keyword=_kw)
-    ck("纯数字「%s」被忽略" % _kw, "共 227 台" in _s, _s[:36])
+    ck("纯数字「%s」被忽略" % _kw,
+       ("共 %d 台" % len(idx["pool"])) in _s, _s[:40])
     ck("「%s」有说明被忽略" % _kw, "已忽略" in _s)
 # 真实型号关键词必须仍然生效
 ck("RTX5060 仍生效", "共 41 台" in T.t_stats("gpu", keyword="RTX5060"))

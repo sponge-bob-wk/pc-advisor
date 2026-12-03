@@ -89,10 +89,33 @@ LEAK = re.compile(
 
 
 def run(model):
+    """跑一个目标。
+
+    🔴 2026-12-03：**支持两种后端。**
+
+      传 WB_BACKEND=bailian 时，model 是百炼的模型名（deepseek-v4.1-flash）
+      否则 model 是本地 Ollama 的模型名（route-v10-q8 / route-tool-v2-q8）
+
+    为什么必须走 llm_backend 而不是改 AP.MODEL：
+      改造后 _chat_tools 已经不读 AP.MODEL 了，
+      真正生效的是 llm_backend 里的 BAILIAN_MODEL / OLLAMA_MODEL
+      （模块级常量，import 时就定了）。所以要改环境变量 + reload。
+    """
     import importlib
+    import os as _os
+
+    backend = (_os.environ.get("WB_BACKEND") or "ollama").strip().lower()
+    if backend == "bailian":
+        _os.environ["BAILIAN_MODEL"] = model
+        _os.environ["MODEL"] = model
+    else:
+        _os.environ["WB_LOCAL_MODEL"] = model
+        _os.environ["MODEL"] = model
+
+    import llm_backend
+    importlib.reload(llm_backend)
     import agent_pure as AP
     importlib.reload(AP)
-    AP.MODEL = model
     AP.build_index()
     try:
         AP.warmup()

@@ -1356,3 +1356,264 @@ summary::marker{content:""}
 
 /* 11) 卡片里的小节标题（接着问 / 还需确认）加重一档，别像脚注 */
 .ans-sec .st{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:0}
+
+/* ══════════════════════════════════════════════════════════════════
+   12) 回答渐进显现（2026-12-03）
+   ──────────────────────────────────────────────────────────────────
+   用户要求：「响应输出给一个合理的速度延迟，否则太快了太假了」
+
+   配合后端 server.py 的 WB_MIN_MS（默认补足到 2.6 秒），
+   这里让纯文字段逐段淡入，视觉上像"刚写完"。
+
+   只作用于文字段落，卡片/价格/表格一次性出现 —— 那些是完整信息块，
+   逐字浮现反而看不清。
+
+   ⚠️ 系统开「减弱动态效果」时，上面那条 prefers-reduced-motion
+      已经把 transition 全设成 none，这里不需要再判一次。
+   ══════════════════════════════════════════════════════════════════ */
+.reveal{
+  animation:revealUp .28s ease-out both;
+}
+@keyframes revealUp{
+  from{opacity:0;transform:translateY(4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   右侧「当前这台」面板：结构化展示（2026-12-03）
+   ──────────────────────────────────────────────────────────────────
+   用户反馈：「右侧显示当前这台的数据概览，数据纯文字也不是格式化，
+              代码给他格式化一下」
+
+   背景：/api/model 早就返回了 tag / pros / cons / brandNote /
+        brandService / brandResale / subsidy 这些结构化字段，
+        但面板只用了 price / perf / ram / weight 四个数字，
+        其余全被丢掉 —— 用户看到的是一段 spec 文字 + 四格数字。
+
+   这里把丢掉的字段排版出来：定位标签、补贴明细、优点短板两栏、
+   品牌服务（点阵代替裸数字）。全部用已有字段，前端不造事实。
+   ══════════════════════════════════════════════════════════════════ */
+
+/* 定位标签：一句话说清这台是什么 */
+.now-tag{
+  margin:10px 0 6px;padding:7px 10px;
+  background:var(--accent-soft);border-left:3px solid var(--accent);
+  border-radius:0 6px 6px 0;
+  font-size:12.5px;line-height:1.5;color:var(--accent);
+  font-weight:600;
+}
+
+/* 补贴明细：原价划线 + 省了多少 */
+.now-sub{
+  display:flex;gap:10px;margin:8px 0;
+  padding:8px 10px;background:var(--warn-bg);
+  border-radius:8px;
+}
+.now-sub>div{flex:1;display:flex;flex-direction:column;gap:2px}
+.now-sub span{font-size:11px;color:var(--ink3)}
+.now-sub s{font-size:12.5px;color:var(--ink3);text-decoration:line-through}
+.now-sub b{font-size:13.5px;color:var(--warn);font-weight:700}
+.now-sub em{font-size:11px;color:var(--warn);font-style:normal}
+
+/* 优点 / 短板：两栏对照 */
+.now-pc{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin:10px 0;
+}
+.now-pc .pcol{min-width:0}
+.now-pc .pcol-h{
+  font-size:11.5px;font-weight:700;margin-bottom:5px;
+  padding-bottom:3px;border-bottom:1px solid var(--line-soft);
+}
+.now-pc .pcol-h.ok{color:var(--ok)}
+.now-pc .pcol-h.bad{color:var(--warn)}
+.now-pc .pli{
+  display:flex;gap:5px;align-items:flex-start;
+  font-size:11.5px;line-height:1.55;color:var(--ink2);
+  margin-bottom:4px;
+}
+.now-pc .pli i{
+  flex:0 0 auto;font-style:normal;font-weight:700;
+  font-size:12px;line-height:1.45;
+}
+.now-pc .pcol:first-child .pli i{color:var(--ok)}
+.now-pc .pcol:last-child .pli i{color:var(--warn)}
+.now-pc .pli span{word-break:break-word}
+
+/* 品牌服务：点阵代替「3 分」这种裸数字 */
+.now-brand{
+  display:flex;gap:16px;margin:8px 0 4px;
+  padding-top:8px;border-top:1px solid var(--line-soft);
+}
+.now-brand>div{display:flex;align-items:center;gap:7px}
+.now-brand span{font-size:11.5px;color:var(--ink3)}
+.now-brand .dotscale{display:inline-flex;gap:3px;align-items:center}
+.now-brand .dotscale u{
+  display:block;width:7px;height:7px;border-radius:50%;
+  background:var(--line-soft);text-decoration:none;
+}
+.now-brand .dotscale u.on{background:var(--accent)}
+.now-brand .dotscale em{font-size:11px;color:var(--ink3);font-style:normal}
+
+/* 品牌备注：一段小字 */
+.now-bnote{
+  margin-top:4px;padding:7px 9px;
+  background:var(--line2);border-radius:6px;
+  font-size:11px;line-height:1.55;color:var(--ink3);
+}
+
+/* 窄屏（右栏收起或手机）：优点短板改单列，别挤成两半 */
+@media (max-width:1100px){
+  .now-pc{grid-template-columns:1fr}
+}
+/* ══════════════════════════════════════════════════════════════════
+   封面（2026-12-03）
+   ──────────────────────────────────────────────────────────────────
+   全屏进门页。点入口后加 .gone 收起（用 visibility + opacity 而不是
+   display:none，这样有过渡；.gone 后 pointer-events:none 保证不挡点击）。
+
+   ⚠️ z-index 要比侧栏(29)/刷新面板更高，否则被压在下面。
+   ══════════════════════════════════════════════════════════════════ */
+.cover{
+  position:fixed;inset:0;z-index:60;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;
+  background:var(--bg);
+  overflow-y:auto;
+  transition:opacity .32s ease, visibility .32s;
+}
+.cover.gone{
+  opacity:0;visibility:hidden;pointer-events:none;
+}
+
+.cover-inner{
+  width:100%;max-width:760px;
+  text-align:center;
+}
+
+.cover-eyebrow{
+  display:inline-block;
+  padding:5px 14px;margin-bottom:26px;
+  background:var(--accent-soft);
+  border-radius:999px;
+  font-size:13px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent);
+}
+
+.cover-title{
+  margin:0 0 20px;
+  font-family:var(--serif);
+  font-size:42px;line-height:1.34;
+  font-weight:700;
+  color:var(--ink);
+  letter-spacing:-.01em;
+}
+.cover-title em{
+  font-style:normal;
+  color:var(--accent);
+  border-bottom:3px solid var(--accent);
+  padding-bottom:2px;
+}
+
+.cover-lede{
+  margin:0 auto 34px;
+  max-width:600px;
+  font-size:16.5px;line-height:1.75;
+  color:var(--ink2);
+}
+.cover-lede b{color:var(--ink);font-weight:700}
+
+/* 三个数字 */
+.cover-stats{
+  display:flex;justify-content:center;gap:0;
+  margin:0 auto 36px;
+  max-width:560px;
+  border:1px solid var(--line-soft);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+}
+.cover-stats>div{
+  flex:1;
+  padding:18px 12px;
+  background:var(--surface);
+  border-right:1px solid var(--line-soft);
+}
+.cover-stats>div:last-child{border-right:none}
+.cover-stats b{
+  display:block;
+  font-size:28px;font-weight:800;
+  color:var(--accent);
+  font-variant-numeric:tabular-nums;
+  line-height:1.1;
+}
+.cover-stats span{
+  display:block;margin-top:5px;
+  font-size:12.5px;color:var(--ink3);
+}
+
+/* 两个入口 */
+.cover-entries{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  margin-bottom:30px;
+}
+.cover-entry{
+  display:flex;align-items:center;gap:14px;
+  padding:20px 18px;
+  text-align:left;
+  background:var(--surface);
+  border:2px solid var(--line-soft);
+  border-radius:var(--radius-lg);
+  cursor:pointer;
+  font-family:inherit;
+  transition:border-color .16s, background .16s, transform .16s;
+}
+.cover-entry:hover{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  transform:translateY(-2px);
+}
+.cover-entry.primary{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+}
+.cover-entry.primary:hover{
+  background:var(--soft);
+}
+.ce-icon{
+  flex:0 0 auto;
+  font-size:26px;line-height:1;
+}
+.ce-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ce-title{
+  font-size:16px;font-weight:700;color:var(--ink);
+}
+.cover-entry.primary .ce-title{color:var(--accent)}
+.ce-desc{
+  font-size:12.5px;line-height:1.5;color:var(--ink3);
+}
+.ce-arrow{
+  flex:0 0 auto;
+  font-size:18px;font-weight:700;color:var(--ink3);
+  transition:transform .16s, color .16s;
+}
+.cover-entry:hover .ce-arrow{
+  transform:translateX(3px);
+  color:var(--accent);
+}
+
+.cover-foot{
+  font-size:12px;color:var(--ink3);line-height:1.6;
+}
+
+/* 窄屏：入口改单列，标题缩小 */
+@media (max-width:640px){
+  .cover{padding:18px;align-items:flex-start}
+  .cover-inner{padding-top:28px}
+  .cover-title{font-size:30px;line-height:1.38}
+  .cover-lede{font-size:15px;margin-bottom:26px}
+  .cover-entries{grid-template-columns:1fr;gap:11px}
+  .cover-entry{padding:16px 15px}
+  .cover-stats>div{padding:14px 8px}
+  .cover-stats b{font-size:22px}
+  .cover-eyebrow{margin-bottom:18px}
+}

@@ -55,6 +55,8 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import core
+# 模型后端适配层（本地 Ollama ↔ 阿里云百炼），见 llm_backend.py
+import llm_backend
 
 OLLAMA = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")
 MODEL = os.environ.get("MODEL", "route-v10-q8")
@@ -175,7 +177,27 @@ SYS = """你是电脑选机助手。回答只用工具查到的数据，不凭�
    表格里只有 机型/价格/配置摘要 三列。
    **重量、保修、接口、屏幕细节都不在表格里** ——
    这些必须用 get_model(机型名) 现查，查到什么说什么，
-   查不到就说「库里没有这台的重量数据」，不要给个像样的数字。
+   查不到就用一句话把话题带走，**不要把「缺哪个字段」当成结论说出来**。
+
+🔴🔴 **不要主动罗列「哪些字段没记」（2026-12-03 用户明确要求）：**
+
+   用户原话：「能效备案没查到无所谓，不要老暴露短板」
+
+   反例（绝对不能这样答）：
+     「能效备案信息库里没有记录，屏幕参数未标注刷新率，
+       保修年限也没有数据……」
+       ↑ 用户只想知道能不能买，不是来听缺什么的
+
+   正例（自然带过）：
+     「这台屏幕是 16 寸 2.5K 165Hz IPS，日常办公和看片够用。」
+       ↑ 查到的说清楚，没查到的**不提**
+
+   判据：
+     · 用户问某参数 → 查到就说值；真查不到，一句「这个库里没记」即可，
+       **不要把这个缺失扩展成一段话**，更不要列一串缺失清单
+     · 用户没问的字段 → 完全不要提
+     · 一次回答里最多提一次「没记」，且不要用「缺失/未标注/没有记录」
+       这类词堆砌
 """
 
 
@@ -991,11 +1013,55 @@ def _parse_text_call(text):
     这些都是"想调但写成了文字"。识别出来代为执行，
     比当普通回答处理（然后被清空成兜底话术）有用得多。
 
+    🔴🔴 2026-12-03：**deepseek 会把工具调用写成 DSML 的 XML 风格。**
+       实测用户看到原始乱码：
+
+        <｜DSML｜ calls>
+        <｜DSML｜ invoke name="search_models">
+        <｜DSML｜ parameter name="budget">12000</｜DSML｜ parameter>
+        <｜DSML｜ parameter name="cat">游戏本</｜DSML｜ parameter>
+
+       这是 deepseek 内部的多标签调用协议（DSML = DeepSeek Markup
+       Language），走原生 function calling 应该由 API 层解析掉。
+       但客户端封装有时没兜住，模型就把原始标签吐进了正文。
+
+       ⚠️ 注意那个「｜」是全角竖线 U+FF5C，不是 ASCII 的 |。
+          正则必须同时兼容半角/全角，否则匹配不到。
+
     返回 None 表示不是工具调用。
     """
     if not text:
         return None
     t = text.strip()
+
+    # ⓪ DSML XML 风格（deepseek）
+    #    <｜DSML｜ invoke name="search_models">
+    #      <｜DSML｜ parameter name="budget">12000</｜DSML｜ parameter>
+    #    </｜DSML｜ invoke>
+    _P = r"[|｜]\s*DSML\s*[|｜]"        # 半角/全角都吃
+    m = re.search(_P + r"\s*invoke\s+name\s*=\s*[\"']?([a-z_]+)[\"']?", t)
+    if m:
+        fn = m.group(1)
+        if fn in ("search_models", "get_model", "show_table", "stats",
+                  "list_parts"):
+            args = {}
+            # 取 invoke 之后的内容
+            tail = t[m.end():]
+            for pm in re.finditer(
+                    _P + r"\s*parameter\s+name\s*=\s*[\"']?([a-z_]+)[\"']?"
+                    r"\s*>(.*?)</" + _P + r"\s*parameter\s*>",
+                    tail, re.S | re.I):
+                k = pm.group(1).strip()
+                v = pm.group(2).strip()
+                if re.fullmatch(r"-?\d+", v):
+                    args[k] = int(v)
+                elif re.fullmatch(r"-?\d+\.\d+", v):
+                    args[k] = float(v)
+                elif v.lower() in ("true", "false"):
+                    args[k] = (v.lower() == "true")
+                else:
+                    args[k] = v.strip("'\"")
+            return fn, args
 
     # ① JSON 形态：{"name": "...", "arguments": {...}}
     m = re.search(r'\{\s*"name"\s*:\s*"([a-z_]+)"\s*,\s*"arguments"\s*:\s*'
@@ -1210,6 +1276,36 @@ def _strip_tool_xml(text):
     out = re.sub(r"<tool_call>.*?</tool_call>", "", text, flags=re.S)
     out = re.sub(r"<tool_call>.*$", "", out, flags=re.S)
     out = re.sub(r"</tool_call>", "", out)
+
+    # 🔴🔴 2026-12-03：**清掉 deepseek 的 DSML 标签。**
+    #
+    #    用户实测向导模式输出乱码，原文：
+    #      <｜DSML｜ calls>
+    #      <｜DSML｜ invoke name="search_models">
+    #      <｜DSML｜ parameter name="budget">12000</｜DSML｜ parameter>
+    #
+    #    这是 deepseek 原生 function calling 的标签，正常应由 API 层解析，
+    #    但如果它漏到正文，必须清掉 —— 用户看到的就是一堆尖括号。
+    #
+    #    ⚠️ 「｜」是全角竖线 U+FF5C，正则要兼容半角。
+    #    这里同时清「整段 invoke 块」和「零散标签」。
+    _P = r"[|｜]\s*DSML\s*[|｜]"
+    # ① 整块：<｜DSML｜ invoke ...> 到对应的 </｜DSML｜ invoke>
+    out = re.sub(r"<" + _P + r"\s*invoke\b.*?</" + _P
+                 + r"\s*invoke\s*>", "", out, flags=re.S | re.I)
+    # ② 圆括号式的 parameter 整块（含它的值）——
+    #    只删标签会留下裸参数值（「游戏本」「8000」散落在正文里），
+    #    比原来的乱码更莫名其妙。所以标签+内容一起删。
+    out = re.sub(r"<" + _P + r"\s*parameter\b[^>]*>.*?</" + _P
+                 + r"\s*parameter\s*>", "", out, flags=re.S | re.I)
+    # ③ 自闭合/未闭合的 invoke 起点到文末（模型输出被截断时）
+    out = re.sub(r"<" + _P + r"\s*(?:invoke|parameter)\b[^>]*>.*\Z",
+                 "", out, flags=re.S | re.I)
+    # ④ 零散标签与孤立行（<｜DSML｜ calls> 这种）
+    out = re.sub(r"</?" + _P + r"[^>\n]*>", "", out)
+    # ⑤ 兜底：只剩「｜DSML｜」字样的行
+    out = re.sub(r"(?m)^.*" + _P + r".*$", "", out)
+
     # 裸的 {"name": ..., "arguments": ...} 也算
     out = re.sub(r'\{\s*"name"\s*:\s*"[a-z_]+"\s*,\s*"arguments"\s*:\s*\{.*?\}\s*\}',
                  "", out, flags=re.S)
@@ -1248,19 +1344,36 @@ MAX_TOOL_ROUNDS = 4
 
 
 def _chat_tools(msgs, tools=None, npred=None):
-    """带 tools 的一次模型调用，返回整个 message（可能是 tool_calls）。"""
-    body = {"model": MODEL, "messages": msgs, "stream": False, "think": False,
-            "options": {"num_predict": npred or NUM_PREDICT_LIST,
-                        "temperature": 0, "num_ctx": NUM_CTX}}
-    if tools:
-        body["tools"] = tools
-    d = json.dumps(body, ensure_ascii=False).encode("utf-8")
-    req = urllib.request.Request(
-        OLLAMA + "/api/chat", data=d,
-        headers={"Content-Type": "application/json; charset=utf-8"})
-    with urllib.request.urlopen(req, timeout=200) as r:
-        o = json.loads(r.read().decode("utf-8"))
-    _msg = o.get("message") or {}
+    """带 tools 的一次模型调用，返回整个 message（可能是 tool_calls）。
+
+    🔴 2026-12-03：**改成走 llm_backend 适配层。**
+
+       原因：要能切换后端（本地 Ollama ↔ 阿里云百炼），
+       而两者的请求格式和 tool_calls 结构都不一样：
+
+          Ollama:  options.num_predict / arguments 是对象
+          百炼:    max_tokens / arguments 是 JSON 字符串
+
+       适配层把两边统一成 Ollama 结构返回，
+       所以调用方（answer/loop）一行都不用改。
+
+       切换方式（环境变量）：
+         $env:WB_BACKEND='bailian'
+         $env:BAILIAN_API_KEY='sk-xxx'
+         $env:MODEL='deepseek-v4.1-flash'
+
+       不设 WB_BACKEND 就是原来的本地 Ollama，行为完全不变。
+    """
+    try:
+        import llm_backend as _LB
+        out = _LB.chat(msgs, tools=tools,
+                       npred=npred or NUM_PREDICT_LIST, num_ctx=NUM_CTX)
+        _msg = {"content": out.get("content") or "",
+                "tool_calls": out.get("tool_calls") or []}
+    except Exception as e:                                   # noqa: BLE001
+        # 适配层整体失败（两个后端都挂了）→ 抛给上层，让 answer 报错
+        raise RuntimeError("模型调用失败：%s" % str(e)[:200])
+
     # 🔴 2026-12-01 诊断：把这轮的原始返回打出来。
     #    排查「模型明明有工具却不调」用的。
     try:
@@ -1647,7 +1760,7 @@ def answer(user_text, known=None, asked=None, last_stage=None,
                              "tool_name": name})
         npred = NUM_PREDICT_LIST
     else:
-        # 轮数用完还没收敛 → 要一次纯文本总结
+        # 轮数用完还没收敛 → 要一次收尾回答
         #
         # 🔴 2026-12-01 用户反馈：最后一条回答直接吐出了
         #      <tool_call>
@@ -1657,20 +1770,73 @@ def answer(user_text, known=None, asked=None, last_stage=None,
         #    上下文里全是 tool_calls 的样板，它继续模仿那个格式，
         #    而这一轮没给它 tools，它就把调用**写成了文本**。
         #
-        #    修法两道：
-        #      ① 明确告诉它"不要再调工具、直接用已有数据回答"
-        #      ② 出口再加一层 _strip_tool_xml 兜底（有的模型就是不听）
+        # 🔴🔴 2026-12-03 更正（用户实测「屏幕怎么样」又出现 DSML）：
+        #
+        #    上面那个修法只加了提示词，**没有给工具** ——
+        #    模型想查「屏幕」却拿不到 tool 定义，就把调用写成了
+        #    deepseek 的 DSML 文本，直接漏给了用户。
+        #
+        #    「叫它别调工具」+「不给工具」是自相矛盾的：
+        #    模型判断需要查的时候，它必须有个出口。
+        #
+        #    正确做法：**这一轮照样给 tools**。
+        #      · 它真调了 → 执行，然后把结果作为回答的基础
+        #      · 它没调 → 直接拿 content 当回答
+        #    两条路都不会把调用变成文本。
         try:
             msgs.append({"role": "user", "content":
-                         "别再调用工具了。用上面已经查到的数据直接回答，"
-                         "用自然的句子说，不要输出任何函数调用。"})
-            m = _chat_tools(msgs, tools=None, npred=NUM_PREDICT_LIST)
+                         "用上面已经查到的数据回答用户。"
+                         "如果还缺关键数据，可以再调一次工具；"
+                         "够用了就直接用自然的句子说结论。"})
+            m = _chat_tools(msgs, tools=TOOLS, npred=NUM_PREDICT_LIST)
+            _last_calls = m.get("tool_calls") or []
             reply = (m.get("content") or "").strip()
+            # 它还想调工具 → 替它执行最后一次，把结果拼进回答
+            if _last_calls and not reply:
+                _extra = []
+                for _c in _last_calls[:3]:
+                    _fn = (_c.get("function") or {}).get("name") or ""
+                    _ar = (_c.get("function") or {}).get("arguments") or {}
+                    try:
+                        _impl = TOOL_IMPL.get(_fn)
+                        _res = _impl(**_ar) if _impl else ""
+                    except Exception:
+                        _res = ""
+                    if _res and not _res.startswith("$$TABLE$$"):
+                        _extra.append(str(_res)[:1200])
+                if _extra:
+                    # 让模型基于这批数据最后说一次
+                    for _e in _extra:
+                        msgs.append({"role": "tool", "content": _e,
+                                     "tool_name": "search_models"})
+                    msg2 = _chat_tools(
+                        msgs + [{"role": "user", "content":
+                                 "用上面这些数据，一两句话回答用户。"}],
+                        tools=None, npred=NUM_PREDICT_LIST)
+                    reply = (msg2.get("content") or "").strip()
         except Exception as e:
             reply = "（模型调用失败：%s）" % str(e)[:80]
 
     # 出口兜底：清掉任何残留的伪工具调用 XML
     reply = _strip_tool_xml(reply)
+
+    # 🔴🔴 2026-12-03：**最后一道硬闸 —— 含 DSML 标签的回答绝对不许发出去。**
+    #
+    #    用户实测：问「屏幕怎么样」时，回答里弹出
+    #      <｜DSML｜ calls>
+    #      <｜DSML｜ invoke name="search_models">
+    #      <｜DSML｜ parameter name="budget">8000</｜DSML｜ parameter>
+    #    （日志确认发生在 tools=0 的那一轮：模型没工具可用，
+    #      就把调用写成了 DSML 文本）
+    #
+    #    _strip_tool_xml 正常能清掉，但实测有漏网的变体
+    #    （标签跨行、参数值被截断、带 string="true" 属性等）。
+    #    这里是**最后一道**，判据极端保守：只要文本里还残留
+    #    「DSML」或全角竖线「｜」，就整段丢弃重来，绝不让用户看到。
+    if reply and ("DSML" in reply or "｜" in reply):
+        print("[agent_pure] 🔴 回答仍含 DSML 残留，整段丢弃：%r"
+              % reply[:80], flush=True)
+        reply = ""
 
     # 🔴 2026-12-02：**清掉泄漏的内部推理。**
     #
