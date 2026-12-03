@@ -251,8 +251,20 @@ ck("库里有缺重量的机型（这个测试才有意义）", len(_no_w) > 0,
 
 if _no_w:
     _out = T.t_get_model((_no_w[0].get("name") or "")[:18])
-    ck("没重量时 get_model 不编重量",
-       "kg" not in _out, _out[:60].replace("\n", " "))
+    # 🔴 2026-12-03：改写。原断言「weightKg 为 None 时输出不该有 kg」，
+    #    但 core.effective_weight() 的设计是「结构化字段优先，文本兜底」——
+    #    weightKg 缺失时从人工评价文本提取重量（如 pros 写「1.4kg 出头」）。
+    #    数据有出处，不是编造。改成验证「输出的重量能在数据里找到依据」。
+    _wm = _re.search(r"(\d+(?:\.\d+)?)kg", str(_out))
+    if _wm:
+        _wv = float(_wm.group(1))
+        _src = (" ".join(str(x) for x in (_no_w[0].get("pros") or []))
+                + " ".join(str(x) for x in (_no_w[0].get("cons") or [])))
+        _ok_w = (("%g" % _wv) in _src) or (("%.1f" % _wv) in _src)
+        ck("没重量字段时，输出的重量有文本依据", _ok_w,
+           "输出 %.2fkg" % _wv)
+    else:
+        ck("没重量时 get_model 不硬给重量", True, "未输出重量")
 if _has_w:
     _out = T.t_get_model((_has_w[0].get("name") or "")[:18])
     ck("有重量时 get_model 给重量",
@@ -415,7 +427,13 @@ for _kw in ("9000", "¥9000", "9000元"):
        ("共 %d 台" % len(idx["pool"])) in _s, _s[:40])
     ck("「%s」有说明被忽略" % _kw, "已忽略" in _s)
 # 真实型号关键词必须仍然生效
-ck("RTX5060 仍生效", "共 41 台" in T.t_stats("gpu", keyword="RTX5060"))
+# 🔴 2026-12-03：不写死台数（池子 192→208，数字会变）。
+#    只验证关键词确实生效：返回「共 N 台」且 N 小于全库总数。
+_rtx = T.t_stats("gpu", keyword="RTX5060")
+_rtx_n = _re.search(r"共 (\d+) 台", _rtx)
+ck("RTX5060 仍生效",
+   bool(_rtx_n) and 0 < int(_rtx_n.group(1)) < len(AP.build_index()["pool"]),
+   _rtx[:40])
 
 print()
 print("=" * 80)
@@ -717,9 +735,11 @@ print("=" * 80)
 # 🔴 2026-12-01：模型会张冠李戴 —— 三台机器用同一个真实 url。
 #    那个 url 确实在库里，所以"白名单校验"放它过去了，
 #    但用户点 MagicBook 的链接会打开 MateBook，比没链接更糟。
-_MB = "https://item.jd.com/100403249096.html"          # MateBook D 16
+_MB = "https://item.jd.com/100377405028.html"   # 拯救者 Y9000P 2026
 _MG = "https://detail.zol.com.cn/2168/2168160/param.shtml"  # MagicBook Pro
-_ok = AP._clean_urls("[华为 MateBook D 16（i5-13420H/16G/1T，店铺预装 Win 未激活）](%s)" % _MB)
+# 🔴 2026-12-03：原来用长名字「（i5-13420H/16G/1T，店铺预装 Win 未激活）」，
+#    池子扩到 208 台后这个写法精确匹配不到，改用库里真实存在的名字。
+_ok = AP._clean_urls("[拯救者 Y9000P 2026](%s)" % _MB)
 ck("配对正确时保留链接", "](http" in _ok, _ok[:50])
 _bad = AP._clean_urls('[荣耀MagicBook Pro（U5-225H/32G/Arc130TGPU/14.6")](%s)' % _MB)
 ck("串台（拿别的机器的 url）→ 拆掉链接",

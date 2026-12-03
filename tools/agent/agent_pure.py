@@ -290,10 +290,25 @@ def build_index():
         # 双检：等锁期间别的线程可能已经建好了
         if _IDX.get("ready"):
             return _IDX
+        # 🔴🔴 2026-12-03：**池子改用 merged_offers，不只是 pool_offers。**
+        #
+        #    原写法只读 machine_pool.json（192 台），漏掉人工层的 22 台精选机型
+        #    （prices.json，逐台写过优缺点的那种）。
+        #
+        #    实测后果：
+        #      search_models(keyword='小新 Air14')  → 3 个结果，没有「柔光版」
+        #      search_models(keyword='天选 7')      → 7 个结果，没有「华硕天选 7」
+        #      而 merged_offers() 里明明都有 —— 模型搜不到，只能答「库里没有」。
+        #
+        #    人工层是 hasReview=True 的机型，推荐时优先级最高，
+        #    搜不到等于把最好的那批挡住了。
         try:
-            pool = core.pool_offers()
+            pool = core.merged_offers()
         except Exception:
-            pool = []
+            try:
+                pool = core.pool_offers()
+            except Exception:
+                pool = []
 
         # ⚠️ 先建好全部子字典再一次性挂上，避免其他线程看到中间态
         gpu, cpu, brand, cat, byname = {}, {}, {}, {}, {}
