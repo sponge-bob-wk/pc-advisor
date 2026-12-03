@@ -1426,11 +1426,26 @@ def _chat_tools(msgs, tools=None, npred=None):
 
     # 🔴 2026-12-01 诊断：把这轮的原始返回打出来。
     #    排查「模型明明有工具却不调」用的。
+    #
+    # 🔴 2026-12-03：**补上调用参数。**
+    #    原来只打工具名，排查「超预算机型怎么混进来的」时看不到
+    #    show_table 传的序号是多少，只能靠猜。
+    #    参数很短（几个数字），打出来不影响日志体积。
     try:
-        print("[_chat_tools] tools=%d msgs=%d → tool_calls=%s content=%r"
+        _calls = _msg.get("tool_calls") or []
+        _desc = []
+        for _c in _calls[:6]:
+            _fn = _c.get("function") or {}
+            _nm = _fn.get("name")
+            _ar = _fn.get("arguments")
+            if isinstance(_ar, dict):
+                _s = json.dumps(_ar, ensure_ascii=False)
+            else:
+                _s = str(_ar)
+            _desc.append("%s(%s)" % (_nm, _s[:60] if len(_s) > 60 else _s))
+        print("[_chat_tools] tools=%d msgs=%d → %s content=%r"
               % (len(tools or []), len(msgs),
-                 [(c.get("function") or {}).get("name")
-                  for c in (_msg.get("tool_calls") or [])],
+                 _desc or "[]",
                  (_msg.get("content") or "")[:60]), flush=True)
     except Exception:
         pass
@@ -1789,11 +1804,39 @@ def answer(user_text, known=None, asked=None, last_stage=None,
                             cards.append(_c)
                 elif name == "search_models" and isinstance(result, str):
                     _j = json.loads(result)
-                    _by_name = {}
+                    # 🔴🔴 2026-12-03：**按 id 匹配，不按名字。**
+                    #
+                    #    实测事故：用户问「8000块打游戏，要独显」，
+                    #    模型回「8000 以内带独显的游戏本…」，但卡片里有一台 ¥8848。
+                    #
+                    #    根因：库里同名不同价的机型（6 组），例如
+                    #      联想拯救者（i714650HX/16G/RTX4050/16.0"）
+                    #        ├─ zol-2103841  ¥8848
+                    #        └─ zol-1974296  ¥7499
+                    #    原来按 display_name 反查，setdefault 只留第一台（¥8848），
+                    #    于是 search 筛出的 ¥7499 被替换成了 ¥8848。
+                    #
+                    #    改法：按 id 精确匹配。优先用 _last_items()（完整对象），
+                    #    它的顺序就是 search 的返回顺序，和 n 一一对应。
+                    _by_id = {}
                     for _o in build_index()["pool"]:
-                        _by_name.setdefault(display_name(_o), _o)
-                    for _it in (_j.get("items") or [])[:5]:
-                        _o = _by_name.get(_it.get("name"))
+                        _by_id[str(_o.get("id"))] = _o
+                    _last = _TOOL_MOD.get_last_items_snapshot() or []
+                    _name_fallback = {}
+                    for _o in _last:
+                        _name_fallback[display_name(_o)] = _o
+                    for _qi, _it in enumerate((_j.get("items") or [])[:5]):
+                        # ① 先用 _last_items 的位置（最准，和 n 对应）
+                        _o = None
+                        _n = _it.get("n")
+                        if isinstance(_n, int) and 1 <= _n <= len(_last):
+                            _o = _last[_n - 1]
+                        # ② 再用 id
+                        if _o is None and _it.get("id"):
+                            _o = _by_id.get(str(_it.get("id")))
+                        # ③ 最后才按名字（且只在 _last 范围内，避免串到同名的贵机型）
+                        if _o is None:
+                            _o = _name_fallback.get(_it.get("name"))
                         if _o is None:
                             continue
                         _c = to_card(_o)

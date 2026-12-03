@@ -68,6 +68,15 @@ def _last_items():
         return list((_STATE.get(_uid()) or {}).get("items") or [])
 
 
+def get_last_items_snapshot():
+    """上一轮 search_models 的完整对象列表（公开接口）。
+
+    🔴 2026-12-03：agent_pure 收集 cards 时要用它 —— 按**位置/ID** 匹配，
+    不能按名字（库里有同名不同价的机型，按名字会串到贵的那台）。
+    """
+    return _last_items()
+
+
 def _set_last_items(items):
     with _STATE_LOCK:
         cur = _STATE.setdefault(_uid(), {})
