@@ -125,3 +125,6 @@ _backup_modelfiles/
 
 # 运行日志（不进版本库）
 logs/
+
+# Office 临时锁文件
+~$*
