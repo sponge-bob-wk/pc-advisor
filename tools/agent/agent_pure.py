@@ -95,7 +95,12 @@ SYS = """你是电脑选机助手。回答只用工具查到的数据，不凭�
 - get_model(name)        某台的完整参数
 - show_table(n=[序号])   把挑好的几台渲染成表格（价格链接由程序填）
 - stats(field)           全库统计（field: gpu/cpu/brand/cat/price/weight）
-- list_parts(kind)       台式机配件
+- list_parts(kind, budget) 台式机配件（一次给 6 个，按价格升序）
+
+🔴 **台式机只调 list_parts，一次就够。** 不要连着调三五次想把配件查全 ——
+   工具已经告诉你 total 是多少，需要更多就一次把 limit 调大。
+   实测反例：用户问「七八千的1T固态的台式机」，模型连调 9 次 list_parts，
+   耗尽轮次后一个字都没答出来。
 
 工具返回里如果有 warnings，说明某个条件没生效，按提示处理。
 
@@ -1585,10 +1590,16 @@ def answer(user_text, known=None, asked=None, last_stage=None,
 
     for _round in range(MAX_TOOL_ROUNDS):
         _rounds_done = _round + 1
-        # 🔴 2026-12-02：前几轮只给 220 token（够调工具），
-        #    最后一轮才给足 —— 避免模型在"决定调哪个工具"时写长篇推理。
-        #    实测「把所有机型列出来」第1轮写了 1329 字、花 13.7 秒。
-        _np = 220 if _round < MAX_TOOL_ROUNDS - 1 else NUM_PREDICT_LIST
+        # 🔴 2026-12-02：前几轮限制生成长度 —— 避免模型在"决定调哪个工具"时
+        #    写长篇推理（实测「把所有机型列出来」第1轮写了 1329 字、花 13.7 秒）。
+        #
+        # 🔴🔴 2026-12-03 修正：**220 对 deepseek 太紧了。**
+        #    实测台式机场景：第1轮 tool_calls=[] 且 content='' —— 一个字都没出。
+        #    原因是它要同时判断「台式机该先查哪个配件」+ 生成多个工具调用，
+        #    220 token 在写完调用前就耗尽，于是两头空。
+        #    调成 420：够写 3-4 个工具调用（单次约 114 token），
+        #    仍比原来 600 省三分之一。
+        _np = 420 if _round < MAX_TOOL_ROUNDS - 1 else NUM_PREDICT_LIST
         try:
             m = _chat_tools(msgs, tools=TOOLS, npred=_np)
         except Exception as e:
@@ -1870,21 +1881,64 @@ def answer(user_text, known=None, asked=None, last_stage=None,
             _was_loop = True
             print("[agent_pure] 检测到死循环式输出，跳过重问", flush=True)
     if not reply and not tables and not _was_loop:
-        # 重试两次：4B 模型不稳定，一次可能还是空话或又跑偏。
-        _retry = [m for m in msgs if m.get("role") in ("system", "user")]
+        # 重试两次：模型不稳定，一次可能还是空话或又跑偏。
+        #
+        # 🔴🔴 2026-12-03 修正（用户实测又见 DSML）：
+        #
+        #    原写法有两个错：
+        #      ① 用 `_retry`（只保留 system + user）重新开一个干净对话，
+        #         把**已经查到的工具结果全丢了** —— 模型不知道数据在哪，
+        #         只能重新查
+        #      ② 同时又 `tools=None` —— 想查却没工具
+        #    两者叠加，模型只能把调用写成 DSML 文本吐出来。
+        #
+        #    实测日志（问「七八千的1T固态的台式机」）：
+        #      轮1 list_parts × 4 → 轮2 × 5 → 轮3 空
+        #      → 重问(1) 吐出 <｜DSML｜ calls> → 重问(2) 还是 DSML
+        #      → 8.7 秒得到一句空回答
+        #
+        #    正确做法：**沿用完整的 msgs（含工具结果），并继续给 tools**。
+        #    它要是还想查就让它查，查完自然会说；不想查就直接说。
         for _try in range(2):
             try:
                 print("[agent_pure] 回答被清空，重问（第 %d 次）" % (_try + 1),
                       flush=True)
-                _msgs2 = list(_retry)
+                _msgs2 = list(msgs)
                 _msgs2.append({"role": "user", "content":
-                               "直接回应用户这句话。只输出你要对用户说的话本身，"
-                               "不要写「好的」「我会直接给出答案」这类过渡语，"
-                               "也不要解释你是怎么判断的。"})
-                _m = _chat_tools(_msgs2, tools=None, npred=NUM_PREDICT)
+                               "刚才没给出回答。用上面已经查到的数据，"
+                               "直接回答用户的问题（一两句话即可）。"
+                               "如果数据不够，可以再调一次工具。"})
+                _m = _chat_tools(_msgs2, tools=TOOLS,
+                                 npred=NUM_PREDICT_LIST)
                 _txt = (_m.get("content") or "").strip()
+
+                # 它又调了工具 → 执行一次，再让它基于结果说
+                _tc2 = _m.get("tool_calls") or []
+                if not _txt and _tc2:
+                    _buf = []
+                    for _c in _tc2[:3]:
+                        _fn = (_c.get("function") or {}).get("name") or ""
+                        _ar = (_c.get("function") or {}).get("arguments") or {}
+                        try:
+                            _impl = TOOL_IMPL.get(_fn)
+                            _res = _impl(**_ar) if _impl else ""
+                        except Exception:
+                            _res = ""
+                        if _res and not str(_res).startswith("$$TABLE$$"):
+                            _buf.append(str(_res)[:1500])
+                    if _buf:
+                        for _b in _buf:
+                            _msgs2.append({"role": "tool", "content": _b,
+                                           "tool_name": "search_models"})
+                        _m3 = _chat_tools(
+                            _msgs2 + [{"role": "user", "content":
+                                       "用上面这些数据，一两句话回答问题。"}],
+                            tools=None, npred=NUM_PREDICT_LIST)
+                        _txt = (_m3.get("content") or "").strip()
+
                 if not _txt:
                     continue
+                _txt = _strip_tool_xml(_txt)     # 🔴 先清 DSML 再判断
                 _txt = _strip_reasoning(_txt)
                 # 空话（「好的，我会…」）当作没答出来，再试一次
                 if not _txt or re.fullmatch(
@@ -2082,6 +2136,24 @@ def answer(user_text, known=None, asked=None, last_stage=None,
             nk["_lastFocus"] = _best[1].get("id")
     except Exception:
         pass
+
+    # 🔴🔴 2026-12-03：**最后一道保险 —— 出口前再查一次 DSML。**
+    #
+    #    为什么在这里还要查一次：
+    #      上面虽然清过，但实测仍有偶发漏网（同一句问法有时干净有时带标签）。
+    #      deepseek 在"一次要调多个工具"时会把调用写成 DSML 混进正文，
+    #      而不一定每次都触发上面的清理分支。
+    #
+    #    这里判据极端简单：只要「DSML」或全角竖线「｜」还在，就整段丢弃。
+    #    宁可给一句追问，也不让用户看到尖括号 —— 这是答辩现场的脸面。
+    if reply and ("DSML" in reply or "｜" in reply):
+        print("[agent_pure] 🔴 出口拦截 DSML 残留，已丢弃", flush=True)
+        reply = ""
+
+    # 丢了之后至少给一句有用的话，不留空
+    if not reply and not cards and not tables:
+        reply = ("这台的信息我这边没取全，可以说具体一点吗？"
+                 "比如「预算多少、主要干什么用」，我按这个再找一次。")
 
     return {
         "stage": "pure", "slots": dict(nk), "known": nk,

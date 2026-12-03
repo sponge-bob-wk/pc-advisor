@@ -688,7 +688,17 @@ ck("stats 价格有中位数", "中位" in _s2)
 
 _p = T.t_list_parts("gpu")
 ck("list_parts 显卡有结果", "显卡" in _p or "gpu" in _p.lower())
-ck("list_parts 带链接", "http" in _p)
+# ⚠️ 2026-12-03：改成结构化精简输出了。原断言要 URL，但实测
+#    模型面对 40 个带长链接的配件会反复调工具直到轮次耗尽。
+#    链接由代码渲染表格时补，模型不需要。
+_pd = _json.loads(_p)
+ck("list_parts 返回结构化 JSON", isinstance(_pd, dict) and "items" in _pd)
+ck("list_parts 有总数便于判断",
+   isinstance(_pd.get("total"), int) and _pd["total"] > 0,
+   "total=%s" % _pd.get("total"))
+ck("list_parts 单次不超过 6 个（防模型反复调）",
+   len(_pd.get("items") or []) <= 6, "%d 个" % len(_pd.get("items") or []))
+ck("list_parts 不含 URL（代码渲染时补）", "http" not in _p)
 
 print()
 print("=" * 80)

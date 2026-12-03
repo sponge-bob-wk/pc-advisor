@@ -150,12 +150,18 @@ TOOLS = [
         }}}},
     {"type": "function", "function": {
         "name": "list_parts",
-        "description": "列出台式机配件（显卡/CPU/内存/固态/主板/电源/机箱/散热）的型号和价格链接。",
+        "description": ("列出台式机配件。一次只返回 6 个（按价格从低到高），"
+                          "带总数方便判断。**不要为了『查全』反复调用** —— "
+                          "要更多就调大 limit，不要连着调好几次。"),
         "parameters": {"type": "object", "properties": {
             "kind": {"type": "string",
                      "enum": ["gpu", "cpu", "ram", "ssd", "storage",
                               "motherboard", "psu", "case", "cooler"],
                      "description": "配件类别。显卡=gpu CPU=cpu 内存=ram 固态=ssd"},
+            "budget": {"type": "integer",
+                       "description": "这个配件类型的总预算上限（元）。没提就不传"},
+            "limit": {"type": "integer",
+                       "description": "返回几个，默认 6，最多 20。一般不用传"},
         }, "required": ["kind"]}}},
 ]
 
@@ -836,19 +842,76 @@ def t_stats(field, keyword=None):
     return "不支持的统计字段：%s（可用：brand/cat/gpu/cpu/price/weight）" % field
 
 
-def t_list_parts(kind):
-    """列配件。"""
+def t_list_parts(kind, budget=None, limit=6):
+    """列配件。
+
+    🔴🔴 2026-12-03：**必须精简，否则模型会反复调用直到耗尽轮次。**
+
+       实测日志（用户问「七八千的1T固态的台式机」）：
+         轮1 list_parts × 4 → 返回 4 份各 3000 字符
+         轮2 list_parts × 5 → 又 5 份
+         轮3 空 → 重问 → 吐出 DSML → 再重试 → 还是空
+         最终 8.7 秒得到一个空回答
+
+       根因：原来一次返回最多 40 个配件、每条带完整 URL，
+       单次 2000-3700 字符。模型面对几十个候选项无法收敛，
+       就继续调工具想"再查点"，直到轮数用尽。
+
+       修法：
+         · 支持 budget —— 按预算筛，只给买得起的
+         · 支持 limit —— 默认只给 6 个（够挑一台），不再是 40
+         · 去掉 URL —— 模型不需要看链接（表格由代码渲染）
+         · 按价格排序 —— 让模型看到价格梯度，好挑
+         · 明确告知总数 —— 模型知道"还有更多"，不用再查
+    """
     items, label = AP.lookup_parts(kind, None)
     if not items:
-        return "没有「%s」的配件数据。" % kind
-    lines = ["%s配件 %d 个：" % (label, len(items))]
-    for x in items[:40]:
+        return json.dumps({
+            "kind": kind, "total": 0, "items": [],
+            "warnings": ["没有「%s」的配件数据" % kind],
+        }, ensure_ascii=False)
+
+    total_all = len(items)
+
+    # 预算筛选
+    if budget:
+        try:
+            b = _parse_budget(budget)
+            if b and b > 0:
+                items = [x for x in items if (x.get("price") or 0) <= b]
+        except (TypeError, ValueError):
+            pass
+
+    # 按价格排序（便宜的在前，模型好挑）
+    items = sorted(items, key=lambda x: x.get("price") or 9e9)
+
+    n = max(1, min(int(limit or 6), 20))
+    shown = items[:n]
+
+    rows = []
+    for i, x in enumerate(shown, 1):
         pr = x.get("price")
-        lines.append("%s | %s | %s" % (
-            x.get("name") or "",
-            ("¥%g" % pr) if pr else "-",
-            x.get("url") or ""))
-    return "\n".join(lines)
+        rows.append({
+            "n": i,
+            "name": (x.get("name") or "")[:44],
+            "price": pr,
+        })
+
+    out = {
+        "kind": kind,
+        "label": label,
+        "total": len(items),          # 筛后数量
+        "total_all": total_all,       # 全量数量
+        "shown": len(rows),
+        "items": rows,
+        "hint": "挑配件时用序号；价格已从低到高排序",
+    }
+    if budget:
+        out["budget"] = budget
+    if len(items) > n:
+        out["note"] = ("还有 %d 个没列出（共 %d 个匹配），"
+                       "要更多可以调大 limit" % (len(items) - n, len(items)))
+    return json.dumps(out, ensure_ascii=False)
 
 
 def t_show_table(n=None, ids=None, with_review=False):

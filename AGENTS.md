@@ -443,6 +443,38 @@ followups[]                        ← 该追问的问题
 8. **合并外部补丁只走 `tools/merge_patch.py`。** 它有字段白名单，`cpu/gpu型号/ram.gb/storageGB` 被硬编码拒绝——改这些会直接翻转判定结论，必须人来决定。演练（不带 `--apply`）先看 diff，再真写。
 9. **来源分级（用户 2026-11-11 明确）**：规格类主来源必须是**京东商品页或品牌官网**；第三方报道（IT之家、什么值得买、百科、闽南网等）**只做交叉验证**，不能当主来源。没有主来源的数字不填。evidence 里要写明谁是主来源、谁是交叉。已按此修订：猎刃S（官网+官方渲染图为主）、战7000（京东参数页为主）、无界15X Pro（官网+京东自营为主）。
 
+10. **🔴 每次改完 bug，服务端必须推送。**（用户 2026-12-03 明确要求）
+
+    **改完代码只做一半等于没做。** 必须走完这四步，缺一步都算没完成：
+
+    ```powershell
+    # ① 清字节码 + 杀旧进程 + 重启
+    cd E:\电脑涨价分析\tools\agent
+    Remove-Item __pycache__\*.pyc -Force
+    Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
+      Where-Object { $_.CommandLine -match 'server\.py' } |
+      ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+    Start-Sleep -Seconds 4
+    # 然后按标准参数重新 Start-Process
+
+    # ② 确认服务跑的是新代码
+    #    /api/health 的 code_newer_than_proc 必须是 False
+
+    # ③ 提交
+    git add -A && git commit -m "..."
+
+    # ④ 推送
+    git push origin main
+    ```
+
+    **为什么这条要写进红线**：
+    - 踩过不止一次——改了代码没重启，测了一下午发现跑的是旧字节码
+      （`/api/health` 的 `code_newer_than_proc` 字段就是为此加的）
+    - 只提交不推送，别人（含用户从别的机器）拉不到，等于没改
+    - 只推送不重启，用户当场测的还是旧行为
+
+    **验证口诀**：`代码最新=True` + `git 本地=远端` + 用户能测到新行为。
+
 ---
 
 ## 10. 一句话交接
