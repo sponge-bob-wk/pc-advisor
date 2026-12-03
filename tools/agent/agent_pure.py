@@ -147,6 +147,10 @@ SYS = """你是电脑选机助手。回答只用工具查到的数据，不凭�
 - 问细节：就答这一台
 - 闲聊：正常回应，不用硬塞推荐
 
+**用户说「换一台」「再换」「不要这个」时**：上下文里会写「已经给用户看过：…」，
+里面列出的机型**不要再推荐**，换没出现过的。如果库里确实没有别的可选了，
+就直说「这个条件下库里就这几台」，不要拿同一台凑数。
+
 **不要为了遵守格式而牺牲信息量** —— 用户要的是把问题解决，
 不是看一个符合模板的回答。
 
@@ -1612,7 +1616,47 @@ def answer(user_text, known=None, asked=None, last_stage=None,
         except Exception:
             pass
 
-    msgs.append({"role": "user", "content": user_text or ""})
+    # 🔴🔴 2026-12-03：**告诉模型「已经推荐过哪些」，否则「换一台」会推同一台。**
+    #
+    #    实测：连问「5000以内的游戏本」→「换一台」→「再换一台」，
+    #    三次都是「机械革命无界15X Pro」。
+    #    模型不知道哪些已经给用户看过了，自然又推同一台。
+    #
+    #    seen 里存的是 url 或机型名（见出口的累积逻辑）。
+    #    这里转成人能读的名字，附在提示里。
+    _seen_names = []
+    for _sv in (seen or [])[-12:]:
+        _sv = str(_sv)
+        if _sv.startswith("http"):
+            _o2 = None
+            try:
+                for _cand in build_index()["pool"]:
+                    if _cand.get("url") == _sv:
+                        _o2 = _cand
+                        break
+            except Exception:
+                pass
+            if _o2:
+                _seen_names.append(_o2.get("name"))
+        else:
+            _seen_names.append(_sv)
+    if _seen_names:
+        _ctx.append("已经给用户看过：%s" % "、".join(_seen_names[:8]))
+
+    # 🔴🔴 2026-12-03：**_ctx 原来是死代码 —— 拼好了但从来没发给模型。**
+    #
+    #    实测后果：
+    #      · 模型看不到「上一轮定下的预算/品牌/品类」→ 会重复问已经说过的
+    #      · 模型看不到「已经推荐过哪些」→「换一台」推同一台
+    #        （连问三次「换一台」，三次都是机械革命无界15X Pro）
+    #
+    #    这里把 _ctx 拼成一段上下文，附在用户这句话后面一起发。
+    #    不塞进 SYS（SYS 要保持通用），也不塞进历史（历史是给指代用的）。
+    if _ctx:
+        _user_block = (user_text or "") + "\n\n（当前上下文：%s）" % "；".join(_ctx)
+    else:
+        _user_block = user_text or ""
+    msgs.append({"role": "user", "content": _user_block})
 
     # ── 工具调用循环 ──
     try:
@@ -2342,11 +2386,46 @@ def answer(user_text, known=None, asked=None, last_stage=None,
         reply = ("这台的信息我这边没取全，可以说具体一点吗？"
                  "比如「预算多少、主要干什么用」，我按这个再找一次。")
 
+    # 🔴🔴 2026-12-03：**把这一轮推荐出去的机型记进 seen。**
+    #
+    #    实测事故：同一 session 连问
+    #      「5000以内的游戏本」→ 机械革命无界15X Pro
+    #      「换一台」          → 机械革命无界15X Pro  ← 同一台
+    #      「再换一台」        → 机械革命无界15X Pro  ← 还是同一台
+    #
+    #    根因：seen 在整条链路上只被传递，从没有人往里累积 ——
+    #      server 从请求拿 → answer 原样返回 → server 原样投影
+    #    于是前端 seen 永远是空，下一轮传回来还是空，
+    #    模型不知道「哪些已经给用户看过了」。
+    #
+    #    这里在出口把实际推荐出去的（卡片 / 表格 / focus）并进去，
+    #    去重 + 只留最近 30 个，避免 known 无限膨胀。
+    _seen_new = list(seen or [])
+    _seen_set = {str(x) for x in _seen_new}
+    try:
+        for _c in cards:
+            _u = _c.get("url") or ""
+            _nm = _c.get("name") or ""
+            _key = _u or _nm
+            if _key and _key not in _seen_set:
+                _seen_set.add(_key)
+                _seen_new.append(_key)
+        for _tb in tables:
+            # 表格里是 markdown，取不出 id；靠 focus 兜
+            pass
+        _fid = nk.get("_lastFocus")
+        if _fid and str(_fid) not in _seen_set:
+            _seen_set.add(str(_fid))
+            _seen_new.append(str(_fid))
+    except Exception:
+        pass
+    _seen_new = _seen_new[-30:]
+
     return {
         "stage": "pure", "slots": dict(nk), "known": nk,
         "reply": linkify(reply), "focus": nk.get("_lastFocus"),
         "focusName": None, "asked": list(asked or []),
-        "seen": list(seen or []), "questions": [], "warnings": [],
+        "seen": _seen_new, "questions": [], "warnings": [],
         "outside_products": [], "untraceable_numbers": [],
         "fabricated_words": [], "direct": False,
         "tools_used": used,
