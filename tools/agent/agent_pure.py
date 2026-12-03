@@ -95,20 +95,32 @@ SYS = """你是电脑选机助手。回答只用工具查到的数据，不凭�
 - get_model(name)        某台的完整参数
 - show_table(n=[序号])   把挑好的几台渲染成表格（价格链接由程序填）
 - stats(field)           全库统计（field: gpu/cpu/brand/cat/price/weight）
-- list_parts(kind, budget, limit) 台式机配件（按价格升序，默认给 15 个）
-- build_pc(picks)        台式机出单 —— **最后必须调它**
+- list_parts(kind, budget, limit) 台式机配件（按价格升序，默认给 8 个）
+- build_pc(picks)        ★ 台式机出单 —— **这一步不做，用户什么都看不到**
 
-**台式机**：用 list_parts 查配件，挑好后调 build_pc 出装机单。
+## 台式机必须走这三步
 
-   build_pc(picks={"gpu":1,"cpu":2,"ssd":3,"ram":1,
-                   "motherboard":1,"psu":1,"case":1,"cooler":1})
-   （数字 = 该类别按价格升序的第几个，从 1 开始）
+   **第 1 步** 调 `list_parts(kind="all")` —— **一次拿全套**。
+      ⚠️ 不要分别查 7 个类别（那样会一次性灌 7 份数据，反而卡住）。
+      它返回 8 组（CPU/显卡/主板/内存/固态/散热/电源/机箱），
+      每类 5 个最便宜的，带序号 n。
 
-   ⚠️ 唯一的要求：**装机单要通过 build_pc 出，不要在正文手写**。
-      手写的没有总价、没有可点链接，用户界面上也看不到表格。
-      build_pc 会自动渲染成表格，你在后面补充说明即可。
+   **第 2 步** 从各组的 items 里挑型号，记住它们的 n（序号）
 
-   查哪几类、查几次、每类看多少个，你自己判断 —— 按用户的实际需求来。
+   **第 3 步** ★ 调 build_pc 出单：
+      build_pc(picks={"gpu":5, "cpu":1, "motherboard":1, "ram":2,
+                      "ssd":3, "psu":1, "case":1, "cooler":1})
+      数字 = 你在 list_parts 里看到的 n
+
+   🔴 **第 3 步不能省。** 不调 build_pc，前端拿不到任何数据，
+      用户界面上是一片空白 —— 你在正文写多少字都没用，
+      因为正文里的价格没有链接、没有合计、也无法核验。
+
+   **不要自己在正文手写装机单。** 手写的没有总价、没有可点链接。
+      build_pc 会自动渲染成表格，你在后面补一两句「这套适合什么用途」即可。
+
+   ⚠️ 常见错误：查完配件就直接在正文写「显卡选 XX ¥2499…」然后结束 ——
+      这是错的，必须调 build_pc。
 
 工具返回里如果有 warnings，说明某个条件没生效，按提示处理。
 
@@ -1384,7 +1396,19 @@ def warmup():
 # 入口
 # ══════════════════════════════════════════════════════════════════
 
-MAX_TOOL_ROUNDS = 4
+# 🔴🔴 2026-12-03：**从 4 提高到 8。**
+#
+#    实测台式机：模型第一轮就并行调 6-7 个 list_parts（查各类配件），
+#    第二轮再补几个，第三轮想说点什么，第四轮就到底了 ——
+#    结果**始终轮不到 build_pc 出单**，只能靠代码兜底。
+#
+#    直接问模型「下一步该做什么」，它答得完全正确：
+#      「下一步调用 list_parts 查 CPU/主板/内存…，参数填好后用 build_pc 出装机单」
+#    说明它知道该干什么，是轮数不够它做完。
+#
+#    用户要求「给模型完全权限」—— 那就别用轮数卡它。
+#    8 轮的代价是极端情况下慢一点，但正常请求 3-4 轮就收敛。
+MAX_TOOL_ROUNDS = 8
 
 
 def _chat_tools(msgs, tools=None, npred=None):
@@ -2004,6 +2028,27 @@ def answer(user_text, known=None, asked=None, last_stage=None,
                             _res = _impl(**_ar) if _impl else ""
                         except Exception:
                             _res = ""
+
+                        # 🔴🔴 2026-12-03：**重问路径也要认 $$PCBUILD$$。**
+                        #
+                        #    实测日志：重问第 1 次模型确实调了 build_pc，
+                        #    但这里把返回值当普通文本塞进 _buf（还截断到 1500
+                        #    字符），结果装机单丢了 —— 然后又触发重问第 2 次，
+                        #    最后只能靠代码兜底。
+                        #
+                        #    修法：识别 $$PCBUILD$$ 前缀，直接入库，不喂模型。
+                        if isinstance(_res, str) and _res.startswith("$$PCBUILD$$"):
+                            try:
+                                _pcd = json.loads(_res[len("$$PCBUILD$$"):])
+                                if _pcd.get("ok"):
+                                    pc_builds.append(_pcd)
+                                    print("[agent_pure] 重问路径收到装机单：%d 件 ¥%s"
+                                          % (len(_pcd.get("parts") or []),
+                                             _pcd.get("total")), flush=True)
+                            except Exception:
+                                pass
+                            continue     # 已入库，不用再喂模型
+
                         if _res and not str(_res).startswith("$$TABLE$$"):
                             _buf.append(str(_res)[:1500])
                     if _buf:
@@ -2174,45 +2219,11 @@ def answer(user_text, known=None, asked=None, last_stage=None,
     #    结果台式机明明组装出了装机单，正文却还挂着「没查到」——
     #    用户看到的就是「没查到」+ 一张表，自相矛盾。
 
-    # 🔴🔴 2026-12-03：**台式机自动兜底出单。**
-    #
-    #    实测：deepseek 问「预算7000配台式机」时连调 9-12 次 list_parts，
-    #    就是不调 build_pc，最后用户看到的是一大段不可点的纯文字。
-    #    两次加强提示词（SYS + 工具 hint）都无效。
-    #
-    #    兜底：它查了哪些配件类别，代码就按最便宜的那档组装一张单。
-    #    标注 auto=True 让用户知道这是参考配置，不是模型精挑的。
-    if not pc_builds:
-        _kinds = []
-        for _u in used:
-            if _u.get("tool") == "list_parts":
-                _k = (_u.get("args") or {}).get("kind")
-                if _k and _k not in _kinds:
-                    _kinds.append(_k)
-        if _kinds:
-            try:
-                _picks = {k: 1 for k in _kinds}   # 每类取第一个（最便宜）
-                _raw = TOOL_IMPL["build_pc"](picks=_picks)
-                if isinstance(_raw, str) and _raw.startswith("$$PCBUILD$$"):
-                    _d = json.loads(_raw[len("$$PCBUILD$$"):])
-                    if _d.get("ok"):
-                        _d["auto"] = True
-                        _d["note"] = ("这套是按你问的配件类别、每类取入门档"
-                                      "自动组装的参考配置，方便你先看个大概价位。")
-                        pc_builds.append(_d)
-                        print("[agent_pure] 模型没出单，代码兜底组装 %d 个配件"
-                              % len(_d.get("parts") or []), flush=True)
-            except Exception as _e:                          # noqa: BLE001
-                print("[agent_pure] 兜底出单失败：%r" % (_e,), flush=True)
-
-    # 🔴 2026-12-03：**兜底话术要放在装机单兜底之后判断**（见上面说明）。
-    #    有装机单 / 有卡片 / 有表格时，说明活儿干完了，不该说「没查到」。
+    # 有结构化产出（卡片/表格/装机单）时说明活儿干完了，不该说「没查到」。
     if not reply and not pc_builds and not cards and not tables:
         reply = "这个我没查到，换个说法或者告诉我更多条件？"
     elif not reply and pc_builds:
-        # 有装机单但模型没说话 → 给一句配套说明
-        reply = ("按你问的这几类配件，我组了一套参考配置，"
-                 "价格和链接都在表里，可以点开看具体型号。")
+        reply = "装机单在下面，可以点开看具体型号和价格。"
 
     # ── 槽位：从**模型实际传的工具参数**回写（比正则猜准得多）──
     nk = dict(kn)

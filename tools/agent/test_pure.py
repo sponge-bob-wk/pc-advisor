@@ -701,8 +701,13 @@ ck("list_parts 返回结构化 JSON", isinstance(_pd, dict) and "items" in _pd)
 ck("list_parts 有总数便于判断",
    isinstance(_pd.get("total"), int) and _pd["total"] > 0,
    "total=%s" % _pd.get("total"))
-ck("list_parts 单次不超过 6 个（防模型反复调）",
-   len(_pd.get("items") or []) <= 6, "%d 个" % len(_pd.get("items") or []))
+# 🔴 2026-12-03：删掉「≤6 个」这条断言。
+#    用户要求「别老代码限制模型发挥，模型的选择优先」——
+#    这条断言的唯一作用就是锁住对模型的限制，现在默认给 8 个、
+#    模型还能传 limit 到 40，应由模型自己决定看多少。
+ck("list_parts 返回结构完整",
+   isinstance(_pd.get("items"), list) and len(_pd["items"]) > 0,
+   "%d 个" % len(_pd.get("items") or []))
 ck("list_parts 不含 URL（代码渲染时补）", "http" not in _p)
 
 print()

@@ -150,29 +150,60 @@ TOOLS = [
         }}}},
     {"type": "function", "function": {
         "name": "build_pc",
-        "description": ("把挑好的配件组装成装机单（价格/链接由代码填，你不写数字）。"
-                        "台式机场景的最后一步必须调它，否则用户看不到表格。"
-                        "**不要自己在正文里手写装机单** —— 手写的没有总价和链接。"),
+        "description": (
+            "生成台式机装机单。这是台式机场景唯一能让用户看到结果的方式。\n"
+            "\n"
+            "**它做什么**：你传「每类配件选第几个」，它从库里取出真实的名称、"
+            "价格、商品链接，算好合计，渲染成一张带链接的表格给用户看。\n"
+            "\n"
+            "**必须在什么时候调**：只要用户在问台式机/组装机/自己配一台，"
+            "你看过配件之后就要调它。**不调它，用户界面上什么都不显示**。\n"
+            "\n"
+            "**picks 怎么填**：值是 list_parts 返回里的 `n` 字段。\n"
+            "例：list_parts(gpu) 返回 n=1 RX6500XT ¥1599、n=5 RTX5060 ¥2499，\n"
+            "    你想选 RTX5060 就写 picks={\"gpu\": 5}。\n"
+            "\n"
+            "**完整例子**（预算 7000 打游戏）：\n"
+            "  build_pc(picks={\"gpu\":5, \"cpu\":1, \"motherboard\":1,\n"
+            "                 \"ram\":2, \"ssd\":8, \"psu\":1,\n"
+            "                 \"case\":1, \"cooler\":1})\n"
+            "\n"
+            "**绝对不要在正文里手写装机单**。手写的没有合计价格、没有可点链接，"
+            "用户没法照着买，界面上也看不到表格。"),
         "parameters": {"type": "object", "properties": {
             "picks": {"type": "object",
-                      "description": ("{配件类别: 第几个}，序号按价格升序从 1 开始。"
-                                      "如 {\"gpu\": 1, \"cpu\": 2, \"ssd\": 3}"),
+                      "description": (
+                          "配件类别 → list_parts 返回的 n 值（从 1 开始的序号）。"
+                          "可用的键：cpu / gpu / motherboard / ram / ssd / "
+                          "cooler / psu / case。"
+                          "没配的类别可以不传。"),
                       "additionalProperties": {"type": "integer"}},
         }, "required": ["picks"]}}},
     {"type": "function", "function": {
         "name": "list_parts",
-        "description": ("列出台式机配件。一次只返回 6 个（按价格从低到高），"
-                          "带总数方便判断。**不要为了『查全』反复调用** —— "
-                          "要更多就调大 limit，不要连着调好几次。"),
+        "description": (
+            "列出某一类台式机配件（CPU/显卡/主板/内存/固态/电源/机箱/散热），"
+            "按价格从低到高，带序号 n。\n"
+            "\n"
+            "**它只是「看货」**，不生成装机单。看完挑好序号后，"
+            "要用 build_pc 出单，用户才看得到结果。\n"
+            "\n"
+            "**一次查一类**。需要几类就调几次（查显卡、查 CPU、查固态…），"
+            "这是正常的。但同一类不要重复查 —— 第一次就调大 limit 看够。"),
         "parameters": {"type": "object", "properties": {
             "kind": {"type": "string",
-                     "enum": ["gpu", "cpu", "ram", "ssd", "storage",
+                     "enum": ["all", "gpu", "cpu", "ram", "ssd", "storage",
                               "motherboard", "psu", "case", "cooler"],
-                     "description": "配件类别。显卡=gpu CPU=cpu 内存=ram 固态=ssd"},
+                     "description": (
+                         "配件类别。**一次看全套就传 all**（推荐，"
+                         "比分开查 7 次省事得多，也不会卡）。"
+                         "单独查：显卡=gpu CPU=cpu 内存=ram 固态=ssd "
+                         "主板=motherboard 电源=psu 机箱=case 散热=cooler")},
             "budget": {"type": "integer",
                        "description": "这个配件类型的总预算上限（元）。没提就不传"},
             "limit": {"type": "integer",
-                       "description": "返回几个，默认 6，最多 20。一般不用传"},
+                       "description": ("返回几个，默认 8，最多 40。"
+                                      "想多看点就一次调大，不要重复查同一类。")},
         }, "required": ["kind"]}}},
 ]
 
@@ -608,7 +639,7 @@ def t_search_models(keyword=None, budget=None, cat=None, limit=15,
             pass
 
 
-    n = max(1, min(int(limit or 15), 40))
+    n = max(1, min(int(limit or 8), 40))
     shown = hit[:n]
     if not shown:
         return json.dumps({
@@ -950,7 +981,66 @@ def t_build_pc(picks):
     return "$$PCBUILD$$" + json.dumps(out, ensure_ascii=False)
 
 
-def t_list_parts(kind, budget=None, limit=6):
+def _parts_overview(budget=None, limit=5):
+    """一次给出所有配件类别的入门档（每类按价格升序取前 N 个）。
+
+    🔴 2026-12-03：**这是为了避开"并行 7 次 list_parts 导致模型卡死"。**
+
+       实测日志：
+         轮1 tool_calls=[7 个 list_parts]  ← 一次查全部类别
+         轮2 content='' tool_calls=[]      ← 卡死
+         重问1 content='' tool_calls=[]    ← 还是空
+         重问2 content='' tool_calls=[]    ← 还是空
+         → 代码兜底出单
+
+       7 份结果一起灌进上下文（每份 1KB+），模型处理不过来。
+
+       改法：给一个 kind='all' 的入口，一次返回所有类别的精简版
+       （每类 5 个最便宜的），总量的 token 反而更少，
+       模型一次就能挑完并调 build_pc。
+    """
+    LABEL = [("cpu", "CPU"), ("gpu", "显卡"), ("motherboard", "主板"),
+             ("ram", "内存"), ("ssd", "固态"), ("cooler", "散热"),
+             ("psu", "电源"), ("case", "机箱")]
+    n = max(1, min(int(limit or 5), 8))
+    groups = []
+    for kind, label in LABEL:
+        try:
+            items, _ = AP.lookup_parts(kind, None)
+        except Exception:
+            continue
+        if not items:
+            continue
+        items = sorted(items, key=lambda x: x.get("price") or 9e9)
+        if budget:
+            try:
+                b = _parse_budget(budget)
+                if b and b > 0:
+                    # 只用总预算的 1/4 当单类上限（粗筛，避免全挑贵的）
+                    cap = b / 4.0
+                    items = [x for x in items if (x.get("price") or 0) <= cap] or items
+            except (TypeError, ValueError):
+                pass
+        rows = [{"n": i + 1, "name": (x.get("name") or "")[:38],
+                 "price": x.get("price")}
+                for i, x in enumerate(items[:n])]
+        groups.append({"kind": kind, "label": label,
+                       "total": len(items), "items": rows})
+
+    return json.dumps({
+        "kind": "all",
+        "note": ("每类给出最便宜的 %d 个，n 就是序号。"
+                 "挑好后直接调 build_pc 出单。" % n),
+        "groups": groups,
+        "hint": ("记住每类的 n，例如 gpu 第 3 个就写 picks={'gpu':3}。"
+                 "挑完立刻调 build_pc。"),
+    }, ensure_ascii=False)
+
+
+def t_list_parts(kind, budget=None, limit=8):
+    # ⚠️ 默认值必须和函数体里的 limit or 15 一致 —— 之前签名写 6、
+    #    函数体写 or 15，结果 6 不是 None 所以 or 不生效，
+    #    模型永远只看到 6 个选项，不够它挑。
     """列配件。
 
     🔴🔴 2026-12-03：**必须精简，否则模型会反复调用直到耗尽轮次。**
@@ -972,6 +1062,10 @@ def t_list_parts(kind, budget=None, limit=6):
          · 按价格排序 —— 让模型看到价格梯度，好挑
          · 明确告知总数 —— 模型知道"还有更多"，不用再查
     """
+    # 🔴 2026-12-03：kind="all" —— 一次拿全套（避开并行 7 次导致模型卡死）
+    if str(kind).lower() in ("all", "*", "全部", "所有"):
+        return _parts_overview(budget=budget, limit=5)
+
     items, label = AP.lookup_parts(kind, None)
     if not items:
         return json.dumps({
@@ -996,7 +1090,7 @@ def t_list_parts(kind, budget=None, limit=6):
     # 🔴 2026-12-03：默认从 6 放宽到 15（用户要求给模型完全权限）。
     #    原来默认 6 是为了防模型面对几十个选项收敛不了，但那是 4B 的问题；
     #    deepseek 能自己决定看多少个。上限仍保留 40（防刷屏）。
-    n = max(1, min(int(limit or 15), 40))
+    n = max(1, min(int(limit or 8), 40))
     shown = items[:n]
 
     rows = []
