@@ -151,6 +151,51 @@ body{background:var(--bg);color:var(--ink);
     .btns{gap:8px}
     .btns button{padding:11px 16px;font-size:13.5px}
   }
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-03：向导模式的卡片 / 装机单样式
+   —— 和对话页保持一致的观感
+   ══════════════════════════════════════════════════════════════ */
+.mcards{display:grid;gap:12px;margin-top:4px}
+.mcard{border:1.5px solid var(--line-soft);border-radius:12px;padding:13px 15px;background:var(--surface)}
+.mc-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mc-name{font-size:14px;font-weight:700;color:var(--accent);text-decoration:none;line-height:1.35}
+.mc-name:hover{text-decoration:underline}
+.mc-price{font-size:17px;font-weight:800;color:var(--bad);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mc-spec{margin-top:5px;font-size:12px;color:var(--ink3);line-height:1.5}
+.mc-pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:9px;
+       padding-top:9px;border-top:1px solid var(--line-soft)}
+.mc-col .mc-h{font-size:11px;font-weight:700;margin-bottom:5px}
+.mc-col .mc-h.ok{color:var(--ok)}
+.mc-col .mc-h.bad{color:var(--warn)}
+.mc-li{display:flex;gap:5px;font-size:11.5px;line-height:1.5;color:var(--ink2);margin-bottom:3px}
+.mc-li i{font-style:normal;font-weight:700;flex:none;color:var(--ink3)}
+
+.pc-build{border:2px solid var(--line-soft);border-radius:12px;padding:14px 16px;background:var(--surface);margin:2px 0 12px}
+.pcb-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+        padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid var(--line-soft)}
+.pcb-hd b{font-size:14px;color:var(--ink)}
+.pcb-total{font-size:12.5px;color:var(--ink3)}
+.pcb-total em{font-style:normal;font-size:19px;font-weight:800;color:var(--bad);
+              font-variant-numeric:tabular-nums;margin-left:4px}
+.pcb-tb{width:100%;border-collapse:collapse;font-size:12.5px}
+.pcb-tb th{text-align:left;font-weight:700;color:var(--ink3);font-size:11.5px;
+           padding:0 6px 6px;border-bottom:1px solid var(--line-soft)}
+.pcb-tb th.num,.pcb-tb td.num{text-align:right}
+.pcb-tb td{padding:7px 6px;border-bottom:1px solid var(--line-soft);color:var(--ink2);vertical-align:top}
+.pcb-tb tr:last-child td{border-bottom:none}
+.pcb-tb .pcb-k{white-space:nowrap;color:var(--ink3);font-size:12px;width:1%;padding-right:12px}
+.pcb-tb .pcb-n a{color:var(--accent);text-decoration:none}
+.pcb-tb .pcb-n a:hover{text-decoration:underline}
+.pcb-spec{font-size:11px;color:var(--ink3);margin-top:2px;line-height:1.4}
+.pcb-tb td.num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);white-space:nowrap}
+.pcb-warn{margin-top:9px;padding:7px 9px;background:var(--warn-bg);border-radius:6px;
+          font-size:11px;line-height:1.55;color:var(--warn)}
+@media (max-width:640px){
+  .mc-pc{grid-template-columns:1fr}
+  .pc-build{padding:11px 12px}
+  .pcb-tb{font-size:11.5px}
+}
 </style>
 
 <style>
@@ -602,6 +647,100 @@ function showModel(id){
 }
 window.showModel = showModel;
 
+/* ── 台式机装机单渲染（2026-12-03）────────────────────────────────
+   和对话页 pcBuildsHTML 同一个套路，保证两页观感一致。
+   数据全部来自后端：parts[] 每项有 label/name/price/url/spec。 */
+function renderPcBuilds(builds, q){
+  var h = '<div class="card fade-in result">'
+        + '<div class="step-eyebrow">RESULT</div>'
+        + '<div class="step-q">按你的需求配好了</div>'
+        + '<div style="font-size:12px;color:var(--ink3);margin-bottom:14px">需求：'+esc(q)+'</div>';
+
+  builds.forEach(function(b){
+    var parts = b.parts || [];
+    h += '<div class="pc-build">';
+    h += '<div class="pcb-hd"><b>装机清单</b>'
+       + '<span class="pcb-total">合计 <em>'+money(b.total||0)+'</em></span></div>';
+    h += '<table class="pcb-tb"><thead><tr>'
+       + '<th>配件</th><th>型号</th><th class="num">价格</th></tr></thead><tbody>';
+    parts.forEach(function(p){
+      var nm = esc(p.name||"");
+      var nmHtml = p.url
+        ? '<a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+nm+'</a>'
+        : nm;
+      var spec = p.spec ? '<div class="pcb-spec">'+esc(p.spec)+'</div>' : '';
+      h += '<tr><td class="pcb-k">'+esc(p.label||"")+'</td>'
+         + '<td class="pcb-n">'+nmHtml+spec+'</td>'
+         + '<td class="num">'+money(p.price)+'</td></tr>';
+    });
+    h += '</tbody></table>';
+    if((b.warnings||[]).length){
+      h += '<div class="pcb-warn">'+b.warnings.map(esc).join("；")+'</div>';
+    }
+    h += '</div>';
+  });
+
+  h += '<div class="res-acts">'
+     + '<button class="btn btn-ghost" onclick="location.reload()">↻ 重新选</button>'
+     + '</div></div>';
+  stage.innerHTML = h;
+  lbl.textContent = "";
+  try{ stage.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+}
+
+/* ── 笔记本卡片渲染（2026-12-03）────────────────────────────────── */
+function renderCards(cards, reply, q){
+  var h = '<div class="card fade-in result">'
+        + '<div class="step-eyebrow">RESULT</div>'
+        + '<div class="step-q">按你的需求挑了几台</div>'
+        + '<div style="font-size:12px;color:var(--ink3);margin-bottom:14px">需求：'+esc(q)+'</div>';
+
+  h += '<div class="mcards">';
+  cards.forEach(function(c){
+    var nm = esc(c.name||"");
+    var nmHtml = c.url
+      ? '<a class="mc-name" href="'+esc(c.url)+'" target="_blank" rel="noopener">'+nm+'</a>'
+      : '<span class="mc-name">'+nm+'</span>';
+    h += '<div class="mcard">';
+    h += '<div class="mc-hd">'+nmHtml
+       + '<span class="mc-price">'+money(c.price)+'</span></div>';
+    if(c.spec) h += '<div class="mc-spec">'+esc(c.spec)+'</div>';
+    if((c.pro||[]).length || (c.con||[]).length){
+      h += '<div class="mc-pc">';
+      if((c.pro||[]).length){
+        h += '<div class="mc-col"><div class="mc-h ok">好在</div>';
+        (c.pro||[]).slice(0,3).forEach(function(t){
+          h += '<div class="mc-li"><i>+</i><span>'+esc(t)+'</span></div>';
+        });
+        h += '</div>';
+      }
+      if((c.con||[]).length){
+        h += '<div class="mc-col"><div class="mc-h bad">短板</div>';
+        (c.con||[]).slice(0,3).forEach(function(t){
+          h += '<div class="mc-li"><i>−</i><span>'+esc(t)+'</span></div>';
+        });
+        h += '</div>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+  });
+  h += '</div>';
+
+  // 模型的补充说明（有就带上，没有不占位）
+  if(reply && reply.trim() && !/^\s*\|/.test(reply.trim())){
+    h += '<div style="margin-top:14px;font-size:13px;line-height:1.7;color:var(--ink2)">'
+       + renderSimpleMd(reply) + '</div>';
+  }
+
+  h += '<div class="res-acts">'
+     + '<button class="btn btn-ghost" onclick="location.reload()">↻ 重新选</button>'
+     + '</div></div>';
+  stage.innerHTML = h;
+  lbl.textContent = "";
+  try{ stage.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+}
+
 function submit(){
   renderDots();
   var q = buildSentence();
@@ -635,6 +774,23 @@ function submit(){
          answer.blocks    硬伤
          kernel.ranked    全部候选（含 spec/tag/caution/weightKg），点哪台换哪台
        没有 answer 的（装机单、clarify 等）仍然走 markdown 渲染。 */
+    /* 🔴🔴 2026-12-03：**先处理 pure 模式的结构化返回。**
+       用户实测：「向导模式输出怎么是纯文字台式机」。
+
+       原来这里只认 o.answer（旧规则版字段），而 WB_MODE=pure 时后端返回的是
+       o.cards（笔记本卡片）和 o.pcBuilds（台式机装机单），
+       向导页完全没处理 → 全走纯文字渲染。
+
+       台式机最明显：reply 是一大段「显卡选 XX，CPU 配 YY…」，
+       没有表格、没有可点链接，用户没法照着买。 */
+    if(o && o.pcBuilds && o.pcBuilds.length){
+      renderPcBuilds(o.pcBuilds, q);
+      return;
+    }
+    if(o && o.cards && o.cards.length){
+      renderCards(o.cards, o.reply || "", q);
+      return;
+    }
     if(o && o.answer && (o.answer.rows || []).length){
       RESULT = {q:q, answer:o.answer, ranked:(o.kernel && o.kernel.ranked) || [],
                 curId:(o.focus || (o.answer.rows[0] || {}).v || "")};
