@@ -981,28 +981,25 @@ def t_build_pc(picks):
     return "$$PCBUILD$$" + json.dumps(out, ensure_ascii=False)
 
 
-def _parts_overview(budget=None, limit=5):
-    """一次给出所有配件类别的入门档（每类按价格升序取前 N 个）。
+def _parts_overview(budget=None, limit=10):
+    """一次给出所有配件类别，每类按价格升序取前 limit 个。
 
-    🔴 2026-12-03：**这是为了避开"并行 7 次 list_parts 导致模型卡死"。**
+    🔴🔴 2026-12-03 第三版（前两版都在犯同一个错：代码替模型筛选项）
 
-       实测日志：
-         轮1 tool_calls=[7 个 list_parts]  ← 一次查全部类别
-         轮2 content='' tool_calls=[]      ← 卡死
-         重问1 content='' tool_calls=[]    ← 还是空
-         重问2 content='' tool_calls=[]    ← 还是空
-         → 代码兜底出单
+       第一版：cap = 预算/4 → 预算 8000 时显卡全被卡在 ¥2000 以下，
+               ¥2499 的 RTX 5060 看不到 → 组出来的机器只有 ¥5000。
+       第二版：百分位取点 → 还是在决定「给模型看哪几个」。
 
-       7 份结果一起灌进上下文（每份 1KB+），模型处理不过来。
-
-       改法：给一个 kind='all' 的入口，一次返回所有类别的精简版
-       （每类 5 个最便宜的），总量的 token 反而更少，
-       模型一次就能挑完并调 build_pc。
+       **只要代码决定候选范围，就是限制模型。**
+       这里只做一件事：每类按价格升序给前 limit 个。
+       想看更多就让模型自己传更大的 limit。
     """
     LABEL = [("cpu", "CPU"), ("gpu", "显卡"), ("motherboard", "主板"),
              ("ram", "内存"), ("ssd", "固态"), ("cooler", "散热"),
              ("psu", "电源"), ("case", "机箱")]
-    n = max(1, min(int(limit or 5), 8))
+
+    n = max(1, min(int(limit or 10), 40))
+
     groups = []
     for kind, label in LABEL:
         try:
@@ -1012,28 +1009,21 @@ def _parts_overview(budget=None, limit=5):
         if not items:
             continue
         items = sorted(items, key=lambda x: x.get("price") or 9e9)
-        if budget:
-            try:
-                b = _parse_budget(budget)
-                if b and b > 0:
-                    # 只用总预算的 1/4 当单类上限（粗筛，避免全挑贵的）
-                    cap = b / 4.0
-                    items = [x for x in items if (x.get("price") or 0) <= cap] or items
-            except (TypeError, ValueError):
-                pass
         rows = [{"n": i + 1, "name": (x.get("name") or "")[:38],
                  "price": x.get("price")}
                 for i, x in enumerate(items[:n])]
-        groups.append({"kind": kind, "label": label,
-                       "total": len(items), "items": rows})
+        groups.append({
+            "kind": kind, "label": label,
+            "total": len(items),          # 该品类总数，模型自己判断要不要多要
+            "items": rows,
+        })
 
     return json.dumps({
         "kind": "all",
-        "note": ("每类给出最便宜的 %d 个，n 就是序号。"
-                 "挑好后直接调 build_pc 出单。" % n),
+        "note": ("每类按价格升序给前 %d 个，n 是序号。"
+                 "想看更多就再调一次并传更大的 limit。" % n),
         "groups": groups,
-        "hint": ("记住每类的 n，例如 gpu 第 3 个就写 picks={'gpu':3}。"
-                 "挑完立刻调 build_pc。"),
+        "hint": "挑好后调 build_pc，把类别映射到 n，如 picks={'gpu':5,'cpu':2}。",
     }, ensure_ascii=False)
 
 
