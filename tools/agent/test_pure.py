@@ -726,7 +726,13 @@ ck("list_parts 有总数便于判断",
 ck("list_parts 返回结构完整",
    isinstance(_pd.get("items"), list) and len(_pd["items"]) > 0,
    "%d 个" % len(_pd.get("items") or []))
-ck("list_parts 不含 URL（代码渲染时补）", "http" not in _p)
+# 🔴 2026-12-04：设计变更 —— 配件现在带真实购买链接（京东/淘宝）。
+#    用户要求「好好优化链接」，模型需要知道哪些能买、去哪买。
+#    改为验证「链接是电商域名，不是 ZOL 参数页」。
+_buys = [x.get("buyUrl") for x in (_pd.get("items") or []) if x.get("buyUrl")]
+ck("list_parts 带购买链接", len(_buys) > 0, "%d 个" % len(_buys))
+_ecom = [u for u in _buys if "jd.com" in u or "taobao" in u or "tmall" in u]
+ck("购买链接是电商域名（非参数页）", len(_ecom) > 0, "%d/%d" % (len(_ecom), len(_buys)))
 
 print()
 print("=" * 80)

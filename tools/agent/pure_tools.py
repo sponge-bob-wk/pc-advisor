@@ -963,7 +963,12 @@ def t_build_pc(picks):
             "label": LABEL.get(kind, kind),
             "name": (it.get("name") or "")[:48],
             "price": pr,
-            "url": it.get("url") or "",
+            # 🔴 2026-12-04：**优先给购买链接，不是参数页。**
+            #    用户点开装机单里的配件，应该能直接买到，
+            #    而不是看到一堆参数表。
+            "url": it.get("buyUrl") or it.get("url") or "",
+            "buyKind": it.get("buyUrlKind") or "zol",
+            "urlZol": it.get("url") or "",
         }
         # 🔴 2026-12-03：显卡补显存，装机单上直接能看到是 8G 还是 16G
         if kind == "gpu":
@@ -1239,6 +1244,9 @@ def _parts_overview(budget=None, limit=10):
             _sp = _part_spec(x, kind)
             if _sp:
                 _r["spec"] = _sp
+            if x.get("buyUrl"):
+                _r["buyUrl"] = x["buyUrl"]
+                _r["buyKind"] = x.get("buyUrlKind") or "zol"
             _rows.append(_r)
         rows = _rows
         groups.append({
@@ -1346,6 +1354,10 @@ def t_list_parts(kind, budget=None, limit=8):
         _sp = _part_spec(x, kind)
         if _sp:
             _row["spec"] = _sp
+        # 🔴 2026-12-04：带购买链接，模型能判断哪些是"能买到的"
+        if x.get("buyUrl"):
+            _row["buyUrl"] = x["buyUrl"]
+            _row["buyKind"] = x.get("buyUrlKind") or "zol"
         rows.append(_row)
 
     out = {

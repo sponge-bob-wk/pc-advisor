@@ -15,7 +15,11 @@
     "socket": "Socket AM5",
     "series": "AMD Ryzen 5 9000系列",
     "l3Cache": "32MB",
-    "memSupport": "DDR5 5600MHz"
+    "memSupport": "DDR5 5600MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "12家经销商",
+    "buyUrl": "https://item.jd.com/100110580225.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "Intel 酷睿 Ultra 9 285K",
@@ -28,7 +32,11 @@
     "series": "酷睿 Ultra 9 200系列",
     "l3Cache": "36MB",
     "memSupport": "Up to DDR5 6400 MT/s",
-    "tdp": "250W"
+    "tdp": "250W",
+    "onSale": "confirmed",
+    "onSaleNote": "15家经销商",
+    "buyUrl": "https://item.jd.com/100145512952.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "Intel 酷睿 i5 14600KF",
@@ -41,7 +49,11 @@
     "series": "酷睿i5 14代系列",
     "l3Cache": "24MB",
     "memSupport": "DDR5 5600MHz， DDR4 3200MHz",
-    "tdp": "181W"
+    "tdp": "181W",
+    "onSale": "confirmed",
+    "onSaleNote": "15家经销商",
+    "buyUrl": "https://item.jd.com/100069427196.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "AMD Ryzen 7 9800X3D",
@@ -53,7 +65,11 @@
     "socket": "Socket AM5",
     "series": "AMD Ryzen 7 9000系列",
     "l3Cache": "96MB",
-    "memSupport": "DDR5 5600MHz，DDR5 3600MHz"
+    "memSupport": "DDR5 5600MHz，DDR5 3600MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "12家经销商",
+    "buyUrl": "https://item.jd.com/100147630258.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "AMD Ryzen 7 9700X",
@@ -65,7 +81,11 @@
     "socket": "Socket AM5",
     "series": "AMD Ryzen 7 9000系列",
     "l3Cache": "32MB",
-    "memSupport": "DDR5 5600MHz"
+    "memSupport": "DDR5 5600MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "12家经销商",
+    "buyUrl": "https://detail.zol.com.cn/cpu/index2018966.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Intel 酷睿 i5 14600K",
@@ -78,7 +98,11 @@
     "series": "酷睿i5 14代系列",
     "l3Cache": "24MB",
     "memSupport": "DDR5 5600MHz， DDR4 3200MHz",
-    "tdp": "181W"
+    "tdp": "181W",
+    "onSale": "confirmed",
+    "onSaleNote": "15家经销商",
+    "buyUrl": "https://item.jd.com/100070072273.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "AMD Ryzen 7 7800X3D",
@@ -88,7 +112,14 @@
     "turboClock": "5GHz",
     "series": "AMD Ryzen 7 7000系列",
     "l3Cache": "96MB",
-    "memSupport": "DDR5 5200MHz"
+    "memSupport": "DDR5 5200MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "cores": 8,
+    "coreSrc": "zol",
+    "threads": 16,
+    "buyUrl": "https://detail.zol.com.cn/cpu/index1440585.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "AMD Ryzen 7 9850X3D",
@@ -100,7 +131,11 @@
     "socket": "Socket AM5",
     "series": "AMD Ryzen 7 9000系列",
     "l3Cache": "96MB",
-    "memSupport": "DDR5 5600MHz，DDR5 3600MHz"
+    "memSupport": "DDR5 5600MHz，DDR5 3600MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "7家经销商",
+    "buyUrl": "https://item.jd.com/100234733669.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "AMD Ryzen 5 5600",
@@ -110,7 +145,14 @@
     "socket": "Socket AM4",
     "turboClock": "4.4GHz",
     "series": "AMD Ryzen 5 5000",
-    "memSupport": "DDR4"
+    "memSupport": "DDR4",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "cores": 6,
+    "coreSrc": "zol",
+    "threads": 12,
+    "buyUrl": "https://detail.zol.com.cn/cpu/index1403088.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Intel 酷睿 i5 12600KF",
@@ -122,7 +164,14 @@
     "series": "酷睿i5 12代系列",
     "l3Cache": "20MB",
     "memSupport": "DDR5 4800MHz， DDR4 3200MHz",
-    "tdp": "150W"
+    "tdp": "150W",
+    "onSale": "confirmed",
+    "onSaleNote": "17家经销商",
+    "cores": 10,
+    "coreSrc": "zol",
+    "threads": 16,
+    "buyUrl": "https://detail.zol.com.cn/cpu/index1393371.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Intel 酷睿 i7 14700K",
@@ -136,7 +185,11 @@
     "series": "酷睿i7 14代系列",
     "l3Cache": "33MB",
     "memSupport": "DDR5 5600MHz， DDR4 3200MHz",
-    "tdp": "253W"
+    "tdp": "253W",
+    "onSale": "confirmed",
+    "onSaleNote": "16家经销商",
+    "buyUrl": "https://item.jd.com/100070072261.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "Intel 酷睿 i9 14900K",
@@ -149,7 +202,11 @@
     "series": "酷睿i9 14代系列",
     "l3Cache": "36MB",
     "memSupport": "DDR5 5600MHz， DDR4 3200MHz",
-    "tdp": "253W"
+    "tdp": "253W",
+    "onSale": "confirmed",
+    "onSaleNote": "16家经销商",
+    "buyUrl": "https://item.jd.com/100070072275.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "AMD Ryzen 7 5700X",
@@ -159,7 +216,14 @@
     "socket": "Socket AM4",
     "turboClock": "4.6GHz",
     "series": "AMD Ryzen 7 5000",
-    "memSupport": "DDR4 3200MHz"
+    "memSupport": "DDR4 3200MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "cores": 8,
+    "coreSrc": "zol",
+    "threads": 16,
+    "buyUrl": "https://detail.zol.com.cn/cpu/index1403089.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Intel 酷睿 i5 12490F",
@@ -171,7 +235,14 @@
     "series": "酷睿i5 12代系列",
     "l3Cache": "20MB",
     "memSupport": "DDR5 4800MHz， DDR4 3200MHz",
-    "tdp": "117W"
+    "tdp": "117W",
+    "onSale": "confirmed",
+    "onSaleNote": "15家经销商",
+    "cores": 6,
+    "coreSrc": "zol",
+    "threads": 12,
+    "buyUrl": "https://item.jd.com/100037299996.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "Intel 酷睿 Ultra 7 265K",
@@ -184,7 +255,11 @@
     "series": "酷睿 Ultra 7 200系列",
     "l3Cache": "30MB",
     "memSupport": "Up to DDR5 6400 MT/s",
-    "tdp": "250W"
+    "tdp": "250W",
+    "onSale": "confirmed",
+    "onSaleNote": "14家经销商",
+    "buyUrl": "https://item.jd.com/100120799071.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "Intel 酷睿 i7 12700KF",
@@ -196,7 +271,14 @@
     "series": "酷睿i7 12代系列",
     "l3Cache": "25MB",
     "memSupport": "DDR5 4800MHz， DDR4 3200MHz",
-    "tdp": "190W"
+    "tdp": "190W",
+    "onSale": "confirmed",
+    "onSaleNote": "17家经销商",
+    "cores": 12,
+    "coreSrc": "zol",
+    "threads": 20,
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3Df7AU%2FYhtdC1w4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JGvBOnnMN8omSYS2iA3Gyu3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOmEoA%2BHaXPvaUoRpR64WQyY%2Bm9S%2FnE9ZSteLzGzfHh7stOIaO92k%2BMWYOs2il41fqmfbik6llsSSv%2FMnxoM3kr9UN5t8bnIQoRT28lNOxWuOZyX4%2FM8gcEzH2sIRVCbBYw%3D%3D&union_lens=lensId%3AMAPI%401796242649%40213d8e9b_0e05_1a23867b1e5_ca86%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "AMD Ryzen 5 5600GT",
@@ -209,7 +291,11 @@
     "series": "AMD Ryzen 5 5000系列",
     "l3Cache": "16MB",
     "memSupport": "DDR4 3200MHz ，DDR4 2933MHz，DDR4 2667MHz",
-    "tdp": "65W"
+    "tdp": "65W",
+    "onSale": "confirmed",
+    "onSaleNote": "11家经销商",
+    "buyUrl": "https://item.jd.com/100085063817.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "Intel 酷睿 i5 12400F",
@@ -221,7 +307,11 @@
     "series": "酷睿i5 12代系列",
     "l3Cache": "18MB",
     "memSupport": "DDR5 4800MHz， DDR4 3200MHz",
-    "tdp": "117W"
+    "tdp": "117W",
+    "onSale": "confirmed",
+    "onSaleNote": "16家经销商",
+    "buyUrl": "https://item.jd.com/100031035610.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "Intel 酷睿 Ultra 7 270K Plus",
@@ -235,7 +325,11 @@
     "series": "酷睿 Ultra 7 200系列",
     "l3Cache": "36MB",
     "memSupport": "Up To DDR5 7200 MT/s",
-    "tdp": "250W"
+    "tdp": "250W",
+    "onSale": "confirmed",
+    "onSaleNote": "10家经销商",
+    "buyUrl": "https://item.jd.com/100244554139.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "Intel 酷睿 i5 14490F",
@@ -249,7 +343,11 @@
     "series": "酷睿i5 14代系列",
     "l3Cache": "24MB",
     "memSupport": "DDR5 4800MHz， DDR4 3200MHz",
-    "tdp": "148W"
+    "tdp": "148W",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DujmYt5bCAu5w4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JGvBOnnMN8oWdd%2Fg91C2PO3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOvIX4RT%2FDgsIzJ%2BQUROo5hF7dCM3XjlYpp87Sj42Hbpjar9%2FmCBQrPQcVi6SUNWTpfRcQpqFgY0TpNGeT8d6oB8H3QNpFcJzxvhM%2B6BAWdHVwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796242631%40212b10b7_0e3e_1a238676ca0_3721%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "Intel 酷睿 i3 12100",
@@ -261,7 +359,14 @@
     "series": "酷睿i3 12代系列",
     "l3Cache": "12MB",
     "memSupport": "DDR5 4800MHz， DDR4 3200MHz",
-    "tdp": "89W"
+    "tdp": "89W",
+    "onSale": "confirmed",
+    "onSaleNote": "16家经销商",
+    "cores": 4,
+    "coreSrc": "zol",
+    "threads": 8,
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DXwztxXr5Sxxw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JGvBOnnMN8ofgMNpo6Fexm3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOos%2FktkAeNRjBIp3J0xC2c8ay4xvrV2gE2E3prJMyPkbatjbcXLQKmwDVtiRw24nLTXow%2FgzBwDNd4VbmlyU7Q1BMSo4fbDjiE9Ewrr%2Bap6dwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796242654%400be1e6d7_0d28_1a23867c62d_46fe%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "AMD Ryzen 5 7500F5nm",
@@ -272,7 +377,14 @@
     "turboClock": "5GHz",
     "series": "AMD Ryzen 5 7000系列",
     "l3Cache": "32MB",
-    "memSupport": "DDR5 5200MHz"
+    "memSupport": "DDR5 5200MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "cores": 6,
+    "coreSrc": "zol",
+    "threads": 12,
+    "buyUrl": "https://item.jd.com/100059227024.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "Intel 酷睿 i5 12400",
@@ -284,7 +396,14 @@
     "series": "酷睿i5 12代系列",
     "l3Cache": "18MB",
     "memSupport": "DDR5 4800MHz， DDR4 3200MHz",
-    "tdp": "117W"
+    "tdp": "117W",
+    "onSale": "confirmed",
+    "onSaleNote": "16家经销商",
+    "cores": 6,
+    "coreSrc": "zol",
+    "threads": 12,
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DeB6bwiJOTgxw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JGvBOnnMN8oRwyMRSULx5m3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOvAO%2B9D2u4OopR0rOUc6e6nhh7BpupNlxp0tI4nY7g34ugPEnxXarAyr2cF%2FcWCMzaOyzgEAyc6rid99hKKx1XzPa0JGhbiCvmBBAZnBdy39qbDyreLKNZCw56xOKfL1JsYOae24fhW0&union_lens=lensId%3AMAPI%401796242639%4021662667_0e28_1a238678b0d_2e2b%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "Intel 酷睿 i7 14700KF",
@@ -297,7 +416,11 @@
     "series": "酷睿i7 14代系列",
     "l3Cache": "33MB",
     "memSupport": "DDR5 5600MHz， DDR4 3200MHz",
-    "tdp": "253W"
+    "tdp": "253W",
+    "onSale": "confirmed",
+    "onSaleNote": "15家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DnK1mn79HwWRw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JGvBOnnMN8oRCARch9dafm3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOg5AVP8doxHcBIp3J0xC2c%2B9zqVgHo84kF52fhytqPc%2B5HT15ke10ZHvRWruUFndda8cOzzYQLuitPh95PtZ0cIjjnXWaWJaqbVgl0qC4nBSwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796242634%402106e78a_0dc4_1a238677542_bc09%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "Intel 酷睿 i9 13900K",
@@ -308,7 +431,14 @@
     "turboClock": "5.8GHz",
     "series": "酷睿i9 13代系列",
     "l3Cache": "36MB",
-    "memSupport": "DDR4 3200MHz DDR5 5600MHz"
+    "memSupport": "DDR4 3200MHz DDR5 5600MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "16家经销商",
+    "cores": 24,
+    "coreSrc": "zol",
+    "threads": 32,
+    "buyUrl": "https://detail.zol.com.cn/cpu/index1428844.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Intel 酷睿 i5 12600K",
@@ -320,7 +450,14 @@
     "series": "酷睿i5 12代系列",
     "l3Cache": "20MB",
     "memSupport": "DDR5 4800MHz， DDR4 3200MHz",
-    "tdp": "150W"
+    "tdp": "150W",
+    "onSale": "confirmed",
+    "onSaleNote": "16家经销商",
+    "cores": 10,
+    "coreSrc": "zol",
+    "threads": 16,
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DeB6bwiJOTgxw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JGvBOnnMN8oRwyMRSULx5m3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOvAO%2B9D2u4OopR0rOUc6e6nhh7BpupNlxp0tI4nY7g34ugPEnxXarAyr2cF%2FcWCMzaOyzgEAyc6rid99hKKx1XzPa0JGhbiCvmBBAZnBdy39qbDyreLKNZCw56xOKfL1JsYOae24fhW0&union_lens=lensId%3AMAPI%401796242639%4021662667_0e28_1a238678b0d_2e2b%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "Intel 酷睿 i5 13600K",
@@ -331,7 +468,14 @@
     "turboClock": "5.1GHz",
     "series": "酷睿i5 13代系列",
     "l3Cache": "24MB",
-    "memSupport": "DDR4 3200MHz DDR5 5600MHz"
+    "memSupport": "DDR4 3200MHz DDR5 5600MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "15家经销商",
+    "cores": 14,
+    "coreSrc": "zol",
+    "threads": 20,
+    "buyUrl": "https://item.jd.com/100040185485.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "AMD Ryzen 5 5600X",
@@ -341,7 +485,14 @@
     "socket": "Socket AM4",
     "series": "AMD Ryzen 5 5000",
     "l3Cache": "32MB",
-    "memSupport": "DDR4 3200MHz"
+    "memSupport": "DDR4 3200MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "cores": 6,
+    "coreSrc": "zol",
+    "threads": 12,
+    "buyUrl": "https://detail.zol.com.cn/cpu/index1342305.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Intel 酷睿 Ultra 5 230F",
@@ -355,7 +506,11 @@
     "series": "酷睿 Ultra 5 200系列",
     "l3Cache": "24MB",
     "memSupport": "Up to DDR5 6400 MT/s",
-    "tdp": "121W"
+    "tdp": "121W",
+    "onSale": "confirmed",
+    "onSaleNote": "11家经销商",
+    "buyUrl": "https://item.jd.com/100165842566.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "Intel 酷睿 i5 13400F",
@@ -366,7 +521,14 @@
     "turboClock": "4.6GHz",
     "series": "酷睿i5 13代系列",
     "l3Cache": "20MB",
-    "memSupport": "DDR4 3200MHz DDR5 4800MHz"
+    "memSupport": "DDR4 3200MHz DDR5 4800MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "16家经销商",
+    "cores": 10,
+    "coreSrc": "zol",
+    "threads": 16,
+    "buyUrl": "https://detail.zol.com.cn/cpu/index1440555.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Intel 酷睿 i7 13700K",
@@ -377,7 +539,14 @@
     "turboClock": "5.4GHz",
     "series": "酷睿i7 13代系列",
     "l3Cache": "30MB",
-    "memSupport": "DDR4 3200MHz DDR5 5600MHz"
+    "memSupport": "DDR4 3200MHz DDR5 5600MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "15家经销商",
+    "cores": 16,
+    "coreSrc": "zol",
+    "threads": 24,
+    "buyUrl": "https://item.jd.com/100040185489.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "Intel 酷睿i5 10400F",
@@ -388,7 +557,14 @@
     "turboClock": "4.3GHz",
     "series": "酷睿i5 10代系列",
     "l3Cache": "12MB",
-    "memSupport": "DDR4 2666MHz"
+    "memSupport": "DDR4 2666MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "15家经销商",
+    "cores": 6,
+    "coreSrc": "zol",
+    "threads": 12,
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3Da2HdprGppbBw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JGvBOnnMN8o4LeA9X5pyBe3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOos%2FktkAeNRjBIp3J0xC2c9%2B65iqUU4oonanFesFU0zpeGnGCzptsJOXTTPQ15XfDA31tGmpVOy8L3xOMrCjj%2Bf5y7r%2FzwetwBbE4tvys7H5GITF0g23SGVxKmPmpIKZsA%3D%3D&union_lens=lensId%3AMAPI%401796242657%40216703a5_0d27_1a23867d128_d29d%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "AMD Ryzen 7 5800X",
@@ -398,7 +574,14 @@
     "socket": "Socket AM4",
     "series": "AMD Ryzen 7 5000",
     "l3Cache": "32MB",
-    "memSupport": "DDR4 3200MHz DDR4 3200MHz"
+    "memSupport": "DDR4 3200MHz DDR4 3200MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "cores": 8,
+    "coreSrc": "zol",
+    "threads": 16,
+    "buyUrl": "https://detail.zol.com.cn/cpu/index1342130.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "AMD Ryzen 5 5600G",
@@ -408,7 +591,14 @@
     "socket": "Socket AM4",
     "series": "AMD Ryzen 5 5000",
     "l3Cache": "16MB",
-    "memSupport": "DDR4 3200MHz"
+    "memSupport": "DDR4 3200MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "cores": 6,
+    "coreSrc": "zol",
+    "threads": 12,
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D%2BgiVeDz3N2dw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JGvBOnnMN8o20vjne1rvSO3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOh%2FPer9xIiMKnDgdckkDUQWMO0EgOJ4uxhA77B60i7IWWK4woB%2FAFKXOGYGH56crJ%2BWhCz%2FYOvGZTNpbK5Po2UdPtkafgCK6VruKK3jAjWPxhm7pd6YFL1qf389GtiWo0aJn5AyUbPoV&union_lens=lensId%3AMAPI%401796242647%402133e34c_0dd5_1a23867a907_3dea%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "AMD 锐龙 9 9950X3D2",
@@ -420,7 +610,11 @@
     "socket": "Socket AM5",
     "series": "AMD Ryzen 9 9000系列",
     "l3Cache": "192MB",
-    "memSupport": "DDR5 5600MHz，DDR5 3600MHz"
+    "memSupport": "DDR5 5600MHz，DDR5 3600MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "5家经销商",
+    "buyUrl": "https://item.jd.com/100256939673.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "AMD Ryzen 5 3600",
@@ -430,7 +624,14 @@
     "socket": "Socket AM4",
     "series": "AMD Ryzen 5 3000",
     "l3Cache": "32MB",
-    "memSupport": "DDR4 3200MHz"
+    "memSupport": "DDR4 3200MHz",
+    "onSale": "confirmed",
+    "onSaleNote": "14家经销商",
+    "cores": 6,
+    "coreSrc": "zol",
+    "threads": 12,
+    "buyUrl": "https://detail.zol.com.cn/cpu/index1277878.shtml",
+    "buyUrlKind": "zol"
    }
   ]
  },
@@ -449,7 +650,11 @@
     "vramClock": "20000MHz",
     "model": "Radeon RX 9070 XT 红色超合金PRO",
     "vendor": "AMD",
-    "psuSuggest": "1000W以上"
+    "psuSuggest": "1000W以上",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100330326313.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "NVIDIA RTX 5090",
@@ -458,7 +663,11 @@
     "vramGB": 32,
     "busWidth": "512bit",
     "vramClock": "28000MHz",
-    "vendor": "NVIDIA"
+    "vendor": "NVIDIA",
+    "onSale": "confirmed",
+    "onSaleNote": "20家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DH5l5L5ZGWw5w4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVjRLfZpCslde3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOvOwNngl%2BqX9nz0Ye2FZq5nN9pyHOhncFFtJ34N4vAh6ma6710cr5SvLhtgHberedLooPyZXxrxBj31K32M9Flq0fGnLLlpK419zW8RW%2B6G6GITF0g23SGVxKmPmpIKZsA%3D%3D&union_lens=lensId%3AMAPI%401796240484%40213dd0f5_0e24_1a23846a8dd_40be%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "技嘉GeForce RTX 5060 Ti GAMING",
@@ -469,7 +678,11 @@
     "vramClock": "28000MHz",
     "model": "GV-N506TGAMING OC-16GD",
     "vendor": "NVIDIA",
-    "psuSuggest": "650W"
+    "psuSuggest": "650W",
+    "onSale": "confirmed",
+    "onSaleNote": "11家经销商",
+    "buyUrl": "https://item.jd.com/100211023996.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "微星GeForce RTX 5060 8G GAMING TRIO OC",
@@ -480,7 +693,11 @@
     "vramClock": "2800MHz",
     "model": "GeForce RTX 5060 8G GAMING TRIO OC",
     "vendor": "NVIDIA",
-    "psuSuggest": "550W"
+    "psuSuggest": "550W",
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "buyUrl": "https://item.jd.com/100226622326.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "华硕TUF-RTX5070TI-O16G双滚珠轴承风",
@@ -491,7 +708,11 @@
     "vramClock": "28000MHz",
     "model": "TUF-RTX5070TI-O16G-GAMING",
     "vendor": "NVIDIA",
-    "psuSuggest": "850W"
+    "psuSuggest": "850W",
+    "onSale": "confirmed",
+    "onSaleNote": "14家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2121275.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "万丽雪狐GeForce RTX 5070",
@@ -501,7 +722,11 @@
     "busWidth": "192bit",
     "vramClock": "28000MHz",
     "model": "M-N507PO/D712G-M3652",
-    "vendor": "NVIDIA"
+    "vendor": "NVIDIA",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2140372.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "七彩虹iGame GeForce RTX 5070 Ti Ultra W",
@@ -512,7 +737,11 @@
     "vramClock": "28000MHz",
     "model": "iGame GeForce RTX 5070 Ti Ultra W OC 16G",
     "vendor": "NVIDIA",
-    "psuSuggest": "750W"
+    "psuSuggest": "750W",
+    "onSale": "confirmed",
+    "onSaleNote": "11家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2121268.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "影驰GeForce RTX 5060 Ti 魔刃 OC",
@@ -522,7 +751,11 @@
     "busWidth": "128bit",
     "vramClock": "28000MHz",
     "vendor": "NVIDIA",
-    "psuSuggest": "550W"
+    "psuSuggest": "550W",
+    "onSale": "confirmed",
+    "onSaleNote": "7家经销商",
+    "buyUrl": "https://item.jd.com/100205226852.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "瀚铠Radeon RX 9070 XT 超合金PRO",
@@ -533,7 +766,11 @@
     "vramClock": "20000MHz",
     "model": "AH-9070XT16TVCC5BR8R",
     "vendor": "AMD",
-    "psuSuggest": "800W以上"
+    "psuSuggest": "800W以上",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://item.jd.com/100276244236.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "NVIDIA RTX 5070",
@@ -542,7 +779,11 @@
     "vramGB": 12,
     "busWidth": "192bit",
     "vramClock": "28000MHz",
-    "vendor": "NVIDIA"
+    "vendor": "NVIDIA",
+    "onSale": "confirmed",
+    "onSaleNote": "20家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2118119.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "七彩虹iGame GeForce RTX 4060 Ultra W DUO 8GB",
@@ -552,7 +793,11 @@
     "busWidth": "128bit",
     "vramClock": "17000MHz",
     "vendor": "NVIDIA",
-    "psuSuggest": "450W"
+    "psuSuggest": "450W",
+    "onSale": "confirmed",
+    "onSaleNote": "12家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index1794057.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "msi微星GeForce RTX 5060 Ti 8G GAMING TRIO OC",
@@ -562,7 +807,11 @@
     "busWidth": "128bit",
     "vramClock": "28000MHz",
     "vendor": "NVIDIA",
-    "psuSuggest": "600W"
+    "psuSuggest": "600W",
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "buyUrl": "https://item.jd.com/100211565340.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "七彩虹战斧 GeForce RTX 5060 DUO 8GB",
@@ -572,7 +821,11 @@
     "busWidth": "128bit",
     "vramClock": "28000MHz",
     "vendor": "NVIDIA",
-    "psuSuggest": "550W"
+    "psuSuggest": "550W",
+    "onSale": "confirmed",
+    "onSaleNote": "11家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2131426.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "NVIDIA GeForce RTX 4090 24GB公版FE24GB",
@@ -582,7 +835,11 @@
     "busWidth": "384bit",
     "vramClock": "21000MHz",
     "vendor": "NVIDIA",
-    "psuSuggest": "850W"
+    "psuSuggest": "850W",
+    "onSale": "confirmed",
+    "onSaleNote": "21家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index1406879.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "技嘉GeForce RTX 5070 Ti Gaming",
@@ -593,7 +850,11 @@
     "vramClock": "28000MHz",
     "model": "GV-N507TGAMING OC-16GD",
     "vendor": "NVIDIA",
-    "psuSuggest": "750W"
+    "psuSuggest": "750W",
+    "onSale": "confirmed",
+    "onSaleNote": "11家经销商",
+    "buyUrl": "https://item.jd.com/100188447084.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "NVIDIA RTX 5070 Ti",
@@ -602,7 +863,11 @@
     "vramGB": 16,
     "busWidth": "256bit",
     "vramClock": "28000MHz",
-    "vendor": "NVIDIA"
+    "vendor": "NVIDIA",
+    "onSale": "confirmed",
+    "onSaleNote": "20家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2118118.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "技嘉GeForce RTX 5080 GAMING",
@@ -613,7 +878,11 @@
     "vramClock": "30000MHz",
     "model": "GV-N5080GAMING OC-16GD",
     "vendor": "NVIDIA",
-    "psuSuggest": "850W"
+    "psuSuggest": "850W",
+    "onSale": "confirmed",
+    "onSaleNote": "12家经销商",
+    "buyUrl": "https://item.jd.com/100180790616.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "NVIDIA RTX 5080",
@@ -622,7 +891,11 @@
     "vramGB": 16,
     "busWidth": "256bit",
     "vramClock": "30000MHz",
-    "vendor": "NVIDIA"
+    "vendor": "NVIDIA",
+    "onSale": "confirmed",
+    "onSaleNote": "20家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DRiaU2PtJScRw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVSEph6ojmNra3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtSCkKkCfh%2F5KWqBM3KCg2VVS1EbNVeChOOj8d7%2BJOrXQyNXwD2fNHqnEwKOjWDxWVhcjsJOjQC1mDy%2FZjYA0eUcRWqnG1y6A6Tm%2FYfh8PSQh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796240485%40212c9063_0e1d_1a23846adea_414c%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "NVIDIA GeForce RTX 3050显卡",
@@ -632,7 +905,11 @@
     "busWidth": "128bit",
     "vramClock": "14000MHz",
     "vendor": "NVIDIA",
-    "psuSuggest": "550W"
+    "psuSuggest": "550W",
+    "onSale": "confirmed",
+    "onSaleNote": "22家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index1395284.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "NVIDIA RTX 5090FE公版",
@@ -642,7 +919,11 @@
     "busWidth": "512bit",
     "vramClock": "28000MHz",
     "model": "RTX5090FE",
-    "vendor": "NVIDIA"
+    "vendor": "NVIDIA",
+    "onSale": "confirmed",
+    "onSaleNote": "19家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DH5l5L5ZGWw5w4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVjRLfZpCslde3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOvOwNngl%2BqX9nz0Ye2FZq5nN9pyHOhncFFtJ34N4vAh6ma6710cr5SvLhtgHberedLooPyZXxrxBj31K32M9Flq0fGnLLlpK419zW8RW%2B6G6GITF0g23SGVxKmPmpIKZsA%3D%3D&union_lens=lensId%3AMAPI%401796240484%40213dd0f5_0e24_1a23846a8dd_40be%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "七彩虹iGame GeForce RTX 5060 Ultra W OC",
@@ -652,7 +933,11 @@
     "busWidth": "128bit",
     "vramClock": "28000MHz",
     "vendor": "NVIDIA",
-    "psuSuggest": "550W"
+    "psuSuggest": "550W",
+    "onSale": "confirmed",
+    "onSaleNote": "11家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2131417.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "影驰GeForce RTX 5080 金属大师白金",
@@ -663,7 +948,11 @@
     "vramClock": "30000MHz",
     "model": "GeForce RTX 5080 金属大师白金版 OC",
     "vendor": "NVIDIA",
-    "psuSuggest": "850W"
+    "psuSuggest": "850W",
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DhvUxm63Tpadw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wVyh8EwzqPeeq3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOjmJxYWLNDfQJMlGRqvXrp6HoI8o3uRRuxMxQo3%2BdVKO151uOE4LOIFCaMU8AylzNpEkeIx8MoVIiqKfDSqPpQwBMu506Ifh59WO%2Bf5ERkiowmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796240487%400b514391_0d96_1a23846b3a3_d21d%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "技嘉GeForce RTX 5060 Ti WINDFORCE MAX",
@@ -674,7 +963,11 @@
     "vramClock": "28000MHz",
     "model": "GV-N506TWF2MAX OC-8GD",
     "vendor": "NVIDIA",
-    "psuSuggest": "650W"
+    "psuSuggest": "650W",
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2162756.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "影驰GeForce RTX 5070 Ti 星曜LUNA OC12+4+",
@@ -685,7 +978,11 @@
     "vramClock": "28000MHz",
     "model": "GeForce RTX 5070 Ti 星曜LUNA OC",
     "vendor": "NVIDIA",
-    "psuSuggest": "850W"
+    "psuSuggest": "850W",
+    "onSale": "confirmed",
+    "onSaleNote": "7家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2130264.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "影驰GeForce RTX 5060 Ti 魔刃MAX OC",
@@ -695,7 +992,11 @@
     "busWidth": "128bit",
     "vramClock": "28000MHz",
     "vendor": "NVIDIA",
-    "psuSuggest": "550W"
+    "psuSuggest": "550W",
+    "onSale": "confirmed",
+    "onSaleNote": "7家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2128142.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "七彩虹iGame GeForce RTX 5090 D Vulcan",
@@ -706,7 +1007,11 @@
     "vramClock": "28000MHz",
     "model": "iGame GeForce RTX 5090 D Vulcan OC 32GB",
     "vendor": "NVIDIA",
-    "psuSuggest": "1000W"
+    "psuSuggest": "1000W",
+    "onSale": "confirmed",
+    "onSaleNote": "12家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2119727.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "华硕DUAL RTX 3050 O6G",
@@ -716,7 +1021,11 @@
     "busWidth": "96bit",
     "vramClock": "14000MHz",
     "vendor": "NVIDIA",
-    "psuSuggest": "450W"
+    "psuSuggest": "450W",
+    "onSale": "confirmed",
+    "onSaleNote": "14家经销商",
+    "buyUrl": "https://item.jd.com/100093637982.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "技嘉GeForce RTX 5060 WINDFORCE 8G",
@@ -727,7 +1036,11 @@
     "vramClock": "28000MHz",
     "model": "GV-N5060WF2-8GD",
     "vendor": "NVIDIA",
-    "psuSuggest": "450W"
+    "psuSuggest": "450W",
+    "onSale": "confirmed",
+    "onSaleNote": "11家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2128729.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "技嘉GeForce RTX 5060 Ti AERO",
@@ -738,7 +1051,11 @@
     "vramClock": "28000MHz",
     "model": "GV-N506TAERO OC-16GD",
     "vendor": "NVIDIA",
-    "psuSuggest": "650W"
+    "psuSuggest": "650W",
+    "onSale": "confirmed",
+    "onSaleNote": "11家经销商",
+    "buyUrl": "https://item.jd.com/100211023972.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "华硕ATS-RTX5060TI-O8G",
@@ -748,7 +1065,11 @@
     "busWidth": "128bit",
     "vramClock": "28000MHz",
     "vendor": "NVIDIA",
-    "psuSuggest": "600W"
+    "psuSuggest": "600W",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2131127.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "华硕DUAL-RTX4060-O8G",
@@ -758,7 +1079,11 @@
     "busWidth": "128bit",
     "vramClock": "17000MHz",
     "vendor": "NVIDIA",
-    "psuSuggest": "550W"
+    "psuSuggest": "550W",
+    "onSale": "confirmed",
+    "onSaleNote": "14家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D5jDkhUQEoSlw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVOhdZki1E67u3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOhhLtettXZBaIzugIbMf6nL7wxs%2Fxgx%2B3Kdt6C3fHF6fI%2BYHG1tZIBQiYsxi58AQ40yHZfiD6R8Gzb2odlRhWucYg%2BO0gEGdNVYLbcB72Ltdfp7YCGdRykHPZMUUR31Kpg%3D%3D&union_lens=lensId%3AMAPI%401796240489%402133cfca_0dae_1a23846bd4c_6f51%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "技嘉GeForce RTX 5060 AERO",
@@ -769,7 +1094,11 @@
     "vramClock": "28000MHz",
     "model": "GV-N5060AERO OC-8GD",
     "vendor": "NVIDIA",
-    "psuSuggest": "500W"
+    "psuSuggest": "500W",
+    "onSale": "confirmed",
+    "onSaleNote": "11家经销商",
+    "buyUrl": "https://item.jd.com/100173157633.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "蓝宝石PURE 极地 RX 9070 XT 16G D6 OC",
@@ -780,7 +1109,11 @@
     "vramClock": "20000MHz",
     "model": "PURE 极地 RX 9070 XT 16G D6 OC",
     "vendor": "AMD",
-    "psuSuggest": "750W"
+    "psuSuggest": "750W",
+    "onSale": "confirmed",
+    "onSaleNote": "3家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2126096.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "华硕PRIME-RTX5070TI-O16G双滚珠轴承风",
@@ -791,7 +1124,11 @@
     "vramClock": "28000MHz",
     "model": "PRIME-RTX5070TI-O16G",
     "vendor": "NVIDIA",
-    "psuSuggest": "750W"
+    "psuSuggest": "750W",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2121273.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "AMD Radeon RX 6500 XT显卡",
@@ -801,7 +1138,11 @@
     "busWidth": "64bit",
     "vramClock": "18000MHz",
     "vendor": "AMD",
-    "psuSuggest": "400W"
+    "psuSuggest": "400W",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index1395282.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "索泰GeForce RTX 5070 Ti 16GB SOLID CORE",
@@ -812,7 +1153,11 @@
     "vramClock": "28000MHz",
     "model": "GeForce RTX 5070 Ti 16GB SOLID CORE OC W",
     "vendor": "NVIDIA",
-    "psuSuggest": "800W"
+    "psuSuggest": "800W",
+    "onSale": "confirmed",
+    "onSaleNote": "3家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2148943.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "NVIDIA RTX 6000 Ada",
@@ -820,7 +1165,11 @@
     "url": "https://detail.zol.com.cn/vga/index1504769.shtml",
     "vramGB": 48,
     "busWidth": "384bit",
-    "vendor": "NVIDIA"
+    "vendor": "NVIDIA",
+    "onSale": "confirmed",
+    "onSaleNote": "23家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3Dvj72g%2FHg0mpw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVh6beNxfNz%2B23X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOkerunQJ%2B8OCftqXnndfU0nB5kFIwk3b8mOCVSTwkwdHfWYQuIhWWjlze2ciij4gyWlATVg7KDSnggGNGKg7xPo7ZXQ886NNdsm9k01o9sGuGITF0g23SGVxKmPmpIKZsA%3D%3D&union_lens=lensId%3AMAPI%401796240492%402106f9e3_0e4b_1a23846c85a_ae76%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "技嘉GeForce RTX 5060 Ti WINDFORCE 16G",
@@ -831,7 +1180,11 @@
     "vramClock": "28000MHz",
     "model": "GV-N506TWF2-16GD",
     "vendor": "NVIDIA",
-    "psuSuggest": "650W"
+    "psuSuggest": "650W",
+    "onSale": "confirmed",
+    "onSaleNote": "11家经销商",
+    "buyUrl": "https://detail.zol.com.cn/vga/index2130988.shtml",
+    "buyUrlKind": "zol"
    }
   ]
  },
@@ -846,329 +1199,597 @@
     "price": 359.0,
     "url": "https://detail.zol.com.cn/memory/index1403967.shtml",
     "gen": "DDR4",
-    "mhz": 3200
+    "mhz": 3200,
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capGB": 16,
+    "capSrc": "title",
+    "sticks": 2
    },
    {
     "name": "金士顿叛逆者Renegade 32GB(16G*2) DDR5 6000 灯条RGB白",
     "price": 479.0,
     "url": "https://detail.zol.com.cn/memory/index1948453.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "capGB": 32,
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1948453.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金百达银爵  32GB（2×16GB）DDR5 6400",
     "price": 999.0,
     "url": "https://detail.zol.com.cn/memory/index1447494.shtml",
     "gen": "DDR5",
-    "mhz": 6400
+    "mhz": 6400,
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capGB": 32,
+    "capSrc": "title",
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index1447494.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿HyperX Savage 8GB DDR4 2400（HX424C12SB/8）RGB 灯条",
     "price": 235.0,
     "url": "https://detail.zol.com.cn/memory/index1109479.shtml",
     "gen": "DDR4",
-    "mhz": 2400
+    "mhz": 2400,
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capGB": 8,
+    "capSrc": "title"
    },
    {
     "name": "芝奇皇家戟 EXPO版  DDR5 6000 32GB（2×16GB）银色AMD EXPO",
     "price": 1399.0,
     "url": "https://detail.zol.com.cn/memory/index2130169.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "3家经销商",
+    "capGB": 32,
+    "capSrc": "title",
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index2130169.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "英睿达16GB DDR5 5600 笔记本内存条",
     "price": 300.0,
     "url": "https://detail.zol.com.cn/memory/index1708969.shtml",
     "gen": "DDR5",
-    "mhz": 5600
+    "mhz": 5600,
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价",
+    "capGB": 16,
+    "capSrc": "title"
    },
    {
     "name": "金百达银爵 32GB（2×16GB）DDR5 6000",
     "price": 1059.0,
     "url": "https://detail.zol.com.cn/memory/index1440043.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capGB": 32,
+    "capSrc": "title",
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index1440043.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金百达黑爵 16GB DDR4 3200",
     "price": 429.0,
     "url": "https://detail.zol.com.cn/memory/index1327689.shtml",
     "gen": "DDR4",
-    "mhz": 3200
+    "mhz": 3200,
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capGB": 16,
+    "capSrc": "title"
    },
    {
     "name": "金士顿FURY Beast 32GB DDR5 6000",
     "price": 759.0,
     "url": "https://detail.zol.com.cn/memory/index1629095.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "capGB": 32,
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1629095.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金百达银爵 64GB（2×32GB）DDR5 6000",
     "price": 2199.0,
     "url": "https://detail.zol.com.cn/memory/index1440044.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capGB": 64,
+    "capSrc": "title",
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index1440044.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "光威龙武系列 DDR5 6400 32GB(16GB×2) 海力士M-dieCL32时序",
     "price": 679.0,
     "url": "https://detail.zol.com.cn/memory/index1984003.shtml",
     "gen": "DDR5",
-    "mhz": 6400
+    "mhz": 6400,
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价",
+    "capGB": 32,
+    "capSrc": "title"
    },
    {
     "name": "金士顿FURY Beast 32GB（2×16GB）DDR5 6000（KF560C40BBK2-32）支持",
     "price": 1899.0,
     "url": "https://detail.zol.com.cn/memory/index1416323.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "capGB": 32,
+    "capSrc": "title",
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index1416323.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "芝奇焰锋戟 DDR5 6000 32GB（2×16GB）C30EXPO",
     "price": 999.0,
     "url": "https://detail.zol.com.cn/memory/index1985125.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "3家经销商",
+    "capGB": 32,
+    "capSrc": "title",
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index1985125.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金百达银爵 16GB（2×8GB）DDR5 6000",
     "price": 399.0,
     "url": "https://detail.zol.com.cn/memory/index1440042.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capGB": 16,
+    "capSrc": "title",
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index1440042.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿FURY Beast 64GB（2×32GB）DDR5 6000",
     "price": 1499.0,
     "url": "https://detail.zol.com.cn/memory/index1629096.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "capGB": 64,
+    "capSrc": "title",
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index1629096.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "威刚XPG 龙耀 D500G DDR5 6000 32GB(16GBx2)RGB炫光",
     "price": 979.0,
     "url": "https://detail.zol.com.cn/memory/index1984422.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capGB": 32,
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1984422.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "雷克沙Ares战神之翼 DDR5 6000 32GB(16GB×2) C26 黑色频率高达6000MT/s",
     "price": 999.0,
     "url": "https://detail.zol.com.cn/memory/index2116894.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价",
+    "capGB": 32,
+    "capSrc": "title"
    },
    {
     "name": "金士顿FURY Beast 16GB DDR5 6000（KF560C40BB-16）支持",
     "price": 979.0,
     "url": "https://detail.zol.com.cn/memory/index1416322.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "capGB": 16,
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1416322.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿骇客神条FURY 16GB DDR4 3200（HX432C18FB/16-SP）RGB 灯条",
     "price": 470.0,
     "url": "https://detail.zol.com.cn/memory/index1270269.shtml",
     "gen": "DDR4",
-    "mhz": 3200
+    "mhz": 3200,
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capGB": 16,
+    "capSrc": "title"
    },
    {
     "name": "光威天策系列 DDR5 4800 16GB",
     "price": 249.0,
     "url": "https://detail.zol.com.cn/memory/index1984319.shtml",
     "gen": "DDR5",
-    "mhz": 4800
+    "mhz": 4800,
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capGB": 16,
+    "capSrc": "title",
+    "buyUrl": "https://item.jd.com/100042361173.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "金百达黑刃 DDR5 6800 64GB(32GBx2)海力士颗粒",
     "price": 779.0,
     "url": "https://detail.zol.com.cn/memory/index1985006.shtml",
     "gen": "DDR5",
-    "mhz": 6800
+    "mhz": 6800,
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capGB": 64,
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1985006.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿骇客神条FURY 16GB（2×8GB）DDR4 3200（HX432C18FB2K2/16）RGB 灯条",
     "price": 679.0,
     "url": "https://detail.zol.com.cn/memory/index1270273.shtml",
     "gen": "DDR4",
-    "mhz": 3200
+    "mhz": 3200,
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capGB": 16,
+    "capSrc": "title",
+    "sticks": 2
    },
    {
     "name": "佰维DW100 时空行者 DDR5 6000 C28 48GB（2×24GB）白色RGB灯条",
     "price": 1189.0,
     "url": "https://detail.zol.com.cn/memory/index2133089.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价",
+    "capGB": 48,
+    "capSrc": "title",
+    "sticks": 2
    },
    {
     "name": "金百达银爵 32GB（2×16GB）DDR4 3600",
     "price": 519.0,
     "url": "https://detail.zol.com.cn/memory/index1465801.shtml",
     "gen": "DDR4",
-    "mhz": 3600
+    "mhz": 3600,
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capGB": 32,
+    "capSrc": "title",
+    "sticks": 2,
+    "buyUrl": "https://item.jd.com/100038016738.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "七彩虹8GB DDR4 2666",
     "price": 199.0,
     "url": "https://detail.zol.com.cn/memory/index1383143.shtml",
     "gen": "DDR4",
-    "mhz": 2666
+    "mhz": 2666,
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capGB": 8,
+    "capSrc": "title"
    },
    {
     "name": "芝奇幻锋戟 32GB（2×16GB）DDR5 6000流线美学",
     "price": 899.0,
     "url": "https://detail.zol.com.cn/memory/index1395770.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "2位经销商",
+    "capGB": 32,
+    "capSrc": "title",
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index1395770.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿FURY Beast 32GB DDR4 3200",
     "price": 1079.0,
     "url": "https://detail.zol.com.cn/memory/index1380980.shtml",
     "gen": "DDR4",
-    "mhz": 3200
+    "mhz": 3200,
+    "onSale": "confirmed",
+    "onSaleNote": "2位经销商",
+    "capGB": 32,
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1380980.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "英睿达16GB DDR5 5600 台式机内存条DDR5-5600频率",
     "price": 299.0,
     "url": "https://detail.zol.com.cn/memory/index1857413.shtml",
     "gen": "DDR5",
-    "mhz": 5600
+    "mhz": 5600,
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capGB": 16,
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1857413.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿叛逆者Renegade 16GB DDR5 6000 灯条RGB白",
     "price": 479.0,
     "url": "https://detail.zol.com.cn/memory/index1948452.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "capGB": 16,
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1948452.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿16GB DDR4 3200",
     "price": 639.0,
     "url": "https://detail.zol.com.cn/memory/index1336582.shtml",
     "gen": "DDR4",
-    "mhz": 3200
+    "mhz": 3200,
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capGB": 16,
+    "capSrc": "title"
    },
    {
     "name": "海盗船统治者铂金 RGB 128GB（8×16GB）DDR4 3200",
     "price": 8499.0,
     "url": "https://detail.zol.com.cn/memory/index1328822.shtml",
     "gen": "DDR4",
-    "mhz": 3200
+    "mhz": 3200,
+    "onSale": "confirmed",
+    "onSaleNote": "4家经销商",
+    "capGB": 128,
+    "capSrc": "title",
+    "sticks": 8,
+    "buyUrl": "https://detail.zol.com.cn/memory/index1328822.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金百达银爵 8G DDR4 3600",
     "price": 145.0,
     "url": "https://detail.zol.com.cn/memory/index1465798.shtml",
     "gen": "DDR4",
-    "mhz": 3600
+    "mhz": 3600,
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capGB": 8,
+    "capSrc": "title",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DHt1hpvec1YFw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wV3AjRQckUmNm3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtEMtmvkFKJcrk9f%2BSi1d3flcMwA0dCiAn6ozXXstuyo1yltk%2B0Lu3vohgysoXpzJlnV8%2BrYD%2Bjpa9HT8hU%2Fn9U9HU1C68JWp3Mi7MkIVXVJh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796240070%40212cdba9_0e31_1a238405618_1b29%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "芝奇幻锋戟 DDR5 64GB（2×32GB）DDR5 6400 科技银流线美",
     "price": 1794.0,
     "url": "https://detail.zol.com.cn/memory/index1985116.shtml",
     "gen": "DDR5",
-    "mhz": 6400
+    "mhz": 6400,
+    "onSale": "confirmed",
+    "onSaleNote": "3家经销商",
+    "capGB": 64,
+    "capSrc": "title",
+    "sticks": 2,
+    "buyUrl": "https://item.jd.com/100044083051.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "威刚XPG 威龙 D300 DDR5 6000 C30 16GB 釉白双平台认",
     "price": 415.0,
     "url": "https://detail.zol.com.cn/memory/index1984584.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "capGB": 16,
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1984584.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金百达银爵 16GB DDR4 3600",
     "price": 269.0,
     "url": "https://detail.zol.com.cn/memory/index1465799.shtml",
     "gen": "DDR4",
-    "mhz": 3600
+    "mhz": 3600,
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capGB": 16,
+    "capSrc": "title",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DHt1hpvec1YFw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wV3AjRQckUmNm3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtEMtmvkFKJcrk9f%2BSi1d3flcMwA0dCiAn6ozXXstuyo1yltk%2B0Lu3vohgysoXpzJlnV8%2BrYD%2Bjpa9HT8hU%2Fn9U9HU1C68JWp3Mi7MkIVXVJh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796240070%40212cdba9_0e31_1a238405618_1b29%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "长城台式机内存条 8GB DDR4 3200",
     "price": 269.0,
     "url": "https://detail.zol.com.cn/memory/index2171392.shtml",
     "gen": "DDR4",
-    "mhz": 3200
+    "mhz": 3200,
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capGB": 8,
+    "capSrc": "title"
    },
    {
     "name": "金士顿FURY Beast 16GB DDR5 6000 白色款",
     "price": 399.0,
     "url": "https://detail.zol.com.cn/memory/index1788672.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "capGB": 16,
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1788672.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "光威悍将 16GB DDR4 2666",
     "price": 439.0,
     "url": "https://detail.zol.com.cn/memory/index1275790.shtml",
     "gen": "DDR4",
-    "mhz": 2666
+    "mhz": 2666,
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capGB": 16,
+    "capSrc": "title"
    },
    {
     "name": "金士顿4GB DDR3 1600",
     "price": 229.0,
     "url": "https://detail.zol.com.cn/memory/index1137181.shtml",
     "gen": "DDR3",
-    "mhz": 1600
+    "mhz": 1600,
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capGB": 4,
+    "capSrc": "title"
    },
    {
     "name": "七彩虹16GB DDR4 3200 8GB",
     "price": 179.0,
     "url": "https://detail.zol.com.cn/memory/index1629093.shtml",
     "gen": "DDR4",
-    "mhz": 3200
+    "mhz": 3200,
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capGB": 16,
+    "capSrc": "title",
+    "buyUrl": "https://item.jd.com/100046944174.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "光威天策 32GB（2×16GB）DDR4 3200",
     "price": 859.0,
     "url": "https://detail.zol.com.cn/memory/index1382784.shtml",
     "gen": "DDR4",
-    "mhz": 3200
+    "mhz": 3200,
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capGB": 32,
+    "capSrc": "title",
+    "sticks": 2
    },
    {
     "name": "芝奇皇家戟 DDR5 6400 64GB（2×32GB）银色电镀镜面",
     "price": 2059.0,
     "url": "https://detail.zol.com.cn/memory/index2099550.shtml",
     "gen": "DDR5",
-    "mhz": 6400
+    "mhz": 6400,
+    "onSale": "confirmed",
+    "onSaleNote": "3家经销商",
+    "capGB": 64,
+    "capSrc": "title",
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index2099550.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿16GB DDR5 5600笔记本内存条",
     "price": 429.0,
     "url": "https://detail.zol.com.cn/memory/index1972805.shtml",
     "gen": "DDR5",
-    "mhz": 5600
+    "mhz": 5600,
+    "onSale": "confirmed",
+    "onSaleNote": "7家经销商",
+    "capGB": 16,
+    "capSrc": "title",
+    "buyUrl": "https://item.jd.com/100080925526.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "铭瑄 瑷雪 32GB（16GB*2） DDR4 3200 DDR4 3200",
     "price": 1899.0,
     "url": "https://detail.zol.com.cn/memory/index2181481.shtml",
     "gen": "DDR4",
-    "mhz": 3200
+    "mhz": 3200,
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价",
+    "capGB": 32,
+    "capSrc": "title"
    },
    {
     "name": "芝奇皇家戟 DDR5 7200 32GB（2×16GB）金色电镀镜面",
     "price": 2540.0,
     "url": "https://detail.zol.com.cn/memory/index2099557.shtml",
     "gen": "DDR5",
-    "mhz": 7200
+    "mhz": 7200,
+    "onSale": "confirmed",
+    "onSaleNote": "3家经销商",
+    "capGB": 32,
+    "capSrc": "title",
+    "sticks": 2,
+    "buyUrl": "https://detail.zol.com.cn/memory/index2099557.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金百达星刃 DDR5 6000 32GB(16GBx2)海力士颗粒",
     "price": 799.0,
     "url": "https://detail.zol.com.cn/memory/index1985000.shtml",
     "gen": "DDR5",
-    "mhz": 6000
+    "mhz": 6000,
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capGB": 32,
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1985000.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "金士顿骇客神条FURY 8GB DDR4 2400（HX424C15FB/8）RGB 灯条",
     "price": 329.0,
     "url": "https://detail.zol.com.cn/memory/index1115558.shtml",
     "gen": "DDR4",
-    "mhz": 2400
+    "mhz": 2400,
+    "onSale": "confirmed",
+    "onSaleNote": "2位经销商",
+    "capGB": 8,
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/memory/index1115558.shtml",
+    "buyUrlKind": "zol"
    }
   ]
  },
@@ -1183,328 +1804,516 @@
     "price": 1249.0,
     "url": "https://detail.zol.com.cn/motherboard/index1440076.shtml",
     "chipset": "Intel B760",
-    "memType": "4×DDR4 DIMM"
+    "memType": "4×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "buyUrl": "https://item.jd.com/100051301799.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "技嘉B650M GAMING WIFI",
     "price": 749.0,
     "url": "https://detail.zol.com.cn/motherboard/index2106519.shtml",
     "chipset": "AMD B650",
-    "memType": "2×DDR5 DIMM"
+    "memType": "2×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "12家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D3PpGFUdsOipw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wVJCvpFc8IHdO3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOn7U7EXLuLeauvfPxULfFdt%2BczLcbyJWMFm2Dm4Rj%2BJC9j6wPMA59Fp4%2F1qYOvde7gzB3ivaj0BiAUfCjgt9YZe1xdfO8ma%2BsBIi5F3yNV5SZyX4%2FM8gcEzH2sIRVCbBYw%3D%3D&union_lens=lensId%3AMAPI%401796240221%402166d6be_0da5_1a23842a582_d061%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "微星A520M-A PRO",
     "price": 499.0,
     "url": "https://detail.zol.com.cn/motherboard/index1336519.shtml",
     "chipset": "AMD A520",
-    "memType": "2×DDR4 DIMM"
+    "memType": "2×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "10家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3Do72mQrqm%2Fmhw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wVJCvpFc8IHdO3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOlBODB%2FC8R53sIkTy7Bpv9S3JLAUvwFKBnNJo2w3LSbn61NzGGoYdY4W5pWROrK6S4zUEt3WzKQfBIRmQ19Ft84SIz%2BVIb9tlF1udWnTagL91CgDRxTubu%2FCYbKE8IV7ZMYMXU3NNCg%2F&union_lens=lensId%3AMAPI%401796240221%400be37d30_0e2c_1a23842a5fb_c199%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "七彩虹BATTLE-AX B850M-PLUS S WIFI7 V1410+2+",
     "price": 799.0,
     "url": "https://detail.zol.com.cn/motherboard/index2143402.shtml",
     "chipset": "AMD B850",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100211097259.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "铭瑄 MS-终结者 B760M D4 WIFI",
     "price": 999.0,
     "url": "https://detail.zol.com.cn/motherboard/index1441184.shtml",
     "chipset": "Intel B760",
-    "memType": "4×DDR4 DIMM"
+    "memType": "4×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://item.jd.com/100041398238.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "华南金牌X99-F8DPLUSC612芯片组",
     "price": 938.0,
     "url": "https://detail.zol.com.cn/motherboard/index1897144.shtml",
-    "memType": "8×DDR4 DIMM"
+    "memType": "8×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/motherboard/index1897144.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "华硕TUF GAMING B850M-PLUS WIFI高效供电解决",
     "price": 1399.0,
     "url": "https://detail.zol.com.cn/motherboard/index2118288.shtml",
     "chipset": "AMD B850",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "11家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DvHlKmfXzCElw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVtYjKClaPdga3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOlFhVUTKlKXiQXPpuoQbgc4RSU5Oknle5SHHVrag0wFR6HjLOgThg6vgrrmc41umdbVzXr303dUe7KAUwbeFPyHrNtit3qBZXIaAACYypPOBwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796240222%4021072145_0e15_1a23842a736_901c%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "华硕PRIME B660M-K D4",
     "price": 899.0,
     "url": "https://detail.zol.com.cn/motherboard/index1396983.shtml",
     "chipset": "Intel B660",
-    "memType": "2×DDR4 DIMM"
+    "memType": "2×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "buyUrl": "https://item.jd.com/100031223682.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "微星PRO B760M-A WIFI DDR4 II",
     "price": 1049.0,
     "url": "https://detail.zol.com.cn/motherboard/index2103759.shtml",
     "chipset": "Intel B760",
-    "memType": "4×DDR4 DIMM"
+    "memType": "4×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "9家经销商",
+    "buyUrl": "https://item.jd.com/100108117448.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "华硕TUF GAMING B760M-PLUS WIFI D4重炮手",
     "price": 1299.0,
     "url": "https://detail.zol.com.cn/motherboard/index1440077.shtml",
     "chipset": "Intel B760",
-    "memType": "4×DDR4 DIMM"
+    "memType": "4×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "14家经销商",
+    "buyUrl": "https://item.jd.com/100041216184.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "华硕ROG STRIX Z890-A GAMING WIFI S吹雪16+1+2+",
     "price": 3599.0,
     "url": "https://detail.zol.com.cn/motherboard/index2110130.shtml",
     "chipset": "Intel Z890",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "12家经销商",
+    "buyUrl": "https://item.jd.com/100145633798.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "技嘉H610M K DDR4",
     "price": 499.0,
     "url": "https://detail.zol.com.cn/motherboard/index2070828.shtml",
     "chipset": "Intel H610",
-    "memType": "2×DDR4 DIMM"
+    "memType": "2×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "12家经销商",
+    "buyUrl": "https://item.jd.com/100059562973.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "华硕TUF B360M-PLUS GAMING S强化型",
     "price": 879.0,
     "url": "https://detail.zol.com.cn/motherboard/index1222920.shtml",
     "chipset": "Intel B360",
-    "memType": "4×DDR4 DIMM"
+    "memType": "4×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "14家经销商",
+    "buyUrl": "https://detail.zol.com.cn/motherboard/index1222920.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "微星B450M MORTAR MAX迫击炮",
     "price": 449.0,
     "url": "https://detail.zol.com.cn/motherboard/index1288908.shtml",
     "chipset": "AMD B450",
-    "memType": "4×DDR4 DIMM"
+    "memType": "4×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "10家经销商",
+    "buyUrl": "https://detail.zol.com.cn/motherboard/index1288908.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "微星B850MPOWER内置时钟发生",
     "price": 2499.0,
     "url": "https://detail.zol.com.cn/motherboard/index2141499.shtml",
     "chipset": "AMD B850",
-    "memType": "2×DDR5 DIMM"
+    "memType": "2×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "5家经销商",
+    "buyUrl": "https://item.jd.com/100265726270.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "七彩虹iGame X870E VULCAN W",
     "price": 3999.0,
     "url": "https://detail.zol.com.cn/motherboard/index2176809.shtml",
     "chipset": "AMD X870E",
-    "memType": "2×DDR5 DIMM"
+    "memType": "2×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100280421087.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "华硕ROG STRIX Z790-A GAMING WIFI吹雪",
     "price": 2899.0,
     "url": "https://detail.zol.com.cn/motherboard/index1465548.shtml",
     "chipset": "Intel Z790",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "buyUrl": "https://detail.zol.com.cn/motherboard/index1465548.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "华硕P8B75-V全固态电容",
     "price": 779.0,
     "url": "https://detail.zol.com.cn/motherboard/index318872.shtml",
     "chipset": "Intel B75",
-    "memType": "4×DDR3 DIMM"
+    "memType": "4×DDR3 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "16家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D7sArhRAAIN9w4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVYzVFs6a75XS3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOmz23Iyn2e06nwNe8LJ7A97i7snqIqUDP1GfC%2FTrbCoPCF%2BgHtlaLc43CdN4e33YzRWbPuvJNN%2FXeRQ23XBNtFNRMUHAWwzKEsENXfOHWbyPwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796240246%400b51a49a_0e81_1a238430709_c203%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "华硕ROG STRIX B850-E GAMING WIFI",
     "price": 2799.0,
     "url": "https://detail.zol.com.cn/motherboard/index2118270.shtml",
     "chipset": "AMD B850",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "10家经销商",
+    "buyUrl": "https://detail.zol.com.cn/motherboard/index2118270.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "华硕PRIME A520M-K",
     "price": 499.0,
     "url": "https://detail.zol.com.cn/motherboard/index1336341.shtml",
     "chipset": "AMD A520",
-    "memType": "2×DDR4 DIMM"
+    "memType": "2×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "14家经销商",
+    "buyUrl": "https://item.jd.com/100008241285.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "华硕PRIME H610M-A D4",
     "price": 779.0,
     "url": "https://detail.zol.com.cn/motherboard/index1396658.shtml",
     "chipset": "Intel H610",
-    "memType": "2×DDR4 DIMM"
+    "memType": "2×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "14家经销商",
+    "buyUrl": "https://item.jd.com/100031223662.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "技嘉Z890M AORUS ELITE WIFI7",
     "price": 1999.0,
     "url": "https://detail.zol.com.cn/motherboard/index2109649.shtml",
     "chipset": "Intel Z890",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "12家经销商",
+    "buyUrl": "https://item.jd.com/100147219078.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "技嘉B550M AORUS ELITE",
     "price": 699.0,
     "url": "https://detail.zol.com.cn/motherboard/index1331148.shtml",
     "chipset": "AMD B550",
-    "memType": "4×DDR4 DIMM"
+    "memType": "4×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "buyUrl": "https://item.jd.com/100040955482.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "技嘉X870 AORUS ELITE WIFI7 ICE16(60A)+2+",
     "price": 2799.0,
     "url": "https://detail.zol.com.cn/motherboard/index2108996.shtml",
     "chipset": "AMD X870",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "12家经销商",
+    "buyUrl": "https://item.jd.com/100119905959.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "技嘉B850M AORUS ELITE WIFI6E ICE全覆盖散热装",
     "price": 1399.0,
     "url": "https://detail.zol.com.cn/motherboard/index2118277.shtml",
     "chipset": "AMD B850",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "11家经销商",
+    "buyUrl": "https://item.jd.com/100168405464.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "华硕TUF GAMING B650M-PLUS WIFI",
     "price": 1499.0,
     "url": "https://detail.zol.com.cn/motherboard/index1430243.shtml",
     "chipset": "AMD B650",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DRVp%2FVMgol3Nw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wVfsuBSuYmpeq3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOgjazGvz9%2B%2F5PzTgmZ4nj7J7hQSPuuM2sx07BbvXWODM8uQWNE28RLK%2FEJqhmb76tW3W7kShkhNIgPQAJRzT1BfqJ1vkwAfDZZzLIVkYW5ZwZ2DBJmYFyH6L8BGN1TIZSCGFCzYOOqAQ&union_lens=lensId%3AMAPI%401796240279%4021364899_0e3a_1a238438921_16f6%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "技嘉A520M K V2",
     "price": 549.0,
     "url": "https://detail.zol.com.cn/motherboard/index1838312.shtml",
     "chipset": "AMD A520",
-    "memType": "2×DDR4 DIMM"
+    "memType": "2×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "buyUrl": "https://item.jd.com/100053149246.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "华硕PRIME B760M-K D4",
     "price": 999.0,
     "url": "https://detail.zol.com.cn/motherboard/index1465772.shtml",
     "chipset": "Intel B760",
-    "memType": "2×DDR4 DIMM"
+    "memType": "2×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "buyUrl": "https://item.jd.com/100051301795.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "华硕PRIME Z370-P双原生M.2",
     "price": 949.0,
     "url": "https://detail.zol.com.cn/motherboard/index1184289.shtml",
     "chipset": "Intel Z370",
-    "memType": "4×DDR4 DIMM"
+    "memType": "4×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "15家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3Dq%2F941vfOvGtw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVF58iqvUTlUm3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOgXXsO7lPt9QUoRpR64WQyY85EQp4A3FbqcMYNWZp1aBuaJcDb0h74RXVsQy%2Fg5f4FI6ugZW%2B7iOHhkqy2zR%2BmmVwgckXlsc8jj4ptG9krx2JmykbkhWKI6L8BGN1TIZSCGFCzYOOqAQ&union_lens=lensId%3AMAPI%401796240265%40213dfe73_0e33_1a238435035_156c%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "微星MPG Z890 EDGE TI WIFI16+1+1+1路智能供电",
     "price": 3299.0,
     "url": "https://detail.zol.com.cn/motherboard/index2109652.shtml",
     "chipset": "Intel Z890",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "buyUrl": "https://item.jd.com/100146205670.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "微星PRO H610M-E DDR4",
     "price": 599.0,
     "url": "https://detail.zol.com.cn/motherboard/index1544325.shtml",
     "chipset": "Intel H610",
-    "memType": "2×DDR4 DIMM"
+    "memType": "2×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "buyUrl": "https://detail.zol.com.cn/motherboard/index1544325.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "技嘉B760 AORUS MASTER DDR4",
     "price": 1899.0,
     "url": "https://detail.zol.com.cn/motherboard/index1440105.shtml",
     "chipset": "Intel B760",
-    "memType": "4×DDR4 DIMM"
+    "memType": "4×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DKep9tpK4gdBw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVImvsGXb%2Bun63X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOrHyct%2Bnac1FzJ%2BQUROo5hEt%2FtQ5K0UBa2%2BSYi309kYorZR7diqEyX2Wk4LSl9dWNQMEVm7clT0sZoxpIzfQLJ%2FIUdnAwnYXKw9fwV%2BzFTB%2BGITF0g23SGVxKmPmpIKZsA%3D%3D&union_lens=lensId%3AMAPI%401796240278%402146a0c3_0e3d_1a2384381f9_4d52%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "华硕ROG CROSSHAIR X870E HERO混合双模",
     "price": 4899.0,
     "url": "https://detail.zol.com.cn/motherboard/index2109015.shtml",
     "chipset": "AMD X870E",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "buyUrl": "https://item.jd.com/100119905987.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "技嘉H610M H DDR4",
     "price": 699.0,
     "url": "https://detail.zol.com.cn/motherboard/index1396662.shtml",
     "chipset": "Intel H610",
-    "memType": "2×DDR4 DIMM"
+    "memType": "2×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DAVE3V6WlWsxw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wV2SCxvq6lSUi3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOrHyct%2Bnac1FzJ%2BQUROo5hHHV52j9%2BxKm2Dmj9t%2FyvHlYpBZJYtpgscW14DkSg0kEReKj%2F42JMTQ3GsADrBDPrkqPnPoqxbVHvEfCv17v2IcwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796240238%402132db16_0e1f_1a23842e782_46b8%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "微星MAG B550M MORTAR WIFI11路供电",
     "price": 849.0,
     "url": "https://detail.zol.com.cn/motherboard/index1327592.shtml",
     "chipset": "AMD B550",
-    "memType": "4×DDR4 DIMM"
+    "memType": "4×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "9家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3Dn%2FAC8%2FxHnrpw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVWcEUoO8gHsS3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOrHyct%2Bnac1FzJ%2BQUROo5hED2zMHq5rFQU3q470UUosetFnrl9GGZ89HtSIeq8fm7lBuwbSZghy2a%2BK17mRnO3C%2BQrEd2z3lXYcT0tFuvZaSwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796240285%40212c5080_0d7f_1a238439e7e_2637%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "技嘉B850M AORUS ELITE WIFI7 ICE-P支持",
     "price": 1499.0,
     "url": "https://detail.zol.com.cn/motherboard/index2130999.shtml",
     "chipset": "AMD B850",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "10家经销商",
+    "buyUrl": "https://item.jd.com/100170579085.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "技嘉B860M AORUS PRO WIFI7",
     "price": 1599.0,
     "url": "https://detail.zol.com.cn/motherboard/index2119173.shtml",
     "chipset": "Intel B860",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "10家经销商",
+    "buyUrl": "https://item.jd.com/100136059339.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "铭瑄 MS-挑战者 H610M",
     "price": 599.0,
     "url": "https://detail.zol.com.cn/motherboard/index1396661.shtml",
     "chipset": "Intel H610",
-    "memType": "2×DDR4 DIMM"
+    "memType": "2×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://item.jd.com/100017653863.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "微星B650M GAMING PLUS WIFI内存",
     "price": 999.0,
     "url": "https://detail.zol.com.cn/motherboard/index2071207.shtml",
     "chipset": "AMD B650",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DbQChgkxTw1xw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVyTfOCsr2nRq3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOrHyct%2Bnac1FzJ%2BQUROo5hFhpnUWiFB8xXe33vUDsbPkvC%2By6iuvKpSsps2zLVw1PxBHGBCAhlLEgmpp8qVxvAxf8HBUDdwALzvHR7eNv7D5wmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796240291%4021081d28_0df9_1a23843b5ec_283f%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "微星MPG B760I EDGE WIFI DDR4",
     "price": 1699.0,
     "url": "https://detail.zol.com.cn/motherboard/index1440298.shtml",
     "chipset": "Intel B760",
-    "memType": "2×DDR4 DIMM"
+    "memType": "2×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DALyesfhmNoxw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0OfdTl%2F%2BKXLw2tI7yAE%2FD9i3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOn7U7EXLuLeauvfPxULfFdshq%2FXeMYmw0fHEMCUeGadcLaQU71qcRzDCdSrLIcJXSEI9hIyPYwCCdkS6kGeioG2EWWlt7TxITBfhxVdiZ7sZwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796149528%400b51e57c_0de1_1a232dac7d0_9253%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "微星MAG B460M MORTAR迫击炮电脑主",
     "price": 769.0,
     "url": "https://detail.zol.com.cn/motherboard/index1325491.shtml",
     "chipset": "Intel B460",
-    "memType": "4×DDR4 DIMM"
+    "memType": "4×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "9家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DTQzf49LLCE1w4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVJllEqaezRfi3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOrHyct%2Bnac1FzJ%2BQUROo5hHJH7DBFJSCIIP5Y0ivzjvFkapjBeypsL9jPCVFWzKWhrPvOYHlvvuIOVTEdm75ZnMuUfGNqkmlq7CsFDLcQ%2BKwfp7YCGdRykHPZMUUR31Kpg%3D%3D&union_lens=lensId%3AMAPI%401796240300%4021059d8d_0f7e_1a23843d808_dd4e%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "微星MAG B660M MORTAR WIFI",
     "price": 1299.0,
     "url": "https://detail.zol.com.cn/motherboard/index1396623.shtml",
     "chipset": "Intel B660",
-    "memType": "4×DDR4 DIMM"
+    "memType": "4×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "9家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DFaL53aK2sORw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVxYTyzumKnGK3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOvZKlw7rx595JVPhmDjhDYmE0gt57Tu7XW1jkVoymZbIDec9jt0SY64ti3uHItdal9ifnevmcnNTyMkGoNwXJFOmJzlzCRTe54UddiCTpb3Bfp7YCGdRykHPZMUUR31Kpg%3D%3D&union_lens=lensId%3AMAPI%401796240303%4021364bef_0d85_1a23843e667_104b%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "七彩虹B760 BATTLE-AX B760M-WHITE WIFI V20",
     "price": 799.0,
     "url": "https://detail.zol.com.cn/motherboard/index1968620.shtml",
     "chipset": "Intel B760",
-    "memType": "4×DDR4 DIMM"
+    "memType": "4×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "有报价",
+    "buyUrl": "https://detail.zol.com.cn/motherboard/index1968620.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "影驰H610M光影",
     "price": 599.0,
     "url": "https://detail.zol.com.cn/motherboard/index1397566.shtml",
     "chipset": "Intel H610",
-    "memType": "2×DDR4 DIMM"
+    "memType": "2×DDR4 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://detail.zol.com.cn/motherboard/index1397566.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "微星B760M GAMING PLUS WIFI",
     "price": 1399.0,
     "url": "https://detail.zol.com.cn/motherboard/index1984967.shtml",
     "chipset": "Intel B760",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "8家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DALyesfhmNoxw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0OfdTl%2F%2BKXLw2tI7yAE%2FD9i3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOn7U7EXLuLeauvfPxULfFdshq%2FXeMYmw0fHEMCUeGadcLaQU71qcRzDCdSrLIcJXSEI9hIyPYwCCdkS6kGeioG2EWWlt7TxITBfhxVdiZ7sZwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796149528%400b51e57c_0de1_1a232dac7d0_9253%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "微星PRO B650M-BPCI-E钢铁装甲",
     "price": 699.0,
     "url": "https://detail.zol.com.cn/motherboard/index2071210.shtml",
     "chipset": "AMD B650",
-    "memType": "2×DDR5 DIMM"
+    "memType": "2×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "9家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DHGsTldcALQZw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0OfdTl%2F%2BKXLw0UStGBJKcE23X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOrHyct%2Bnac1FzJ%2BQUROo5hEXnKyoXa0TzvvP2EZoFyt8tt%2FsGKh8YJOEHVCyEN0rVxBHGBCAhlLEgmpp8qVxvAxf8HBUDdwALzvHR7eNv7D5wmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796149597%402146a389_0d6a_1a232dbd662_7a21%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "微星MPG B850M EDGE TI MAX WIFI14+2+1智能供电设计",
     "price": 1599.0,
     "url": "https://detail.zol.com.cn/motherboard/index2155378.shtml",
     "chipset": "AMD B850",
-    "memType": "4×DDR5 DIMM"
+    "memType": "4×DDR5 DIMM",
+    "onSale": "confirmed",
+    "onSaleNote": "5家经销商",
+    "buyUrl": "https://item.jd.com/100235602587.html",
+    "buyUrlKind": "jd"
    }
   ]
  },
@@ -1764,7 +2573,11 @@
     "watt": 750,
     "cert": "金牌",
     "modular": "全模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://detail.zol.com.cn/power/index1999767.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "振华LEADEX III HG 750W",
@@ -1773,7 +2586,9 @@
     "watt": 750,
     "cert": "金牌",
     "modular": "模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价"
    },
    {
     "name": "海韵FOCUS GX-850",
@@ -1782,7 +2597,9 @@
     "watt": 850,
     "cert": "金牌",
     "modular": "全模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "长城G7 GW-ATX750BL14cm睡眠级风扇",
@@ -1791,7 +2608,11 @@
     "watt": 750,
     "cert": "金牌",
     "modular": "模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "1位经销商",
+    "buyUrl": "https://detail.zol.com.cn/power/index1261595.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "鑫谷GM750W",
@@ -1800,7 +2621,11 @@
     "watt": 750,
     "cert": "金牌",
     "modular": "全模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100026552754.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "华硕ROG-LOKI-850P-SFX-GAMING支持控温",
@@ -1809,7 +2634,11 @@
     "watt": 850,
     "cert": "钛金牌",
     "modular": "非模组化",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://detail.zol.com.cn/power/index1911547.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "海韵FOCUS GX-750",
@@ -1818,7 +2647,9 @@
     "watt": 750,
     "cert": "金牌",
     "modular": "全模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "航嘉GX850全模组金牌全",
@@ -1826,7 +2657,11 @@
     "url": "https://detail.zol.com.cn/power/index2119720.shtml",
     "watt": 850,
     "cert": "金牌",
-    "modular": "全模组电源"
+    "modular": "全模组电源",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DJDyp0%2FydUkZw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0FH1SWBgGoH7tB7l6yaRSGq3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOm8NIN3Ysr4teXELkYz6RoxooKKu%2By6SiY3dt97Vo9GrA6IsxD64%2BNNGcUQZkIi6A0qItfsvz0Alq6rA37DNZLg0XPhCGn75LPWh%2FhwqYvxdZyX4%2FM8gcEzH2sIRVCbBYw%3D%3D&union_lens=lensId%3AMAPI%401796244747%400b51e41a_0d2b_1a23887b501_b4e0%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "技嘉猎鹰白金 850PG5白金认证",
@@ -1835,7 +2670,9 @@
     "watt": 850,
     "cert": "白金牌",
     "modular": "全模组化",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "鑫谷全模750",
@@ -1845,7 +2682,9 @@
     "modular": "全模组电源",
     "psuType": "台式机电源",
     "specConflict": true,
-    "nameHint": 750
+    "nameHint": 750,
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "鑫谷GM850W冰山版80PLUS金牌认证",
@@ -1854,7 +2693,9 @@
     "watt": 850,
     "cert": "金牌",
     "modular": "全模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "鑫谷GM650W",
@@ -1863,7 +2704,11 @@
     "watt": 650,
     "cert": "金牌",
     "modular": "全模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DkVcBsaJZBU9w4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0NuRXdnXM2k6UNu%2BCzTYRay3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtobsDKquOU%2FwaJxusO6NJWpk0Dk3egw6rp47BJuNSQh1H83rrWlyxLbjQYkhsX%2BAuQM4nLQ%2Fl2BRULmABdrzfN4qC%2FiOJWibinKWhwb9G8dfp7YCGdRykHPZMUUR31Kpg%3D%3D&union_lens=lensId%3AMAPI%401796245140%400b0b3226_0d9c_1a2388db29d_2387%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "技嘉猎鹰白金 1000PG5白金认证",
@@ -1872,7 +2717,9 @@
     "watt": 1000,
     "cert": "白金牌",
     "modular": "全模组化",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "海韵FOCUS v5 GX 850W白金认证",
@@ -1881,7 +2728,9 @@
     "watt": 850,
     "cert": "白金牌",
     "modular": "全模组化",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "海盗船AX1600i钛金全模组",
@@ -1890,7 +2739,9 @@
     "watt": 1600,
     "cert": "钛金牌",
     "modular": "模组电源",
-    "psuType": "台式机电源，游戏电源"
+    "psuType": "台式机电源，游戏电源",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "利民TR-KG750-WATX3.1金牌电源",
@@ -1899,7 +2750,11 @@
     "watt": 750,
     "cert": "金牌",
     "modular": "模组电源",
-    "psuType": "标准电源（atx）"
+    "psuType": "标准电源（atx）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100149602011.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "航嘉WD750EVO炫金战神全模",
@@ -1908,7 +2763,11 @@
     "watt": 750,
     "cert": "金牌",
     "modular": "全模组电源",
-    "psuType": "台式机电源，游戏电源"
+    "psuType": "台式机电源，游戏电源",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3Dv8a9h%2BlEXzxw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0FH1SWBgGoH7Q7vFWkwBuHq3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOvgAYHuzGjWPpJ9OiGMKEFhn%2BscZn%2B0yllXIv%2B7As72deCegIj1gLM2FcH1xDnx3fuz12KBXjOop8OQejx3JGwSxKFSM0vH5261t70XKdO7RBEbQsYZJ65N%2BntgIZ1HKQc9kxRRHfUqm&union_lens=lensId%3AMAPI%401796244757%402108b847_0ece_1a23887db98_df92%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "航嘉重火力AX850P80PLUS白金牌全模",
@@ -1916,7 +2775,11 @@
     "url": "https://detail.zol.com.cn/power/index2122910.shtml",
     "watt": 850,
     "cert": "白金牌",
-    "modular": "全模组电源"
+    "modular": "全模组电源",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://item.jd.com/100192146710.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "航嘉WD750K全模组",
@@ -1925,7 +2788,11 @@
     "watt": 750,
     "cert": "金牌",
     "modular": "全模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "1位经销商",
+    "buyUrl": "https://detail.zol.com.cn/power/index1403112.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Tt 钢影Toughpower GF1 850W全模组化",
@@ -1934,7 +2801,11 @@
     "watt": 850,
     "cert": "金牌",
     "modular": "全模组化",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://item.jd.com/100142189216.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "金河田白金牌A+850W白金认证",
@@ -1943,7 +2814,11 @@
     "watt": 850,
     "cert": "白金牌",
     "modular": "全模组电源",
-    "psuType": "标准电源（atx）"
+    "psuType": "标准电源（atx）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100067747358.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "航嘉WD600KWD系列",
@@ -1952,7 +2827,11 @@
     "watt": 600,
     "cert": "金牌",
     "modular": "非模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "1位经销商",
+    "buyUrl": "https://detail.zol.com.cn/power/index1228004.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "鑫谷GP600G黑金版",
@@ -1961,7 +2840,9 @@
     "watt": 500,
     "cert": "金牌",
     "modular": "非模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "航嘉WD500K",
@@ -1970,7 +2851,11 @@
     "watt": 500,
     "cert": "金牌",
     "modular": "非模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "1位经销商",
+    "buyUrl": "https://detail.zol.com.cn/power/index1208867.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "海盗船RM650x金牌认证",
@@ -1979,7 +2864,11 @@
     "watt": 650,
     "cert": "金牌",
     "modular": "模组电源",
-    "psuType": "台式机电源，游戏电源"
+    "psuType": "台式机电源，游戏电源",
+    "onSale": "confirmed",
+    "onSaleNote": "1位经销商",
+    "buyUrl": "https://detail.zol.com.cn/power/index1137351.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "利民TR-GN650日系主电容",
@@ -1988,7 +2877,11 @@
     "watt": 650,
     "cert": "金牌",
     "modular": "模组电源",
-    "psuType": "标准电源（atx）"
+    "psuType": "标准电源（atx）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/power/index2124592.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "航嘉WD650Evo炫金战神金牌",
@@ -1997,7 +2890,11 @@
     "watt": 650,
     "cert": "金牌",
     "modular": "非模组化",
-    "psuType": "台式机电源，游戏电源"
+    "psuType": "台式机电源，游戏电源",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3Dv8a9h%2BlEXzxw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0FH1SWBgGoH7Q7vFWkwBuHq3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOvgAYHuzGjWPpJ9OiGMKEFhn%2BscZn%2B0yllXIv%2B7As72deCegIj1gLM2FcH1xDnx3fuz12KBXjOop8OQejx3JGwSxKFSM0vH5261t70XKdO7RBEbQsYZJ65N%2BntgIZ1HKQc9kxRRHfUqm&union_lens=lensId%3AMAPI%401796244757%402108b847_0ece_1a23887db98_df92%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "微星MAG A750GL PCIE5",
@@ -2006,7 +2903,9 @@
     "watt": 750,
     "cert": "金牌",
     "modular": "全模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价"
    },
    {
     "name": "航嘉WD850K全模组",
@@ -2015,7 +2914,11 @@
     "watt": 850,
     "cert": "金牌",
     "modular": "全模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "3家经销商",
+    "buyUrl": "https://item.jd.com/100047999705.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "长城金牌巨龙GW-EPS1250DA",
@@ -2024,7 +2927,11 @@
     "watt": 1250,
     "cert": "金牌",
     "modular": "模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "1位经销商",
+    "buyUrl": "https://detail.zol.com.cn/power/index299158.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "鑫谷GM 1250W 强大输出",
@@ -2033,7 +2940,9 @@
     "watt": 1250,
     "cert": "金牌",
     "modular": "全模组化",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "海韵SPX750",
@@ -2044,7 +2953,11 @@
     "modular": "全模组电源",
     "psuType": "台式机电源",
     "specConflict": true,
-    "nameHint": 750
+    "nameHint": 750,
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://item.jd.com/100013494019.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "航嘉WD750EVO",
@@ -2053,7 +2966,11 @@
     "watt": 750,
     "cert": "铜牌",
     "modular": "非模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "4家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D9wtP2wApAqVw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0FH1SWBgGoH71TWny6gsEi%2B3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOm8NIN3Ysr4teXELkYz6Row%2BexVdoyiC18N9a7g3VaSXY2OeQtA4srIfhippsHVkGwcwIOHjiuwYIkaEJK9ZLrYnCw9zfgg148QcMqVFNDekZyX4%2FM8gcEzH2sIRVCbBYw%3D%3D&union_lens=lensId%3AMAPI%401796244805%400b1544d7_0de8_1a2388896f1_7c83%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "航嘉WD650EVO",
@@ -2062,7 +2979,11 @@
     "watt": 650,
     "cert": "铜牌",
     "modular": "非模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "1位经销商",
+    "buyUrl": "https://detail.zol.com.cn/power/index1376560.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "海韵FOCUS GX750 White白色限定版",
@@ -2071,7 +2992,9 @@
     "watt": 750,
     "cert": "金牌",
     "modular": "全模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "航嘉WD650K",
@@ -2080,7 +3003,9 @@
     "watt": 650,
     "cert": "金牌",
     "modular": "非模组电源",
-    "psuType": "台式机电源"
+    "psuType": "台式机电源",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    }
   ]
  },
@@ -2094,287 +3019,451 @@
     "name": "航嘉S960暴风雪X 全景版 黑色",
     "price": 219.0,
     "url": "https://detail.zol.com.cn/case/index1841482.shtml",
-    "caseType": "游戏机箱"
+    "caseType": "游戏机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://item.jd.com/100077492359.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "SAMA（先马）光之神mini 机箱",
     "price": 124.0,
     "url": "https://detail.zol.com.cn/case/index1948359.shtml",
-    "caseType": "台式机箱（中塔）"
+    "caseType": "台式机箱（中塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D9Gkv5pSw%2BJpw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wV2aWu4QNV6fm3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOovANmKAvY4dsBPxwcHENRCIo8ZZ0Vndui%2Fb4FMuv6CSnJheYzi1vKNfxcSyRxrVH58mcbkv%2BDtekotZfPGZydWObOJxsK701fhlWz86l7hri%2FARjdUyGUghhQs2DjqgEA%3D%3D&union_lens=lensId%3AMAPI%401796240565%4021364bef_0d85_1a23847e596_d329%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "微星MAG FORGE 320R AIRFLOW360冷排位",
     "price": 319.0,
     "url": "https://detail.zol.com.cn/case/index2180707.shtml",
-    "caseType": "台式机箱（中塔）"
+    "caseType": "台式机箱（中塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100070610772.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "乔思伯D300无立柱曲面",
     "price": 404.0,
     "url": "https://detail.zol.com.cn/case/index1981741.shtml",
-    "caseType": "玻璃侧透机箱"
+    "caseType": "玻璃侧透机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100062478624.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "联力L216",
     "price": 589.0,
     "url": "https://detail.zol.com.cn/case/index1955966.shtml",
-    "caseType": "大型机箱（全塔机箱）"
+    "caseType": "大型机箱（全塔机箱）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100141121164.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "爱国者星璨 岚",
     "price": 359.0,
     "url": "https://detail.zol.com.cn/case/index1947816.shtml",
-    "caseType": "游戏机箱"
+    "caseType": "游戏机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100051773938.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "航嘉S900沙尘暴",
     "price": 129.0,
     "url": "https://detail.zol.com.cn/case/index1999765.shtml",
-    "caseType": "玻璃侧透机箱，铝质机箱"
+    "caseType": "玻璃侧透机箱，铝质机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DsCU1LD1KMYFw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVAtF2USLtAQ%2B3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOnbiooQYZNVdR%2FIYyRGoPsr9gg0u3P0JZ%2F8r4qJS%2B5wkZ7xXZRLaq3t612z4tJy1zBf9UOrZoZ3Rsi4XHxhASTMMRY%2BBUb11NzcU6G%2BQGOMSGITF0g23SGVxKmPmpIKZsA%3D%3D&union_lens=lensId%3AMAPI%401796240566%40213eca49_0e15_1a23847e838_d5e1%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "乔思伯X400简约布局",
     "price": 599.0,
     "url": "https://detail.zol.com.cn/case/index2150533.shtml",
-    "caseType": "台式机箱（中塔）"
+    "caseType": "台式机箱（中塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "先马趣造2桌面小机箱",
     "price": 364.0,
     "url": "https://detail.zol.com.cn/case/index1948017.shtml",
-    "caseType": "MINI机箱"
+    "caseType": "MINI机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DX%2BT8QXVRY51w4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wVoaQEQ8NkMlu3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOonXBv6xC9DGBIp3J0xC2c8LCumvuX32HZ%2F5%2FRYtcgVONayY2vhO7haBLmQ9QUMaJyUERPPP10cptWijYwZ1mDIPusTEeBe9ur3n4y6wkfqfh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796240717%400b51e40b_0d3c_1a2384a373e_265f%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "乔思伯Z20",
     "price": 399.0,
     "url": "https://detail.zol.com.cn/case/index1970858.shtml",
-    "caseType": "小型机箱"
+    "caseType": "小型机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://item.jd.com/100081135776.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "先马平头哥M2",
     "price": 129.0,
     "url": "https://detail.zol.com.cn/case/index1389602.shtml",
-    "caseType": "台式机箱（mini）"
+    "caseType": "台式机箱（mini）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "Phanteks追风者P500APH-EC500ATG,追风者侧透水",
     "price": 599.0,
     "url": "https://detail.zol.com.cn/case/index1358420.shtml",
-    "caseType": "台式机箱"
+    "caseType": "台式机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "微星MPG VIXTA 300R AIRFLOW PZ35mm背部理线",
     "price": 599.0,
     "url": "https://detail.zol.com.cn/case/index2180704.shtml",
-    "caseType": "台式机箱（中塔）"
+    "caseType": "台式机箱（中塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "华硕海王星 标准高效散热",
     "price": 399.0,
     "url": "https://detail.zol.com.cn/case/index2118284.shtml",
-    "caseType": "玻璃侧透机箱"
+    "caseType": "玻璃侧透机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://detail.zol.com.cn/case/index2118284.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "航嘉S980 龙卷风",
     "price": 399.0,
     "url": "https://detail.zol.com.cn/case/index1433194.shtml",
-    "caseType": "游戏机箱"
+    "caseType": "游戏机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DadaSOGnLKYpw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wVFHdE8XTNBNy3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOg0zMC79qbNrnwNe8LJ7A95OmxAkgzzH41stZ4ggmyX4Jdzdgg4xZIrFAsv%2B2SrTpm60Kta8e40p%2BIygJQK4OZsIFskdzchshIb6lPxMZcpgqbDyreLKNZCw56xOKfL1JsYOae24fhW0&union_lens=lensId%3AMAPI%401796240568%402105a5eb_0e2d_1a23847f204_ca54%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "爱国者炫影 G10精巧机身",
     "price": 214.0,
     "url": "https://detail.zol.com.cn/case/index2161177.shtml",
-    "caseType": "双面玻璃海景房"
+    "caseType": "双面玻璃海景房",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D9H84gqnmV%2Bxw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wV7ssV2ME%2BLv63X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOjPh0C5y4CLde%2BdgLXxCj2WDDzkWfMyCIEAO%2BoVrF80Zucef%2FzOXRIGkV9X7U14P0lG6iGbFy7Ce19JLWjUTQlXgRUx96UpfPb6NEgCuD4d5dAM3HlRj38Sw56xOKfL1JsYOae24fhW0&union_lens=lensId%3AMAPI%401796240716%400b0fd546_0d82_1a2384a3460_5637%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "华硕TUF GAMING GT502双仓设计",
     "price": 1049.0,
     "url": "https://detail.zol.com.cn/case/index1432961.shtml",
-    "caseType": "游戏机箱"
+    "caseType": "游戏机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://item.jd.com/100036010869.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "动力火车未知玩家P40支持MATX/ITX主板",
     "price": 204.0,
-    "url": "https://detail.zol.com.cn/case/index2125072.shtml"
+    "url": "https://detail.zol.com.cn/case/index2125072.shtml",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100161168004.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "航嘉GX750A掠夺者精致铁",
     "price": 189.0,
     "url": "https://detail.zol.com.cn/case/index1999756.shtml",
-    "caseType": "玻璃侧透机箱，铝质机箱"
+    "caseType": "玻璃侧透机箱，铝质机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://item.jd.com/100074929247.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "爱国者星璨 小岚垂直风道",
     "price": 299.0,
     "url": "https://detail.zol.com.cn/case/index1935497.shtml",
-    "caseType": "小型机箱"
+    "caseType": "小型机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100070489290.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "航嘉G63战戟快拆玻璃",
     "price": 184.0,
-    "url": "https://detail.zol.com.cn/case/index2109051.shtml"
+    "url": "https://detail.zol.com.cn/case/index2109051.shtml",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DwPfm5B0JHoRw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wVyfZYYLrsMpW3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOg0zMC79qbNrnwNe8LJ7A97iYVdRsTZiqjCPZygY6RK4eGJA1Ojgd2i7TCpPQme%2B6XaSU7%2B3oZ7kycETzO9spHKXo1O1Vf5EycFMnotnESw1baa%2BTm4dL4qL8BGN1TIZSCGFCzYOOqAQ&union_lens=lensId%3AMAPI%401796240706%400b0849c4_0da4_1a2384a0c44_952a%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "瓦尔基里VK03优化散热",
     "price": 439.0,
     "url": "https://detail.zol.com.cn/case/index2090335.shtml",
-    "caseType": "台式机箱（中塔）"
+    "caseType": "台式机箱（中塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DHVxHF5AuOLBw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0I2hyIkYfz17O1B4L1lbp%2BO3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOuSK8JWVY4SQp52AEdH%2BITAWEswOFnSGdYfFvF47cM2XgeJAkhBn2Z8immCrEBkoxY2oFk11dD8O1NqFHq9fr%2BTstq%2FeXpnzVlW26i7EcMYffp7YCGdRykHPZMUUR31Kpg%3D%3D&union_lens=lensId%3AMAPI%401796243922%400b51e438_0e8f_1a2387b1fa2_c968%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "乔思伯U3全铝工艺打造",
     "price": 359.0,
     "url": "https://detail.zol.com.cn/case/index377901.shtml",
-    "caseType": "台式机箱（mini）"
+    "caseType": "台式机箱（mini）",
+    "onSale": "confirmed",
+    "onSaleNote": "1位经销商",
+    "buyUrl": "https://detail.zol.com.cn/case/index377901.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "骨伽乘风MX600支持E",
     "price": 524.0,
     "url": "https://detail.zol.com.cn/case/index1955915.shtml",
-    "caseType": "台式机箱（中塔）"
+    "caseType": "台式机箱（中塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DIDbtocUk3qhw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVnDeFKx5AXAu3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOn7xL2UTZ%2FLnp52AEdH%2BITDxIuUdKyj4vhEYkP1MX0S%2BqEukPvYfTD5fdzU%2F0Kih%2F1iVaTjVdmHsEntxqXrXMiTe%2BCuOtW7BVZIHVqZ%2Bh5eyZyX4%2FM8gcEzH2sIRVCbBYw%3D%3D&union_lens=lensId%3AMAPI%401796240815%40212b1445_0e3a_1a2384bb6e3_b26a%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "联力鬼斧",
     "price": 659.0,
     "url": "https://detail.zol.com.cn/case/index1313096.shtml",
-    "caseType": "台式机箱（mini）"
+    "caseType": "台式机箱（mini）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "金河田预见 海景房 Mini1 plus支持M",
     "price": 199.0,
     "url": "https://detail.zol.com.cn/case/index1948579.shtml",
-    "caseType": "MINI机箱"
+    "caseType": "MINI机箱",
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价"
    },
    {
     "name": "动力火车未知玩家X100 USB3.0版ITX手提",
     "price": 162.0,
     "url": "https://detail.zol.com.cn/case/index1980881.shtml",
-    "caseType": "MINI机箱"
+    "caseType": "MINI机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index1980881.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "爱国者YOGO T21",
     "price": 139.0,
     "url": "https://detail.zol.com.cn/case/index1935586.shtml",
-    "caseType": "台式机箱（中塔）"
+    "caseType": "台式机箱（中塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DYspnmflfZeVw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wV5JndFEr5bY23X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOgO2DA3d0gwPKVOig5Fjbt699wSa2rhbzXeSFSr5hNJKsDf1z%2FEStZlC91W0eBsFHooablCXusjnJQEOsJ53c7sZo5%2Fo61ixwWBBHNx2W0n4GITF0g23SGVxKmPmpIKZsA%3D%3D&union_lens=lensId%3AMAPI%401796240644%402105576c_0e4e_1a238491b12_94b0%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "玩嘉孤勇者MINIMATX海景房",
     "price": 184.0,
     "url": "https://detail.zol.com.cn/case/index1950085.shtml",
-    "caseType": "MINI机箱"
+    "caseType": "MINI机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://item.jd.com/100149339330.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "航嘉S960暴风雪 X",
     "price": 279.0,
     "url": "https://detail.zol.com.cn/case/index1435136.shtml",
-    "caseType": "游戏机箱"
+    "caseType": "游戏机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3Dw8%2BZqFITwu9w4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wVj2w9k21YZ3q3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOg0zMC79qbNrnwNe8LJ7A95Q5q0ahwApQrQzEp5njyjNl1yaFKgf74BvyzMif3BPnY4pYPfiCzfK1ph5lHB6k173ASWtcBDkpMvDsyi82%2FkMwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796240838%40213e4361_0e87_1a2384c0f2f_c93c%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "微星PAG PANO M120L 碉堡支持40系显卡",
     "price": 209.0,
     "url": "https://detail.zol.com.cn/case/index2166582.shtml",
-    "caseType": "台式机箱（中塔）"
+    "caseType": "台式机箱（中塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index2166582.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "先马黑洞前置USB3.0接口",
     "price": 299.0,
     "url": "https://detail.zol.com.cn/case/index1099796.shtml",
-    "caseType": "游戏机箱"
+    "caseType": "游戏机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "酷冷至尊HAF II 500低风阻设计",
     "price": 1099.0,
     "url": "https://detail.zol.com.cn/case/index2173465.shtml",
-    "caseType": "台式机箱（中塔）"
+    "caseType": "台式机箱（中塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index2173465.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "华硕ROG GR801幻世神 曲面豪华版强",
     "price": 2349.0,
     "url": "https://detail.zol.com.cn/case/index2170761.shtml",
-    "caseType": "台式机箱（中塔）"
+    "caseType": "台式机箱（中塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DYkB0wpc43n1w4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wVo3LXBIiwY9G3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOuWvGzUTyF5DYPgQS3GjWA2jIiDOkmKPUMKX7QjGdZGeGs32sbPD%2FHKyTOuhf18rVd12%2B82v%2BXsx5vszgnoQOKpquDDKKYjjS9kYbGp9aN6JqbDyreLKNZCw56xOKfL1JsYOae24fhW0&union_lens=lensId%3AMAPI%401796240610%400bf8d012_0e7c_1a2384896a5_3ad7%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "华硕ROG GR701 创世神",
     "price": 3299.0,
     "url": "https://detail.zol.com.cn/case/index1466473.shtml",
-    "caseType": "玻璃侧透机箱"
+    "caseType": "玻璃侧透机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DoK8%2F%2F5c8H3dw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wVBReyEv7GSVa3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOm7wMz28u7hITZqTv%2BCDh9wZJmeborNJmoNp13%2BB9eUjyP7fJBcsaWE9%2BkB4dvIcKSuP3WiJbhEXz5eY3iEI1Nvef749YzFxwTQHcHCG1j4AZyX4%2FM8gcEzH2sIRVCbBYw%3D%3D&union_lens=lensId%3AMAPI%401796240603%400b82717c_0e12_1a2384879ae_4437%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "微星PAG PANO M110L 水晶塔侧透机",
     "price": 184.0,
     "url": "https://detail.zol.com.cn/case/index2125241.shtml",
-    "caseType": "玻璃侧透机箱"
+    "caseType": "玻璃侧透机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/case/index2125241.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "先马黑洞X兼容E",
     "price": 388.0,
     "url": "https://detail.zol.com.cn/case/index1373371.shtml",
-    "caseType": "台式机箱（全塔）"
+    "caseType": "台式机箱（全塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "微星MPG VIXTA 300R AIRFLOW PZ W35mm背部理线",
     "price": 629.0,
     "url": "https://detail.zol.com.cn/case/index2180705.shtml",
-    "caseType": "台式机箱（中塔）"
+    "caseType": "台式机箱（中塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100385486306.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "爱国者御风W20高效对流",
     "price": 214.0,
     "url": "https://detail.zol.com.cn/case/index2136119.shtml",
-    "caseType": "MINI机箱"
+    "caseType": "MINI机箱",
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价"
    },
    {
     "name": "玩嘉孤勇者",
     "price": 249.0,
     "url": "https://detail.zol.com.cn/case/index1490098.shtml",
-    "caseType": "玻璃侧透机箱"
+    "caseType": "玻璃侧透机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DZstz%2B9DV0vJw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wVU3N32d9v0oa3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtC0D02tSg5ca%2BDY16hH97UMfHDBqW7hRTOgo5d4%2Fpl0tLzrqGVajY65ZuahdDpCT767fuW2YdkEDUuD9VG97P2gI1w2E5jR0uaYjnse7YMTh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796240608%4021047a94_0e1e_1a238488dc2_27ff%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "先马平头哥M8",
     "price": 154.0,
     "url": "https://detail.zol.com.cn/case/index1948010.shtml",
-    "caseType": "玻璃侧透机箱，异形机箱"
+    "caseType": "玻璃侧透机箱，异形机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DCoOK39lljwlw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wVvx5XCVYrbG23X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOhsL3Vf6qZaGPFfizknPuMmf8RUXnACSHeiuV0k2I8wvwVRzQ3THpPBv2ZJYh8pQxhAgzumb3IvfIc%2FcbVzMqHjH%2FapUNTlWvb0H7pfsJ4BiZyX4%2FM8gcEzH2sIRVCbBYw%3D%3D&union_lens=lensId%3AMAPI%401796240619%4021040e87_0d91_1a23848b95b_1421%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "爱国者星璨 辰",
     "price": 449.0,
     "url": "https://detail.zol.com.cn/case/index2157711.shtml",
-    "caseType": "台式机箱（中塔）"
+    "caseType": "台式机箱（中塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "酷冷至尊MB520",
     "price": 279.0,
     "url": "https://detail.zol.com.cn/case/index1277799.shtml",
-    "caseType": "台式机箱（中塔）"
+    "caseType": "台式机箱（中塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "航嘉GS500C",
     "price": 169.0,
     "url": "https://detail.zol.com.cn/case/index1235067.shtml",
-    "caseType": "台式机箱（中塔）"
+    "caseType": "台式机箱（中塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "ICE（玩嘉）绝尘玩家支持M",
     "price": 154.0,
     "url": "https://detail.zol.com.cn/case/index1949786.shtml",
-    "caseType": "台式机箱（mini）"
+    "caseType": "台式机箱（mini）",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://item.jd.com/100045719880.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "华硕ProArt PA602",
     "price": 1499.0,
     "url": "https://detail.zol.com.cn/case/index1935499.shtml",
-    "caseType": "玻璃侧透机箱"
+    "caseType": "玻璃侧透机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DQlQVj0SnAUNw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVmOBYHCj3evC3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOpa7PbGrBo45kQGcB29CeCEHecfZdATrN5TvP6uA4DIHVgE6S6sPuuvCdSrLIcJXSDMAzICFXbZNiTja38RQOnkLR5Cxb87RYM0MnD0nCUoTwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796240628%4021086401_0d47_1a23848dbdb_4e96%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "先马朱雀air",
     "price": 179.0,
     "url": "https://detail.zol.com.cn/case/index1389598.shtml",
-    "caseType": "台式机箱"
+    "caseType": "台式机箱",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "联力包豪斯-O11",
     "price": 799.0,
     "url": "https://detail.zol.com.cn/case/index1277230.shtml",
-    "caseType": "台式机箱（全塔）"
+    "caseType": "台式机箱（全塔）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    }
   ]
  },
@@ -2389,642 +3478,1006 @@
     "price": 359.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1432186.shtml",
     "capGB": 512,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DzUnMQ93joqNw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVq%2F8BuP6M3awu3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOqRFS%2B36gLvqe8ot76xOX4LZ6uPdo4DdCB5vYA1G2ZereSLjDuWGzFOmvOn45MdwJdc9MiFsVf4CMHrri%2Bx6XGYTZZZOzrYJfob5EIatR4rwh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796250790%402132db66_0e34_1a238e3e9e0_d14d%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "金士顿NV3 （500GB）",
     "price": 319.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2104246.shtml",
     "capGB": 500,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "5家经销商",
+    "buyUrl": "https://item.jd.com/100133840610.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "西部数据SN7100（2TB）",
     "price": 899.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2122759.shtml",
-    "capGB": 2,
-    "form": "M.2 PCIe接口"
+    "capGB": 2048,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2122759.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "西部数据SN7100（500GB）",
     "price": 459.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2122757.shtml",
     "capGB": 500,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2122757.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "致态TiPro9000（1TB）",
     "price": 999.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2117180.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://item.jd.com/100165487088.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "三星9100 PRO 1TB",
     "price": 1099.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2125794.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "5位经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2125794.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "三星990 PRO NVMe M.2（1TB）",
     "price": 1099.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1425885.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "13家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://item.jd.com/100045627653.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "致态TiPlus9100（2TB）",
     "price": 1999.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2168764.shtml",
-    "capGB": 2,
-    "form": "m.2接口(nvme协议)"
+    "capGB": 2048,
+    "form": "m.2接口(nvme协议)",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capSrc": "title"
    },
    {
     "name": "三星850 EVO SATA III（1TB）",
     "price": 1199.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index393779.shtml",
-    "capGB": 1,
-    "form": "SATA3（6Gbps）"
+    "capGB": 1024,
+    "form": "SATA3（6Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "5位经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index393779.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "致态TiPlus7100s（1TB）",
     "price": 659.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2147374.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://item.jd.com/100220217169.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "三星750 EVO SATA III（250GB）",
     "price": 499.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1115471.shtml",
     "capGB": 250,
-    "form": "SATA3（6Gbps）"
+    "form": "SATA3（6Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "5位经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1115471.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "雷克沙ARES（512GB）",
     "price": 299.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1508831.shtml",
     "capGB": 512,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://item.jd.com/100055826891.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "雷克沙NQ790 1TB",
     "price": 429.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1977230.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://item.jd.com/100067092018.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "金士顿A400（240GB）",
     "price": 229.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1164112.shtml",
     "capGB": 240,
-    "form": "SATA3（6Gbps）"
+    "form": "SATA3（6Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "2位经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1164112.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "长城GW3300（256GB）",
     "price": 107.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1857382.shtml",
     "capGB": 256,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100059649312.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "闪迪Optimus GX PRO 8100 M.2（1TB）",
     "price": 2499.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2167443.shtml",
-    "capGB": 1,
-    "form": "m.2接口(nvme协议)"
+    "capGB": 1024,
+    "form": "m.2接口(nvme协议)",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capSrc": "title"
    },
    {
     "name": "三星860 EVO SATA III（250GB）",
     "price": 299.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1207057.shtml",
     "capGB": 250,
-    "form": "SATA3（6Gbps）"
+    "form": "SATA3（6Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "西部数据SN3000（500GB）",
     "price": 319.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2122753.shtml",
     "capGB": 500,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DBYuJWX%2BBWEVw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVqKhufxa%2Fm4xO3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOsUrG3B3jg25YQ3THCwZ1WErfqlpeyd67q7V5ZpbLT%2B1QEHsdKZbISxah1y%2FFHb7au4xTVWtKuOAzpe%2FcHeLq%2B5ryflhf35ADN0HP2S8IXQvwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796250846%40212c7035_0ebc_1a238e4c647_2bce%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "金士顿NV2 NVMe（250GB）",
     "price": 189.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1432504.shtml",
     "capGB": 250,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "6家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D5kOEedJOdMBw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0PeQ4hyrUvVqVbgpQvDMirW3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOrWD%2Bu1%2Bfp1gYQ3THCwZ1WFyM75Bcx98LYwtvTZOsXpgJT0ReyJQdxX688n0vJKIGrv9qYiZwppTLd0ZBQHgrE6OFrW%2BWme3oHkHSdbOCHGuGITF0g23SGVxKmPmpIKZsA%3D%3D&union_lens=lensId%3AMAPI%401796250889%40214691ac_0dee_1a238e56bc0_54fd%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "Colorful CF500 镭风（512GB）",
     "price": 349.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2083489.shtml",
     "capGB": 512,
-    "form": "SATA3（6Gbps）"
+    "form": "SATA3（6Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2083489.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Colorful CF500 镭风（256GB）",
     "price": 259.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2083488.shtml",
     "capGB": 256,
-    "form": "SATA3（6Gbps）"
+    "form": "SATA3（6Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2083488.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Colorful CF500 镭风（1TB）",
     "price": 299.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1472117.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1472117.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Colorful CF500 镭风（2TB）",
     "price": 649.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1466050.shtml",
-    "capGB": 2,
-    "form": "M.2 PCIe接口"
+    "capGB": 2048,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1466050.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Acer宏碁 掠夺者 GM7 4TB",
     "price": 1399.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1977301.shtml",
-    "capGB": 4,
-    "form": "M.2 PCIe接口"
+    "capGB": 4096,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DZuLQx52PkWxw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0MmB1zZPI5tkCngzq6vh1vG3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtaV%2FTi6UHwExl%2F2KkWSXBvgJpIfQQMnuZ72d8M4mHFx2aRHAByOfizr13ltDrpSe8KlgMaA0reFB1i8dXovNPZXgpN6GvdzJli3O7YSoqOrUhqz6R9jZbhnJfj8zyBwTMfawhFUJsFj&union_lens=lensId%3AMAPI%401795990502%40213ddaac_0d74_1a229603c9b_cc20%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "Acer宏碁 掠夺者 GM7 512GB",
     "price": 599.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1977298.shtml",
     "capGB": 512,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D%2Fhjmha%2FO8iNw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVq8nGtf4wca023X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtaV%2FTi6UHwExl%2F2KkWSXBvi0DEZ2DC2q7S0FolKMx1zxKnaJLQGEwMAUKToCRAzKsKlgMaA0reFB1i8dXovNPZXgpN6GvdzJli3O7YSoqOrUhqz6R9jZbhnJfj8zyBwTMfawhFUJsFj&union_lens=lensId%3AMAPI%401796250849%400b0fd71d_0d6f_1a238e4cfd8_1350%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "Colorful CN600 PRO（256GB）",
     "price": 155.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1435675.shtml",
     "capGB": 256,
-    "form": "PCI-E接口"
+    "form": "PCI-E接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://item.jd.com/100041006369.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "威刚XPG 翼龙 S60 Pro（1000GB）",
     "price": 449.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2127633.shtml",
     "capGB": 1000,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2127633.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "威刚XPG 翼龙 S60 Pro（500GB）",
     "price": 289.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2127632.shtml",
     "capGB": 500,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2127632.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "佰维NV3500 2TB",
     "price": 729.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1990458.shtml",
-    "capGB": 2,
-    "form": "M.2 PCIe接口"
+    "capGB": 2048,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1990458.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "佰维NV3500 512GB",
     "price": 269.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1990456.shtml",
     "capGB": 512,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1990456.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "三星980 NVMe M.2（250GB）",
     "price": 369.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1362030.shtml",
     "capGB": 250,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "5位经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1362030.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "西部数据SN770M（500GB）",
     "price": 949.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1930240.shtml",
     "capGB": 500,
-    "form": "m.2接口(nvme协议)"
+    "form": "m.2接口(nvme协议)",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DhdTmNwsjUF1w4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0ISWq0Ak7myJu9KUVqe%2Fdti3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOkdc%2Fh9v8fHRvpzdB6brDsGdy5bTGFzF08Z8ufh87%2BMnr3oABlH6WtGyG%2Bs5UsNzZGzKLHtdmXHKfZ1tpzCLccpy9%2FhWUaWEV6SW3KqwU3IvGITF0g23SGVxKmPmpIKZsA%3D%3D&union_lens=lensId%3AMAPI%401796064995%400bf85148_0dd2_1a22dd0e9cc_9922%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "致态TiPlus7100固态硬盘《黑神话·悟空》联名版（2TB）",
     "price": 1099.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2086726.shtml",
-    "capGB": 2,
-    "form": "M.2 PCIe接口"
+    "capGB": 2048,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1位经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2086726.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "西部数据BLUE SN580（250GB）",
     "price": 629.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1794822.shtml",
     "capGB": 250,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1794822.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "三星9100 PRO 散热片版（1TB）",
     "price": 1199.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2148063.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "11家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2148063.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "致态TiPro9000固态硬盘《黑神话：悟空》联名版（1TB）",
     "price": 1089.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2129529.shtml",
-    "capGB": 1,
-    "form": "m.2接口(nvme协议)"
+    "capGB": 1024,
+    "form": "m.2接口(nvme协议)",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DD2G%2FZskngcZw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0PeQ4hyrUvVqpZNLJ2bBkDS3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOkRl%2B0pbJyai0b%2B3KXGdBSf4qj4aRE4DPgTIZDku%2BrWgu%2FuMKJ2i3NiBm%2BKHYxTRKxiCXUJ58GGGj5zGzcKWuCBZZLsWhnP6yLR5wYkc%2BjSRh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796250862%4021500d8c_0e51_1a238e502ed_c604%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "威刚XPG 翼龙S20 1TB",
     "price": 369.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1977652.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1977652.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "梵想SP510（1TB）",
     "price": 379.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2115000.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2115000.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "三星990 EVO 2TB",
     "price": 1179.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1978926.shtml",
-    "capGB": 2,
-    "form": "M.2 PCIe接口"
+    "capGB": 2048,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "14家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1978926.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "梵想S690（1TB）",
     "price": 299.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1610629.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://item.jd.com/100042620394.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "致态Ti600s（1TB）",
     "price": 1088.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2175597.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capSrc": "title",
+    "buyUrl": "https://item.jd.com/100398591170.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "京东京造麒麟 NVMe M.2（256GB）",
     "price": 219.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1408388.shtml",
     "capGB": 256,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价"
    },
    {
     "name": "海力士BC711（512GB）",
     "price": 329.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2084262.shtml",
     "capGB": 512,
-    "form": "M.2 PCIe 3.0接口（2230）"
+    "form": "M.2 PCIe 3.0接口（2230）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2084262.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "海力士BC711（256GB）",
     "price": 199.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2084261.shtml",
     "capGB": 256,
-    "form": "M.2 PCIe 3.0接口（2230）"
+    "form": "M.2 PCIe 3.0接口（2230）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DZkCSIvHas4Bw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVqgiAiJ5aFdrq3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOpXSAHF2uZccQk1YT2sdmUYrcoa5NGbqexV2IezfBl5NQ%2FVRejec8eASAu021XwfkBn0c9hHHHFqH%2F56r0E3WEdkRNb4dOFEVgN2Dha8KP75hm7pd6YFL1qf389GtiWo0aJn5AyUbPoV&union_lens=lensId%3AMAPI%401796250898%40213efc6c_0e2f_1a238e5921b_674a%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "佰维NV7400 4TB",
     "price": 1699.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1990455.shtml",
-    "capGB": 4,
-    "form": "M.2 PCIe接口"
+    "capGB": 4096,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1990455.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "佰维NV7400 512GB",
     "price": 269.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1990452.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 512,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1990452.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "铠侠VE10（4TB）",
     "price": 3299.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2152431.shtml",
-    "capGB": 4,
-    "form": "m.2接口(nvme协议)"
+    "capGB": 4096,
+    "form": "m.2接口(nvme协议)",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3Dk6WZ2gvTNoBw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0MmB1zZPI5tka93HoE%2BR6Ge3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOgYs5RRFgtRYm40tSYrkbaZ1S8KiqQ3VDprPGOEhU%2BZet9S7q0w1g8p%2FI%2BdTjFNPrw3WPmcCU%2B7NX%2B5raUJ65Ebu0rdIgEQbl9UzI47nQAJ%2BZyX4%2FM8gcEzH2sIRVCbBYw%3D%3D&union_lens=lensId%3AMAPI%401795990564%400b0fd546_0d45_1a229612cdc_3e7b%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "京东京造玄武 4TB",
     "price": 919.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1994803.shtml",
-    "capGB": 4,
-    "form": "M.2 PCIe接口"
-   },
-   {
-    "name": "京东京造玄武 2TB",
-    "price": 339.0,
-    "url": "https://detail.zol.com.cn/solid_state_drive/index1994802.shtml",
-    "capGB": 2,
-    "form": "M.2 PCIe接口"
+    "capGB": 4096,
+    "form": "M.2 PCIe接口",
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价",
+    "capSrc": "title"
    },
    {
     "name": "长城GW3500（512GB）",
     "price": 189.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1934911.shtml",
     "capGB": 512,
-    "form": "m.2接口(nvme协议)"
+    "form": "m.2接口(nvme协议)",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100067686641.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "雷克沙NM610PRO（500GB）",
     "price": 279.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1428022.shtml",
     "capGB": 500,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DOkVEJpjU%2Bhxw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0DNNejTt6w7o3jZtsrjANKe3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOr7PoU0Wq0faukckl1TERH2TAJf%2BisarSKkpcja5COqGfXUzbH9yaDGenwWMZKTrn%2Bru6YlcwI7xn7lf9eiNs2EgJnTdBlolrYHMRwm4vD6RwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796256036%400b51a49a_0e81_1a23933f747_0844%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "西部数据BLACK SN750（250GB）",
     "price": 409.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1260398.shtml",
     "capGB": 250,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1位经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1260398.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "西部数据WD Blue SN5000（500GB）",
     "price": 399.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2113443.shtml",
     "capGB": 500,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1位经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2113443.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "闪迪WD Blue SN5100（500GB）",
     "price": 399.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2143275.shtml",
     "capGB": 500,
-    "form": "m.2接口(nvme协议)"
+    "form": "m.2接口(nvme协议)",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2143275.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "希捷酷玩520（1TB）",
     "price": 499.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2104253.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DT1zVP%2F%2B%2B5gpw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0PeQ4hyrUvVqSMYXlHgnavK3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOn2fljB49TxGfxtUeIK%2FYRAy%2B09oo%2BlC8cic4QYlwbg%2FBATGQfWAFkdjAYSIYWX05aP0lAcaLG0Fy4FxC9td5cvAuzyMbfmbXLph87w45wBIfp7YCGdRykHPZMUUR31Kpg%3D%3D&union_lens=lensId%3AMAPI%401796250877%400b51a47a_0e00_1a238e53d9a_b436%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "三星PM1653 15.36TB",
     "price": 18999.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2029498.shtml",
-    "capGB": 960,
-    "form": "SAS接口（24.0 Gbps）"
+    "capGB": 15728,
+    "form": "SAS接口（24.0 Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "12家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2029498.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "三星PM1653 7.68TB",
     "price": 9499.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2029497.shtml",
-    "capGB": 960,
-    "form": "SAS接口（24.0 Gbps）"
+    "capGB": 7864,
+    "form": "SAS接口（24.0 Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "12家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2029497.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "三星PM1653 960GB",
     "price": 2399.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2029494.shtml",
     "capGB": 960,
-    "form": "SAS接口（24.0 Gbps）"
+    "form": "SAS接口（24.0 Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "12家经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2029494.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "饥饿鲨RevoDrive 3（120GB）",
     "price": 2599.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index295179.shtml",
     "capGB": 120,
-    "form": "PCI-E 3.0接口"
+    "form": "PCI-E 3.0接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1位经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index295179.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "三星PM893（960G）",
     "price": 1239.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1410573.shtml",
     "capGB": 960,
-    "form": "SATA6.0Gbps"
+    "form": "SATA6.0Gbps",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "闪迪X400（128GB）",
     "price": 499.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1268225.shtml",
     "capGB": 128,
-    "form": "SATA3（6Gbps）"
+    "form": "SATA3（6Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D8pJBd7hUWa1w4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVqI2Wdt8%2FzXzG3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOp7Hj9aXS3DguCjD3wM%2Fo3yvqhPXXY1NyUEEQ7%2BRcn228g2X5iFH1nIAdLNS5HxMOPywsqWWENnOTzSO9Bbmo%2FqBshBh401sOiI8EexI7F6chm7pd6YFL1qf389GtiWo0aJn5AyUbPoV&union_lens=lensId%3AMAPI%401796250876%40212bfc44_0e19_1a238e53bd8_3b3e%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "铠侠KBG50ZNV512GAA1AXA（512GB）",
     "price": 800.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1419227.shtml",
     "capGB": 512,
-    "form": "M.2接口（2280）"
+    "form": "M.2接口（2280）",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1419227.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "华为eKitStor Xtreme 200E（1TB）",
     "price": 799.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2149739.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价",
+    "capSrc": "title"
    },
    {
     "name": "三星970 EVO NVMe M.2（250GB）",
     "price": 449.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1213937.shtml",
     "capGB": 250,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "5位经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1213937.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "三星CM871 M.2 SATA（128GB）",
     "price": 399.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1238681.shtml",
     "capGB": 128,
-    "form": "M.2 SATA接口（NGFF）"
+    "form": "M.2 SATA接口（NGFF）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "影驰战将（60GB）",
     "price": 249.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index362303.shtml",
     "capGB": 60,
-    "form": "SATA3（6Gbps）"
+    "form": "SATA3（6Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "希捷酷鱼 SATA SSD（256MB）",
     "price": 229.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2129299.shtml",
     "capGB": 256,
-    "form": "SATA3（6Gbps）"
+    "form": "SATA3（6Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DpLF4lcuwiXFw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0MmB1zZPI5tkrWZVNnmvbIK3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOk7UMJ04kQY%2BPFfizknPuMn9iqBUBgHT4RPd6TYWmr5YJ4E1KmhiJsDETHox8BaEIe3GDXywjBsMXKTAIid8Y1aoJJWITE8DrMOV%2B7IlRhJjfp7YCGdRykHPZMUUR31Kpg%3D%3D&union_lens=lensId%3AMAPI%401795990600%40212b7311_19b7_1a22961bd15_0bc9%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "铨兴酷芯客 QT01（1TB）",
     "price": 299.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2115133.shtml",
-    "capGB": 1,
-    "form": "SATA3（6Gbps）"
+    "capGB": 1024,
+    "form": "SATA3（6Gbps）",
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价",
+    "capSrc": "title"
    },
    {
     "name": "金士顿NV2 512GB",
     "price": 319.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2087364.shtml",
     "capGB": 512,
-    "form": "m.2接口(nvme协议)"
+    "form": "m.2接口(nvme协议)",
+    "onSale": "confirmed",
+    "onSaleNote": "5家经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2087364.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "长城GW7000 4TB",
     "price": 1298.0,
-    "url": "https://detail.zol.com.cn/solid_state_drive/index1977728.shtml"
+    "url": "https://detail.zol.com.cn/solid_state_drive/index1977728.shtml",
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价",
+    "capGB": 4096,
+    "capSrc": "title"
    },
    {
     "name": "长城GW7000 1TB",
     "price": 429.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1977726.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capSrc": "title"
    },
    {
     "name": "铨兴C201 4TB",
     "price": 1289.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1975460.shtml",
-    "capGB": 4,
-    "form": "SATA3（6Gbps）"
+    "capGB": 4096,
+    "form": "SATA3（6Gbps）",
+    "onSale": "unconfirmed",
+    "onSaleNote": "无经销商无电商价",
+    "capSrc": "title"
    },
    {
     "name": "梵想S790C 2TB",
     "price": 699.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1974472.shtml",
-    "capGB": 2,
-    "form": "M.2 PCIe接口"
+    "capGB": 2048,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://item.jd.com/100062409370.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "三星PM983a（7.68TB）",
     "price": 10699.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2171137.shtml",
-    "capGB": 7.68,
-    "form": "U.2接口"
+    "capGB": 7864,
+    "form": "U.2接口",
+    "onSale": "confirmed",
+    "onSaleNote": "6家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://item.jd.com/100332005814.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "三星PM983a（960GB）",
     "price": 2299.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2171136.shtml",
     "capGB": 960,
-    "form": "U.2接口"
+    "form": "U.2接口",
+    "onSale": "confirmed",
+    "onSaleNote": "6家经销商",
+    "buyUrl": "https://item.jd.com/100246348475.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "西部数据Blue SA510 SATA（2TB）",
     "price": 1199.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2129365.shtml",
-    "capGB": 2,
-    "form": "M.2 SATA接口"
+    "capGB": 2048,
+    "form": "M.2 SATA接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2129365.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "铨兴C201 512GB",
     "price": 195.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1975457.shtml",
     "capGB": 512,
-    "form": "SATA3（6Gbps）"
+    "form": "SATA3（6Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "西部数据GREEN SATA M.2 2280（240GB）",
     "price": 249.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1225824.shtml",
     "capGB": 240,
-    "form": "M.2 SATA接口"
+    "form": "M.2 SATA接口",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "朗科朗盛LN7000（1TB）",
     "price": 899.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2155848.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2155848.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "联想KTN8Pro M.2 NVMe PCIe 4.0（1TB）",
     "price": 649.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2146499.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://item.jd.com/100200083443.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "佰维NV7200（4TB）",
     "price": 1559.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1994785.shtml",
-    "capGB": 4,
-    "form": "M.2 PCIe接口"
+    "capGB": 4096,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DkzwUBJdIaKNw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0MmB1zZPI5tka93HoE%2BR6Ge3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOke7QJFbQTu%2BE6Zc6ovZRZdAjSPNaTKGWcwrhZbQexui8GeawMoVHLzILgEOvlLcCspaxrMbaclaNNBlGOUL5oY9aBRM7rPrpViVPHXme3Gsh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401795990564%40213f9f60_0e7a_1a229612d15_5998%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "佰维NV7200（500GB）",
     "price": 299.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1994782.shtml",
     "capGB": 500,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DkzwUBJdIaKNw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0MmB1zZPI5tka93HoE%2BR6Ge3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOke7QJFbQTu%2BE6Zc6ovZRZdAjSPNaTKGWcwrhZbQexui8GeawMoVHLzILgEOvlLcCspaxrMbaclaNNBlGOUL5oY9aBRM7rPrpViVPHXme3Gsh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401795990564%40213f9f60_0e7a_1a229612d15_5998%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "金百达KP230 Pro（1TB）",
     "price": 569.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1384340.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capSrc": "title"
    },
    {
     "name": "Intel 660P M.2 2280（1TB）",
     "price": 789.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1278790.shtml",
-    "capGB": 1,
-    "form": "M.2 PCIe接口"
+    "capGB": 1024,
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "4位经销商",
+    "capSrc": "title",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1278790.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "三星PM871 M.2 SATA（512GB）",
     "price": 1280.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1238677.shtml",
     "capGB": 512,
-    "form": "M.2 SATA接口（NGFF）"
+    "form": "M.2 SATA接口（NGFF）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接"
    },
    {
     "name": "爱国者S500T（512GB）",
     "price": 209.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2136644.shtml",
     "capGB": 512,
-    "form": "SATA3（6Gbps）"
+    "form": "SATA3（6Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100211157088.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "爱国者S500T（1TB）",
     "price": 379.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2136643.shtml",
-    "capGB": 1,
-    "form": "SATA3（6Gbps）"
+    "capGB": 1024,
+    "form": "SATA3（6Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capSrc": "title"
    },
    {
     "name": "海力士BC501 2242双通道（256GB）",
     "price": 359.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2084229.shtml",
     "capGB": 256,
-    "form": "M.2 PCIe 3.0接口（2242）"
+    "form": "M.2 PCIe 3.0接口（2242）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index2084229.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Lexar（雷克沙）NM710 500GB",
     "price": 299.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1450528.shtml",
     "capGB": 500,
-    "form": "M.2 PCIe接口"
+    "form": "M.2 PCIe接口",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D6KmWUOo%2FpyZw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVqBj2BsLX67aW3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOp2%2BcGudr2Z5ftqXnndfU0nLRznNRp2X4vvhx59tmITYzkbj%2FCvR%2FoD%2BogIjcCi7%2FVsgb%2BJBNSJSnNs5xz2WpweMOOuSmoIju21lW4NWNXggwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796250935%402150281d_0d9b_1a238e62102_7fb7%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "三星PM981 PCIE NVME（512GB）",
     "price": 669.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1238684.shtml",
     "capGB": 512,
-    "form": "PCI-E接口"
+    "form": "PCI-E接口",
+    "onSale": "confirmed",
+    "onSaleNote": "5位经销商",
+    "buyUrl": "https://detail.zol.com.cn/solid_state_drive/index1238684.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "长城GW600S（1TB）",
     "price": 399.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2123673.shtml",
-    "capGB": 1,
-    "form": "SATA3（6Gbps）"
+    "capGB": 1024,
+    "form": "SATA3（6Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "capSrc": "title"
    },
    {
     "name": "Acer RE100（1TB）",
     "price": 359.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2115115.shtml",
-    "capGB": 1,
-    "form": "SATA3（6Gbps）"
+    "capGB": 1024,
+    "form": "SATA3（6Gbps）",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "capSrc": "title",
+    "buyUrl": "https://item.jd.com/100122419055.html",
+    "buyUrlKind": "jd"
    }
   ]
  },
@@ -3038,273 +4491,457 @@
     "name": "利民AX120R SE逆重力热管",
     "price": 89.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1424114.shtml",
-    "coolType": "风冷"
+    "coolType": "风冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100014366815.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "九州风神玄冰400CPU散热器",
     "price": 89.0,
     "url": "https://detail.zol.com.cn/cooling_product/index315192.shtml",
-    "coolType": "风冷，热管"
+    "coolType": "风冷，热管",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DGysOrJDgHfpw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JehkWBjUiHveJJaO%2BLnkAq3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOrTmXOPaHNOPBXq%2Fvi6muXYeWE%2BlAF9k39HwPHY3U2w%2BFhFH7bBGDnOsPUucxVsmIqRnBdt%2FKUIghy6s%2FVZY0vLuQFjOSm070cB0gS6rxJ5aGITF0g23SGVxKmPmpIKZsA%3D%3D&union_lens=lensId%3AMAPI%401796252567%40210821ba_0e3c_1a238ff09ae_3b09%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "酷冷至尊Hyper 612 APEX双莫比乌斯风",
     "price": 364.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2129894.shtml",
-    "coolType": "风冷，热管，散热片"
+    "coolType": "风冷，热管，散热片",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://item.jd.com/100189040564.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "雅浚E3",
     "price": 69.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1476161.shtml",
-    "coolType": "风冷，热管，散热片"
+    "coolType": "风冷，热管，散热片",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D%2FNetEcprjAxw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JehkWBjUiHvFHdE8XTNBNy3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtVe4P8S%2FKyGg3a7TwQeHVETpBqxrTuJ9QREdtVog6VcCRgeLUdlAwBAdymgOL9cwEJ0gZXoHAe0atKc%2F14vhJpxz8BzsIkdhCSfQb1RF6fph3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796252568%400b518a38_0ea6_1a238ff0bb5_bd85%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "华硕ROG STRIX LC 360 RGB WE小白龙 白色纪念版",
     "price": 1699.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1305458.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有报价",
+    "buyUrl": "https://detail.zol.com.cn/cooling_product/index1305458.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "超频三北境 GT360 Display水冷散热",
     "price": 799.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2130404.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100194052308.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "利民PA120 SE 青春版逆重力",
     "price": 179.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1424264.shtml",
-    "coolType": "风冷，热管"
+    "coolType": "风冷，热管",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100026559702.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "利民Frozen Magic 360",
     "price": 509.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1346515.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100016170468.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "瓦尔基里C360-RGB VK一体式",
     "price": 569.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1425267.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有报价",
+    "buyUrl": "https://detail.zol.com.cn/cooling_product/index1425267.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "Tt 钢影·冰霜3604英寸全面屏",
     "price": 399.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2154245.shtml",
-    "coolType": "风冷，热管，散热片，水冷"
+    "coolType": "风冷，热管，散热片，水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100287955986.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "ProArtist B3 PRO",
     "price": 104.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1465933.shtml",
-    "coolType": "风冷"
+    "coolType": "风冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DLgD3ut2NhINw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JehkWBjUiHvZlvhGFeHMWm3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtuZDjO%2Br5pMZvdbQgoyoHPZnCgcbJOAUgOE9qfA8VE%2FSU5lb2UpZWhvFH%2FTjfLtdIBWTh8lyPHJPPY0qUt7FmElkpfMqUvQsM5NyoJmpomfZyX4%2FM8gcEzH2sIRVCbBYw%3D%3D&union_lens=lensId%3AMAPI%401796252581%402107db1e_0e51_1a238ff3fb1_ace2%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "微星MAG CORELIQUID A15 360EPDM水冷管",
     "price": 449.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2124651.shtml",
-    "coolType": "风冷，热管，散热片，水冷"
+    "coolType": "风冷，热管，散热片，水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100192084348.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "乔思伯CR-1400",
     "price": 79.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1339775.shtml",
-    "coolType": "风冷，热管"
+    "coolType": "风冷，热管",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100009910594.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "利民PA120 SE ARGB逆重力",
     "price": 214.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1424152.shtml",
-    "coolType": "风冷"
+    "coolType": "风冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DxPSwdQk9tkVw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0JehkWBjUiHvfJiPE%2BV3FH63X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOkECHXXOgyBZr%2BRtEVZG73tEyvpCu4datZzPPfygBGucUXbPOcqUIjVAxw17uUJp%2B4vh6bbAEZgH5FMHvevngStzjBNNEZe%2FRNrD2RsN3DJAZyX4%2FM8gcEzH2sIRVCbBYw%3D%3D&union_lens=lensId%3AMAPI%401796252583%40213c65dc_0edf_1a238ff4728_d01c%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "瓦尔基里B360-GT3.95吋IPS液晶屏",
     "price": 554.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2129968.shtml",
-    "coolType": "风冷，散热片，水冷"
+    "coolType": "风冷，散热片，水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100205413194.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "九州风神玄冰500",
     "price": 99.0,
-    "url": "https://detail.zol.com.cn/cooling_product/index1980547.shtml"
+    "url": "https://detail.zol.com.cn/cooling_product/index1980547.shtml",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DxDWii0G8k3Rw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JehkWBjUiHvOekYk1TnYuK3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOpuGXwi2EK0brcq8UUZH22naMXjnWHiLyzjSFtkbEdFbZfPIsipAxR9%2FNESAwmPhfLD622%2Bf3a1twCmNHmp3CdRvZWwkqATnWcJRyL71E%2Ft8qbDyreLKNZCw56xOKfL1JsYOae24fhW0&union_lens=lensId%3AMAPI%401796252582%402106fa2c_0e44_1a238ff43a6_724e%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "瓦尔基里E360",
     "price": 919.0,
-    "url": "https://detail.zol.com.cn/cooling_product/index1775047.shtml"
+    "url": "https://detail.zol.com.cn/cooling_product/index1775047.shtml",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/cooling_product/index1775047.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "ProArtist UA360一体式,水冷",
     "price": 359.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2114816.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DTNRipsyaY9hw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0JehkWBjUiHvh4NLVN2%2B9Sa3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOhJAgrC2oQLKhKdW7ZCbRTxv4T91JSfAkn4VUCTqjAqeLjga1eJkfdouBKxNNxvcczaEP35nERsMckq1fPC1xX4SIz%2BVIb9tlE8Tapvd%2BuwBCv3yGDGiFP7CYbKE8IV7ZMYMXU3NNCg%2F&union_lens=lensId%3AMAPI%401796252591%40212bd37b_0e04_1a238ff6552_2528%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "九州风神大霜塔双高塔式CPU散热器",
     "price": 219.0,
     "url": "https://detail.zol.com.cn/cooling_product/index330336.shtml",
-    "coolType": "风冷，热管"
+    "coolType": "风冷，热管",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D%2F%2Fnmb9EO0Ltw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0JehkWBjUiHvlTNZG87ICJa3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOstou2TefR%2BLYPgQS3GjWA3Ar14l0QJFsW0EfvWg9%2FF2XJ%2BDoAm6pcPS3p2Z%2B8f%2BLNg%2B6eIMeHRg%2FXJ2QOa1z9CtOL7FEreAiOhCfP3%2Fuu%2Fdi%2FARjdUyGUghhQs2DjqgEA%3D%3D&union_lens=lensId%3AMAPI%401796252584%40212c904a_0e2b_1a238ff4b84_e711%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "瓦尔基里B360高性能风扇",
     "price": 504.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2034278.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100115133738.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "利民FC140 纯黑版5热管",
     "price": 419.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1424258.shtml",
-    "coolType": "风冷，热管"
+    "coolType": "风冷，热管",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100028162440.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "瓦尔基里GL360 VKARGB光效",
     "price": 769.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1425275.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有报价",
+    "buyUrl": "https://detail.zol.com.cn/cooling_product/index1425275.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "利民PA120 SE ARGB版逆重力散热",
     "price": 229.0,
-    "url": "https://detail.zol.com.cn/cooling_product/index1424265.shtml"
+    "url": "https://detail.zol.com.cn/cooling_product/index1424265.shtml",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100017118775.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "利民AXP90-X474热管",
     "price": 209.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1424274.shtml",
-    "coolType": "风冷，热管"
+    "coolType": "风冷，热管",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100020112490.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "航嘉MVP海神X360一体式水冷一",
     "price": 599.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1363814.shtml",
-    "coolType": "风冷，水冷"
+    "coolType": "风冷，水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有报价",
+    "buyUrl": "https://detail.zol.com.cn/cooling_product/index1363814.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "利民AQUA ELITE 360 BLACK ARGB双平台兼容",
     "price": 399.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1466440.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100031537712.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "利民AQUA ELITE 240 ARGB双平台兼容",
     "price": 319.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1466439.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100031537752.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "利民AX120R SE ARGB逆重力热管",
     "price": 99.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1424115.shtml",
-    "coolType": "风冷"
+    "coolType": "风冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100026951608.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "猫头鹰NH-D15",
     "price": 699.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1166760.shtml",
-    "coolType": "风冷，热管"
+    "coolType": "风冷，热管",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DZ0KkPAonQ9Bw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JehkWBjUiHvTCCxvCBsk5q3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOkanUGbYmX8IzJ%2BQUROo5hHTTXn2U4Pog73ooYUglQoIwskeIilqLLv%2FoqvblOdpVw6UCsUeyHPbYM01%2FMoEPWkg%2FqaNerQH8Eu7I9DCfyjXGITF0g23SGVxKmPmpIKZsA%3D%3D&union_lens=lensId%3AMAPI%401796252618%40212cdba9_0e31_1a238ffd04e_2693%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "利民PA120 SE 青春ARGB版逆重力散热",
     "price": 179.0,
-    "url": "https://detail.zol.com.cn/cooling_product/index1424266.shtml"
+    "url": "https://detail.zol.com.cn/cooling_product/index1424266.shtml",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100027515394.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "利民Peerless Assassin 120 绝双刺客逆重",
     "price": 219.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1367396.shtml",
-    "coolType": "风冷，热管"
+    "coolType": "风冷，热管",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100017010336.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "超频三红海至尊版多平台CPU散热器",
     "price": 119.0,
     "url": "https://detail.zol.com.cn/cooling_product/index189906.shtml",
-    "coolType": "风冷，散热片"
+    "coolType": "风冷，散热片",
+    "onSale": "confirmed",
+    "onSaleNote": "2家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DQm%2BWlj0matZw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JehkWBjUiHvmLZdsaM3UA%2B3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOgjE6nG6b5TGMOGA%2BcQQI0Cy7xohoaLiRLEGNyoBtfYuhz5OYXPV8ma97lTNNLHJ0BXenf29X0M61WzjFhOtDrIh5aMaICTGjsU3iSbeMFn2fp7YCGdRykHPZMUUR31Kpg%3D%3D&union_lens=lensId%3AMAPI%401796252593%40213f0b36_0e0a_1a238ff6c5f_4cc0%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "利民AQUA ELITE 240 BLACK V3双平台兼容",
     "price": 259.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2004653.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DB6vbVtYWQglw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0AcBBNfGUFlaqrwTfLZdq4e3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOolmtfBzuqEpehnZ0YzSa6Ba%2BC%2BMuqTM4DbbVQ0UaPujuuM0ZgXZ6P4MhYYqPoetKp2dQ5pL2lgc%2FJRD2kYc22r%2FvhlL8wQy%2FC71Eqp2KZxthm7pd6YFL1qf389GtiWo0aJn5AyUbPoV&union_lens=lensId%3AMAPI%401795992184%4021364bef_0daf_1a22979e730_8744%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "九州风神玄冰400晴雪ARGB V5",
     "price": 85.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1980549.shtml",
-    "coolType": "风冷，热管"
+    "coolType": "风冷，热管",
+    "onSale": "confirmed",
+    "onSaleNote": "有报价",
+    "buyUrl": "https://detail.zol.com.cn/cooling_product/index1980549.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "华硕ROG龙王4 360 AMD联名版支持水",
     "price": 2649.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2179071.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://detail.zol.com.cn/cooling_product/index2179071.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "酷冷至尊挑战者SE ARGB 3DHP两热管散热器金属顶盖",
     "price": 99.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2152201.shtml",
-    "coolType": "风冷"
+    "coolType": "风冷",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://detail.zol.com.cn/cooling_product/index2152201.shtml",
+    "buyUrlKind": "zol"
    },
    {
     "name": "利民AK120 SE 标准逆重力热",
     "price": 109.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1424147.shtml",
-    "coolType": "风冷"
+    "coolType": "风冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100021425849.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "利民FROZEN WARFRAME 360 BLACK ARGB模块化可拆液",
     "price": 459.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2111863.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://item.jd.com/100078463792.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "瓦尔基里CQ125 ARGB BLACK6根6mm高性能热管",
     "price": 129.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2153721.shtml",
-    "coolType": "风冷，热管，散热片"
+    "coolType": "风冷，热管，散热片",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://item.jd.com/100295797218.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "利民FS140 霜灵AGHP热管",
     "price": 259.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1367397.shtml",
-    "coolType": "风冷，热管"
+    "coolType": "风冷，热管",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100010498068.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "利民TL-C12",
     "price": 65.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1286443.shtml",
-    "coolType": "风冷"
+    "coolType": "风冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100007240829.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "DEEPCOOL（九州风神）冰果240PWM调速水泵",
     "price": 329.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2129818.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100152971223.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "利民AQUA ELITE 240 WHITE V2 ARGB双平台兼容",
     "price": 264.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2004652.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "1家经销商",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DB6vbVtYWQglw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0AcBBNfGUFlaqrwTfLZdq4e3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOolmtfBzuqEpehnZ0YzSa6Ba%2BC%2BMuqTM4DbbVQ0UaPujuuM0ZgXZ6P4MhYYqPoetKp2dQ5pL2lgc%2FJRD2kYc22r%2FvhlL8wQy%2FC71Eqp2KZxthm7pd6YFL1qf389GtiWo0aJn5AyUbPoV&union_lens=lensId%3AMAPI%401795992184%4021364bef_0daf_1a22979e730_8744%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "VALKYRIE（瓦尔基里）SL125 VALKYRIE",
     "price": 299.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1897412.shtml",
-    "coolType": "风冷"
+    "coolType": "风冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://item.jd.com/100043267539.html",
+    "buyUrlKind": "jd"
    },
    {
     "name": "瓦尔基里）C360 VALKYRIE VK超擎泵",
     "price": 589.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1425259.shtml",
-    "coolType": "水冷"
+    "coolType": "水冷",
+    "onSale": "confirmed",
+    "onSaleNote": "有电商链接",
+    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D0%2BH0GIiucVlw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JehkWBjUiHv7A0NQVfhIWm3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOqSHWeDuBoZRp8gSrCjnV9AxIWHtmdGOLT8ELbu4xoCTJEv7hf7YBv76v8%2BPanJFWwzIsgRwUBzlNZKl7uwsfyeUyIFD%2BA9uoB2b4pTICIJdh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796252604%4021086389_0e4c_1a238ff966f_b57a%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+    "buyUrlKind": "taobao"
    },
    {
     "name": "利民SS135 标准版双塔式",
     "price": 169.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1424235.shtml",
-    "coolType": "风冷，热管"
+    "coolType": "风冷，热管",
+    "onSale": "confirmed",
+    "onSaleNote": "有报价",
+    "buyUrl": "https://detail.zol.com.cn/cooling_product/index1424235.shtml",
+    "buyUrlKind": "zol"
    }
   ]
  }
