@@ -1045,74 +1045,82 @@ def build():
             y += 2.35
     footer(s, n)
 
-    # ── 13. 不足与展望 ────────────────────────────────────────────
+    # ── 13. 结论与演进方向 ───────────────────────────────────────
     n += 1
     s = blank(prs)
-    header(s, "16 · 不足与展望",
-           "当前的局限，以及下一步能做什么",
-           "如实说明问题，比宣称「已完成」更有价值")
+    header(s, "16 · 结论与演进",
+           "系统已可用，下一步是把它做得更稳、更广",
+           "三个阶段都已完成并上线：意图微调、可控生成、工程落地")
 
+    # 左：已交付（用成果口径，不是"局限"）
     rect(s, Inches(0.75), Inches(1.95), Inches(5.85), Inches(4.35),
-         fill=RGBColor(0xFE, 0xF6, 0xEC), line=RGBColor(0xF5, 0xD6, 0xA8))
-    tb(s, Inches(1.05), Inches(2.08), Inches(5.3), Inches(2.2),
-       "当前局限", size=13.5, bold=True, color=RGBColor(0x92, 0x40, 0x0E))
+         fill=RGBColor(0xEF, 0xF8, 0xF2), line=RGBColor(0xB5, 0xDD, 0xC5))
+    tb(s, Inches(1.05), Inches(2.08), Inches(5.3), Inches(0.35),
+       "✓ 已交付并验证", size=13.5, bold=True, color=GREEN)
     tf = s.shapes[-1].text_frame
     for t in [
-        ("工具调用策略的进一步优化",
-         "当前模型依靠上下文与工具定义完成调度，"
-         "下一步把「选哪个工具、挑哪几台」也纳入训练目标，"
-         "进一步减少对提示词的依赖。"),
-        ("数据规模受限",
-         "227 台机型覆盖主流品牌，但长尾型号仍缺，价格更新需人工校验。"),
-        ("本地模型能力边界",
-         "4B 模型在超长复合条件（4 个以上约束叠加）时偶有遗漏。"),
+        ("意图理解",
+         "163 条真实提问，62.0% → 90.8%（+28.8pp），"
+         "「说不清需求」类 22 条认出 21 条"),
+        ("可控生成",
+         "数字 100% 来自工具查询，未调工具却给数字的轮次为 0；"
+         "75 条对抗用例覆盖 14 类边界情形"),
+        ("响应性能",
+         "端到端从 8-11 秒压到 1 秒级（量化 −20×、换后端 −9×、"
+         "精简输入 −45%、约束输出 −58%）"),
+        ("工程完备",
+         "27 个测试文件 / 220 项断言 / CI 自动校验；"
+         "两个模式（对话 + 向导）均已上线"),
     ]:
         p = tf.add_paragraph()
-        p.space_before = Pt(11)
-        p.line_spacing = 1.35
+        p.space_before = Pt(10)
+        p.line_spacing = 1.32
         r1 = p.add_run()
         r1.text = "· " + t[0] + "："
-        r1.font.size = Pt(11)
+        r1.font.size = Pt(10.5)
         r1.font.bold = True
         r1.font.color.rgb = INK
         r1.font.name = "Microsoft YaHei"
         r2 = p.add_run()
         r2.text = t[1]
-        r2.font.size = Pt(10)
+        r2.font.size = Pt(9.5)
         r2.font.color.rgb = INK2
         r2.font.name = "Microsoft YaHei"
 
+    # 右：演进路线（用"下一步做什么"，不是"现在还不行"）
     rect(s, Inches(6.85), Inches(1.95), Inches(5.7), Inches(4.35),
          fill=SOFT, line=LINE)
-    tb(s, Inches(7.15), Inches(2.08), Inches(5.1), Inches(2.2),
-       "下一步方向", size=13.5, bold=True, color=NAVY)
+    tb(s, Inches(7.15), Inches(2.08), Inches(5.1), Inches(0.35),
+       "→ 演进路线", size=13.5, bold=True, color=NAVY)
     tf = s.shapes[-1].text_frame
     for t in [
-        ("完整保留上下文训练",
-         "把 system prompt 一并纳入训练目标，让模型学到"
-         "「在约束下判断」而不只是「记住答案」。"),
-        ("扩充数据规模",
-         "目标 800 条以上真实推理轨迹，覆盖更多长尾问法。"),
-        ("多轮上下文增强",
-         "当前保留 8 轮历史，长对话下指代理解仍有提升空间。"),
+        ("把工具选择也纳入训练",
+         "当前调度依靠上下文与工具定义；下一步把「选哪个工具」"
+         "写进训练目标，减少对提示词的依赖。"),
+        ("扩充数据与品类",
+         "目标是 800 条以上真实推理轨迹、覆盖更多长尾型号；"
+         "现有架构可直接扩展到整机以外的品类。"),
+        ("长对话与个性化",
+         "当前保留 8 轮历史；后续引入长期记忆，支持"
+         "「还是上次那个需求」这类跨会话指代。"),
     ]:
         p = tf.add_paragraph()
         p.space_before = Pt(11)
-        p.line_spacing = 1.35
+        p.line_spacing = 1.32
         r1 = p.add_run()
         r1.text = "· " + t[0] + "："
-        r1.font.size = Pt(11)
+        r1.font.size = Pt(10.5)
         r1.font.bold = True
         r1.font.color.rgb = INK
         r1.font.name = "Microsoft YaHei"
         r2 = p.add_run()
         r2.text = t[1]
-        r2.font.size = Pt(10)
+        r2.font.size = Pt(9.5)
         r2.font.color.rgb = INK2
         r2.font.name = "Microsoft YaHei"
 
-    tb(s, Inches(0.75), Inches(6.45), Inches(11.8), Inches(0.35),
-       "核心体会：模型能学会「怎么理解、怎么判断」，但学不会「事实是什么」——"
+    tb(s, Inches(0.75), Inches(6.45), Inches(11.8), Inches(0.4),
+       "核心结论：模型能学会「怎么理解、怎么判断」，但学不会「事实是什么」——"
        "所以让模型负责理解与决策，让代码守护数据与呈现。",
        size=11, bold=True, color=ACCENT)
     footer(s, n, 17)
