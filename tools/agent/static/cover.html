@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>选机助手 · 每一台推荐都有依据</title>
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   选机助手 · 封面 v1（2026-12-03）
+   风格与对话页 / 向导页同源：Accessible & Ethical
+   · 白底 · 深蓝 #1e3a8a · 2px 边框 · 16px+ 字号
+   · 44px+ 触控目标 · 3px 焦点环 · 深色模式 · 减少动效
+   ══════════════════════════════════════════════════════════════════ */
+
+:root{
+  --bg:#f5f6f8;
+  --surface:#ffffff;
+  --ink:#111827;        /* 17.7:1（白底） */
+  --ink2:#374151;       /* 10.3:1 */
+  --ink3:#4b5563;       /* 7.6:1 */
+  --primary:#1e3a8a;    /* 10.4:1 */
+  --primary-hover:#1e40af;
+  --on-primary:#ffffff;
+  --soft:#eff6ff;
+  --line:#4b5563;
+  --line-soft:#d1d5db;
+  --success:#166534;
+  --warn:#92400e;
+  --warn-bg:#FAF3E3;
+  --bad:#991b1b;
+  --price:#9a3412;
+  --focus:#1d4ed8;
+  --radius:14px;
+  --serif:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --shadow:0 1px 3px rgba(16,24,40,.05),0 1px 2px rgba(16,24,40,.03);
+  --shadow-lift:0 4px 12px rgba(16,24,40,.08);
+}
+
+/* 深色模式：跟随系统，也可右上角手动切换（data-theme） */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1220;
+    --surface:#111827;
+    --ink:#f9fafb;
+    --ink2:#d1d5db;
+    --ink3:#9ca3af;
+    --primary:#93c5fd;
+    --primary-hover:#bfdbfe;
+    --on-primary:#0b1220;
+    --soft:#1e293b;
+    --line:#6b7280;
+    --line-soft:#334155;
+    --success:#86efac;
+    --warn:#fcd34d;
+    --warn-bg:#451a03;
+    --bad:#fca5a5;
+    --price:#fdba74;
+    --focus:#93c5fd;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 1px 2px rgba(0,0,0,.3);
+    --shadow-lift:0 4px 14px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1220;
+  --surface:#111827;
+  --ink:#f9fafb;
+  --ink2:#d1d5db;
+  --ink3:#9ca3af;
+  --primary:#93c5fd;
+  --primary-hover:#bfdbfe;
+  --on-primary:#0b1220;
+  --soft:#1e293b;
+  --line:#6b7280;
+  --line-soft:#334155;
+  --success:#86efac;
+  --warn:#fcd34d;
+  --warn-bg:#451a03;
+  --bad:#fca5a5;
+  --price:#fdba74;
+  --focus:#93c5fd;
+  --shadow:0 1px 3px rgba(0,0,0,.4),0 1px 2px rgba(0,0,0,.3);
+  --shadow-lift:0 4px 14px rgba(0,0,0,.45);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}
+body{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:16px;
+  line-height:1.6;
+}
+
+.skip-link{
+  position:absolute;left:12px;top:-80px;z-index:100;
+  padding:14px 22px;min-height:44px;display:inline-flex;align-items:center;
+  background:var(--primary);color:var(--on-primary);
+  font-weight:700;text-decoration:none;border-radius:0 0 10px 10px;
+}
+.skip-link:focus{top:0}
+
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+
+/* ── 顶栏 ── */
+.top{border-bottom:1px solid var(--line-soft);background:var(--surface)}
+.top-inner{
+  max-width:1120px;margin:0 auto;padding:0 24px;height:68px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{
+  flex:none;width:38px;height:38px;border-radius:11px;
+  background:var(--primary);color:var(--on-primary);
+  display:grid;place-items:center;font-size:19px;font-weight:800;
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-text b{font-size:17px;font-weight:700}
+.brand-text small{font-size:14px;color:var(--ink3)}
+.theme-btn{
+  flex:none;min-height:44px;padding:9px 14px;
+  border:2px solid var(--line-soft);border-radius:10px;
+  background:var(--surface);color:var(--ink2);
+  font-family:inherit;font-size:15px;cursor:pointer;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--soft)}
+
+/* ── 顶栏右侧：更新数据 + 深色 ── */
+.top-actions{display:flex;align-items:center;gap:10px}
+.rf-holder{position:relative}
+.top-btn{
+  flex:none;min-height:44px;padding:9px 14px;
+  border:2px solid var(--line-soft);border-radius:10px;
+  background:var(--surface);color:var(--ink2);
+  font-family:inherit;font-size:15px;cursor:pointer;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.top-btn:hover,
+.top-btn[aria-expanded="true"]{
+  border-color:var(--primary);color:var(--primary);background:var(--soft);
+}
+
+/* 刷新面板 */
+.rf-panel{
+  position:absolute;top:calc(100% + 10px);right:0;z-index:60;
+  width:min(370px,calc(100vw - 32px));
+  max-height:calc(100vh - 96px);
+  overflow-y:auto;
+  background:var(--surface);
+  border:2px solid var(--line-soft);border-radius:14px;
+  box-shadow:var(--shadow-lift);
+  padding:16px;
+}
+.rf-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.rf-hd b{font-size:16px}
+.rf-x{
+  width:36px;height:36px;border-radius:9px;
+  border:2px solid transparent;background:transparent;
+  color:var(--ink3);font-size:15px;cursor:pointer;
+  display:grid;place-items:center;
+}
+.rf-x:hover{background:var(--soft);color:var(--primary)}
+.rf-hint{font-size:14px;color:var(--ink3);line-height:1.55}
+.rf-gh{font-size:13.5px;color:var(--ink3);font-weight:600;margin:10px 0 6px}
+.rf-group:first-child .rf-gh{margin-top:0}
+.rf-opt{
+  width:100%;display:flex;flex-direction:column;gap:2px;text-align:left;
+  padding:10px 12px;margin-bottom:6px;
+  border:1.5px solid var(--line-soft);border-radius:10px;
+  background:var(--surface);cursor:pointer;font-family:inherit;
+  transition:border-color .15s,background .15s;
+}
+.rf-opt b{font-size:15px;color:var(--ink);font-weight:600}
+.rf-opt span{font-size:13.5px;color:var(--ink3);line-height:1.45}
+.rf-opt:hover:not(:disabled){border-color:var(--primary);background:var(--soft)}
+.rf-opt:disabled{opacity:.55;cursor:not-allowed}
+.rf-prog{margin-top:10px}
+.rf-track{
+  height:8px;border-radius:999px;overflow:hidden;
+  background:var(--soft);border:1px solid var(--line-soft);
+}
+.rf-track i{display:block;height:100%;width:0;background:var(--primary);transition:width .3s ease}
+.rf-cur{font-size:14px;color:var(--ink2);margin-top:6px}
+.rf-steps{margin-top:8px;max-height:180px;overflow-y:auto}
+.rf-st{
+  display:flex;justify-content:space-between;gap:10px;
+  font-size:13.5px;color:var(--ink2);
+  padding:3px 0;border-top:1px solid var(--line-soft);
+}
+.rf-st:first-child{border-top:0}
+.rf-st .ok{color:var(--success)}
+.rf-st .fail{color:var(--bad)}
+.rf-st .skipped{color:var(--ink3)}
+.rf-err{font-size:14px;color:var(--warn);line-height:1.55}
+
+/* ── 主体 ── */
+main{flex:1;display:flex;flex-direction:column;width:100%;padding:36px 24px 20px}
+
+/* 内容整体收进一个框 */
+.sheet{
+  flex:1;width:100%;max-width:1072px;margin:0 auto;
+  background:var(--surface);
+  border:2px solid var(--line-soft);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+
+.hero{
+  flex:1;
+  padding:44px;
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  gap:48px;align-items:center;
+}
+.hero-copy{animation:rise .35s ease both}
+.demo{animation:rise .35s ease .08s both}
+
+@keyframes rise{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}
+}
+
+.eyebrow{
+  font-size:15.5px;color:var(--primary);font-weight:700;
+  letter-spacing:.06em;margin-bottom:14px;
+}
+.hero h1{
+  font-size:clamp(34px,3.9vw,48px);
+  line-height:1.28;font-weight:700;letter-spacing:0;
+}
+.hero h1 em{color:var(--primary);font-style:normal}
+.lede{
+  margin-top:18px;max-width:36em;
+  font-size:18px;line-height:1.75;color:var(--ink2);
+}
+.lede b{color:var(--ink)}
+
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:0 26px;
+  border:2px solid transparent;border-radius:12px;
+  font-size:16.5px;font-weight:700;text-decoration:none;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.btn.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.btn.primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+.btn.ghost{background:var(--surface);color:var(--primary);border-color:var(--primary)}
+.btn.ghost:hover{background:var(--soft)}
+
+.facts{display:flex;flex-wrap:wrap;list-style:none;margin-top:40px}
+.facts li{padding:0 28px}
+.facts li:first-child{padding-left:0}
+.facts li+li{border-left:1px solid var(--line-soft)}
+.facts b{display:block;font-size:27px;line-height:1.25;color:var(--primary);font-weight:800}
+.facts span{display:block;margin-top:2px;font-size:15px;color:var(--ink2)}
+
+/* ── 示例对话卡 ── */
+.demo{
+  border:2px solid var(--line-soft);border-radius:18px;
+  background:var(--surface);box-shadow:var(--shadow-lift);
+  padding:20px;
+}
+.demo-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:16px;font-size:15px;color:var(--ink3);
+}
+.demo-hd .st{display:inline-flex;align-items:center;gap:8px}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--success);display:inline-block}
+.badge{
+  border:1.5px solid var(--line-soft);border-radius:999px;
+  padding:3px 10px;font-size:14px;color:var(--ink2);white-space:nowrap;
+}
+.bubble{
+  width:fit-content;max-width:92%;margin-left:auto;margin-bottom:14px;
+  background:var(--primary);color:var(--on-primary);
+  padding:12px 16px;border-radius:14px 14px 4px 14px;
+  font-size:16px;line-height:1.6;
+}
+.ans{border:1.5px solid var(--line-soft);border-radius:14px;padding:18px}
+.ans-kicker{font-size:14.5px;color:var(--ink3)}
+.ans-name{font-size:20px;font-weight:700;line-height:1.4;margin-top:4px}
+.ans-price{font-size:21px;font-weight:800;color:var(--price);margin-top:4px}
+.ans-note{font-size:14px;color:var(--ink3);margin-top:2px}
+.spec{margin-top:12px;display:grid;gap:6px}
+.spec div{display:flex;gap:12px;font-size:15px;line-height:1.5}
+.spec dt{flex:none;width:44px;color:var(--ink3)}
+.spec dd{color:var(--ink2)}
+.gap{
+  margin-top:14px;padding:10px 12px;border-radius:10px;
+  background:var(--warn-bg);color:var(--warn);
+  font-size:14.5px;line-height:1.55;
+}
+.demo figcaption{margin-top:14px;font-size:14px;color:var(--ink3);line-height:1.6}
+
+/* ── 推荐依据条 ── */
+.chain{
+  background:var(--soft);
+  border-top:2px solid var(--line-soft);
+  padding:18px 44px;
+}
+.chain-inner{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 24px;
+}
+.chain h2{font-size:16px;font-weight:700;color:var(--ink);white-space:nowrap}
+.steps{
+  display:flex;flex-wrap:wrap;align-items:center;list-style:none;
+  font-size:15.5px;color:var(--ink2);
+}
+.steps li{display:flex;align-items:center}
+.steps li+li::before{
+  content:"→";margin:0 12px;color:var(--ink3);font-weight:700;
+}
+
+/* ── 页脚 ── */
+.foot{padding:16px 24px 20px;text-align:center;font-size:15px;color:var(--ink3)}
+.foot p{max-width:920px;margin:0 auto}
+
+/* ── 响应式 ── */
+@media (max-width:980px){
+  main{padding:24px 16px 16px}
+  .hero{grid-template-columns:1fr;gap:32px;padding:32px 28px}
+  .demo{max-width:100%}
+  .facts{margin-top:28px}
+  .chain{padding:16px 28px}
+}
+@media (max-width:620px){
+  .top-inner{padding:0 16px}
+  .brand-text small{display:none}
+  .top-actions{gap:8px}
+  .top-btn,.theme-btn{padding:9px 10px;font-size:14px}
+  main{padding:16px 12px 12px}
+  .sheet{border-radius:16px}
+  .hero{padding:24px 18px}
+  .hero h1{font-size:32px;line-height:1.32}
+  .lede{font-size:16.5px}
+  .ctas{flex-direction:column}
+  .ctas .btn{width:100%}
+  .facts{flex-direction:column;gap:14px}
+  .facts li{padding:0}
+  .facts li+li{border-left:0}
+  .chain{padding:14px 18px}
+  .steps{font-size:15px}
+  .steps li+li::before{margin:0 8px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .hero-copy,.demo{animation:none}
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">选</span>
+      <span class="brand-text">
+        <b>选机助手</b>
+        <small>按用途选电脑</small>
+      </span>
+    </div>
+    <div class="top-actions">
+      <div class="rf-holder">
+        <button id="rfBtn" class="top-btn" type="button" aria-expanded="false" aria-controls="rfPanel">↻ 更新数据</button>
+        <div class="rf-panel" id="rfPanel" role="dialog" aria-label="刷新数据" hidden>
+          <div class="rf-hd">
+            <b>刷新数据</b>
+            <button id="rfClose" class="rf-x" type="button" aria-label="关闭刷新面板">✕</button>
+          </div>
+          <div class="rf-body">
+            <div id="rfChoices" class="rf-choices"><p class="rf-hint">正在读取可用的刷新项…</p></div>
+            <div id="rfProg" class="rf-prog" hidden>
+              <div class="rf-track"><i id="rfBar"></i></div>
+              <p id="rfCur" class="rf-cur"></p>
+            </div>
+            <div id="rfSteps" class="rf-steps"></div>
+          </div>
+        </div>
+      </div>
+      <button id="themeBtn" class="theme-btn" type="button" aria-pressed="false">深色：关</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="sheet">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Windows 笔记本 / 台式整机 / 内存固态</p>
+      <h1 id="hero-title">每一台推荐，<br>都<em>经得起追问</em>。</h1>
+      <p class="lede">
+        说清楚用途和预算，你会拿到一台具体机型、一个真实的到手价，以及它在你用途下的短板。每个数字都有出处；查不到的，如实说。
+      </p>
+      <div class="ctas">
+        <a class="btn primary" href="/">开始对话 <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="/wizard.html">向导模式：一步步选</a>
+      </div>
+      <ul class="facts" aria-label="数据库概览">
+        <li><b id="poolTotal">243</b><span>台在库机型</span></li>
+        <li><b>4 类</b><span>轻薄 · 游戏 · 台式 · 内存固态</span></li>
+        <li><b>有出处</b><span>每个数字都可核对</span></li>
+      </ul>
+    </div>
+
+    <figure class="demo" aria-labelledby="demo-title">
+      <div class="demo-hd">
+        <span class="st" id="demo-title"><i class="live-dot" aria-hidden="true"></i>示例对话</span>
+        <span class="badge">库内真实数据</span>
+      </div>
+      <p class="bubble">上班用，预算 5000 左右，要轻一点</p>
+      <div class="ans">
+        <p class="ans-kicker">按你给的条件，排第 1 的是</p>
+        <p class="ans-name">联想小新 Air14 柔光版</p>
+        <p class="ans-price">到手 ¥5100</p>
+        <p class="ans-note">页面价 ¥6000 · 含国补 ¥900</p>
+        <dl class="spec">
+          <div><dt>配置</dt><dd>Ultra 5 226V · 16G + 512G</dd></div>
+          <div><dt>重量</dt><dd>1.14 kg（实测）</dd></div>
+          <div><dt>内存</dt><dd>16G（焊死，不可加装）</dd></div>
+        </dl>
+        <p class="gap">暂无硬伤记录——没记到，不代表没有。</p>
+      </div>
+      <figcaption>示例回答，数字来自库内字段，可逐项核对。</figcaption>
+    </figure>
+  </section>
+
+  <section class="chain" aria-labelledby="chain-title">
+    <div class="chain-inner">
+      <h2 id="chain-title">推荐依据</h2>
+      <ol class="steps">
+        <li>你的用途</li>
+        <li>常用软件</li>
+        <li>系统要求</li>
+        <li>硬件门槛</li>
+        <li>具体机型</li>
+      </ol>
+    </div>
+  </section>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <p>对话只保存在本机，不上传 · 覆盖 Windows 笔记本 / 台式整机 / 内存固态 · 库内 <span id="poolTotalFoot">243</span> 台</p>
+</footer>
+
+<script>
+/* 主题切换：与对话页同一套逻辑（localStorage: wb_theme） */
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if(!btn) return;
+  var root = document.documentElement;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var saved = null;
+  try{ saved = localStorage.getItem('wb_theme'); }catch(e){}
+  if(saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+  function isDark(){
+    if(root.dataset.theme === 'dark') return true;
+    if(root.dataset.theme === 'light') return false;
+    return mq.matches;
+  }
+  function paint(){
+    var dark = isDark();
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    btn.textContent = dark ? '深色：开' : '深色：关';
+  }
+  btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try{ localStorage.setItem('wb_theme', next); }catch(e){}
+    paint();
+  });
+  if(mq.addEventListener) mq.addEventListener('change', paint);
+  paint();
+})();
+
+/* 数据刷新：与对话页共用 /api/refresh* 接口（2026-12-03） */
+(function(){
+  var btn = document.getElementById('rfBtn');
+  var panel = document.getElementById('rfPanel');
+  var close = document.getElementById('rfClose');
+  var choices = document.getElementById('rfChoices');
+  var prog = document.getElementById('rfProg');
+  var bar = document.getElementById('rfBar');
+  var cur = document.getElementById('rfCur');
+  var stepsEl = document.getElementById('rfSteps');
+  if(!btn || !panel) return;
+
+  /* 分组与命名和对话页保持一致；只渲染后端真实存在的预设 */
+  var GROUPS = [
+    {title:'笔记本', items:['laptop','prices','bench','quick']},
+    {title:'台式机', items:['desktop','parts','partsAll']},
+    {title:'全部', items:['all']}
+  ];
+  var LABELS = {
+    laptop:['全量刷新笔记本','价格 + 跑分 + 重算，约 8 分钟'],
+    prices:['只刷价格','去 ZOL 抓最新机型价格，约 2 分钟'],
+    bench:['只刷跑分','去 Notebookcheck 抓 CPU 跑分，约 2 分钟'],
+    quick:['快速重算','不联网，只重算判定与统计，约 2 秒'],
+    desktop:['全量刷新台式机','配件价格 + 尺寸，约 4.5 分钟'],
+    parts:['只刷配件价格','9 类装机配件，约 90 秒'],
+    partsAll:['价格 + 尺寸','顺带抓显卡长度 / 机箱限长，约 4.5 分钟'],
+    all:['全部刷新','笔记本 + 台式机，约 12 分钟']
+  };
+  var timer = null, jobId = null, loaded = false;
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function jget(url){
+    return fetch(url, {cache:'no-store'}).then(function(r){ return r.json() });
+  }
+
+  function openPanel(){
+    panel.hidden = false;
+    btn.setAttribute('aria-expanded','true');
+    if(!loaded) loadOptions();
+    close.focus();
+  }
+  function closePanel(){
+    panel.hidden = true;
+    btn.setAttribute('aria-expanded','false');
+  }
+  btn.addEventListener('click', function(){ panel.hidden ? openPanel() : closePanel(); });
+  close.addEventListener('click', closePanel);
+  document.addEventListener('click', function(e){
+    if(panel.hidden) return;
+    if(panel.contains(e.target) || btn.contains(e.target)) return;
+    closePanel();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !panel.hidden){ closePanel(); btn.focus(); }
+  });
+
+  function loadOptions(){
+    jget('/api/refresh/options')
+      .then(function(d){
+        if(!d.ok) throw new Error(d.err || '加载失败');
+        var have = {};
+        (d.presets || []).forEach(function(p){ have[p.id] = true; });
+        var html = '';
+        GROUPS.forEach(function(g){
+          var items = g.items.filter(function(id){ return have[id]; });
+          if(!items.length) return;
+          html += '<div class="rf-group"><div class="rf-gh">' + g.title + '</div>';
+          items.forEach(function(id){
+            var lab = LABELS[id] || [id, ''];
+            html += '<button class="rf-opt" type="button" data-preset="' + id + '">'
+                  + '<b>' + lab[0] + '</b><span>' + lab[1] + '</span></button>';
+          });
+          html += '</div>';
+        });
+        if(!html){
+          html = '<button class="rf-opt" type="button" data-preset="quick">'
+               + '<b>快速重算</b><span>不联网，只重算判定与统计</span></button>';
+        }
+        choices.innerHTML = html;
+        choices.querySelectorAll('.rf-opt').forEach(function(b){
+          b.addEventListener('click', function(){ run(b.dataset.preset); });
+        });
+        loaded = true;
+      })
+      .catch(function(e){
+        choices.innerHTML = '<p class="rf-err">读不到刷新项：' + esc(e.message)
+          + '。请从服务页面打开（http://127.0.0.1:7860/）再试。</p>';
+      });
+  }
+
+  function setBusy(on){
+    choices.querySelectorAll('.rf-opt').forEach(function(b){ b.disabled = on; });
+  }
+  function refreshCounts(){
+    jget('/api/overview').then(function(ov){
+      if(!ov || !ov.total) return;
+      var a = document.getElementById('poolTotal');
+      var b = document.getElementById('poolTotalFoot');
+      if(a) a.textContent = String(ov.total);
+      if(b) b.textContent = String(ov.total);
+    }).catch(function(){});
+  }
+
+  function run(preset){
+    setBusy(true);
+    prog.hidden = false; bar.style.width = '0%';
+    cur.textContent = '正在启动…'; stepsEl.innerHTML = '';
+    fetch('/api/refresh', {
+      method:'POST', cache:'no-store',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({preset:preset})
+    }).then(function(r){ return r.json() }).then(function(d){
+      if(!d.ok){
+        cur.textContent = '启动失败：' + (d.err || '');
+        setBusy(false);
+        return;
+      }
+      jobId = d.jobId;
+      btn.disabled = true;
+      timer = setInterval(poll, 1500);
+      poll();
+    }).catch(function(e){
+      cur.textContent = '启动失败：' + e.message;
+      setBusy(false);
+    });
+  }
+
+  function poll(){
+    if(!jobId) return;
+    jget('/api/refresh/status?job=' + encodeURIComponent(jobId))
+      .then(function(d){
+        if(!d.ok) return;
+        var j = d.job || {};
+        bar.style.width = (j.progress || 0) + '%';
+        cur.textContent = j.status === 'running'
+          ? '进行中：' + (j.current || '…') + '（' + (j.progress || 0) + '%）'
+          : (j.status === 'done' ? '完成' : '出错：' + (j.err || ''));
+        var h = '';
+        (j.order || []).forEach(function(n){
+          var v = (j.steps || {})[n] || {};
+          var st = v.status || 'pending';
+          var mark = {ok:'✓', fail:'✗', skipped:'–'}[st] || '·';
+          h += '<div class="rf-st"><span>' + mark + ' ' + esc(n) + '</span>'
+             + '<span class="' + st + '">'
+             + (st === 'ok' ? ((v.ms || 0) + 'ms') : esc(v.err || st))
+             + '</span></div>';
+        });
+        stepsEl.innerHTML = h;
+        if(j.status !== 'running'){
+          clearInterval(timer); timer = null;
+          btn.disabled = false; setBusy(false);
+          if(j.status === 'done') refreshCounts();
+        }
+      })
+      .catch(function(){});
+  }
+
+  refreshCounts();
+})();
+</script>
+
+</body>
+</html>
