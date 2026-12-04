@@ -4420,7 +4420,8 @@
    ],
    "backfilled": [
     "derivedNotes"
-   ]
+   ],
+   "linkNote": "来源 m.bjbpc.com，无购买链接"
   },
   {
    "id": "jd-hasee-zhanshen-t8-i713650hx-16g-1t-5060-20261109",
@@ -5074,7 +5075,8 @@
    ],
    "backfilled": [
     "derivedNotes"
-   ]
+   ],
+   "linkNote": "来源 m.lenovo.com.cn，无购买链接"
   },
   {
    "id": "jd-asus-tianxuan7pro-u7255hx-16g-1t-5060-20261110",
@@ -5188,7 +5190,8 @@
    ],
    "backfilled": [
     "derivedNotes"
-   ]
+   ],
+   "linkNote": "ZOL 页面无电商链接"
   },
   {
    "id": "jd-mechrevo-jiaolong16pro2026-r98945hx-16g-1t-5070-20261110",
@@ -5430,7 +5433,8 @@
    "backfilled": [
     "derivedNotes"
    ],
-   "urlIsSeriesPage": true
+   "urlIsSeriesPage": true,
+   "linkNote": "ZOL 页面无电商链接"
   },
   {
    "id": "jd-acer-shadowknight8-i714650hx-16g-1t-5060-20261110",
@@ -5786,7 +5790,8 @@
    ],
    "backfilled": [
     "derivedNotes"
-   ]
+   ],
+   "linkNote": "来源 rog.asus.com.cn，无购买链接"
   },
   {
    "id": "add-wuwei14se-2026",
@@ -8556,7 +8561,8 @@
    "backfilled": [
     "derivedNotes"
    ],
-   "url": "https://item.jd.com/10156572856608.html"
+   "url": "https://item.jd.com/10156572856608.html",
+   "linkNote": "暂无购买链接（来源为厂商官网/第三方报价站）"
   },
   {
    "id": "add-thinkbook16p-2026",
@@ -9009,7 +9015,9 @@
    "vramGB": "8GB显示流畅",
    "ramGB": "16GB极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100257598199.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2128664",
@@ -9603,7 +9611,9 @@
    "bodyWidthMm": 244.2,
    "brightness": 1000,
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100441398726.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2165921",
@@ -10868,7 +10878,9 @@
    "vramGB": "共享内存容量 略显吃力",
    "ramGB": "8GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100328710146.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2168160",
@@ -11564,7 +11576,9 @@
    "brightness": 500,
    "cooling": "双风扇设计",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100373730770.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2165374",
@@ -11772,7 +11786,9 @@
    "bodyWidthMm": 215.8,
    "brightness": 500,
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/10216721970589.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2165373",
@@ -11979,7 +11995,9 @@
    "bodyWidthMm": 215.8,
    "brightness": 500,
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/10216721970588.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2165372",
@@ -12186,7 +12204,9 @@
    "bodyWidthMm": 215.8,
    "brightness": 500,
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/10216721970587.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2137401",
@@ -12850,7 +12870,7 @@
    "vramGB": "6GB显示流畅",
    "ramGB": "16GB（8GB×2）极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 页面无电商链接"
   },
   {
    "id": "zol-2168787",
@@ -13051,7 +13071,9 @@
    "brightness": 400,
    "catBackfilled": "2026-11-29 体检补",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100359969926.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2165482",
@@ -15683,7 +15705,9 @@
    "vramGB": "2GB略显吃力",
    "ramGB": "8GB（8GB×1）",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D5nfBsSlUzS9w4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PBSYqJsfVWnfshZIJP51Pu3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOvGcLoK6qQD1eLMwQhO4s7CRIbYrqF7DLJKBOE2gJi%2F28RNUEwnznspkJmmGbPE0Qx%2F1JyT1ngyFJqtrslGTdKiAsGggsFsCWJfctYMcp1Lgh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796322086%4021075751_0d64_1a23d23ce47_da01%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+   "buyUrlKind": "taobao"
   },
   {
    "id": "zol-1289748",
@@ -15882,7 +15906,7 @@
    "brightness": 300,
    "cooling": "双风扇散热，牛角式热管",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 页面无电商链接"
   },
   {
    "id": "zol-2127545",
@@ -16981,7 +17005,9 @@
    "vramGB": "共享内存容量 略显吃力",
    "ramGB": "24GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100241441971.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2175977",
@@ -17223,7 +17249,9 @@
    "vramGB": "共享内存容量 略显吃力",
    "ramGB": "32GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100310956204.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2154434",
@@ -17846,7 +17874,9 @@
    "vramGB": "24GB显示流畅",
    "ramGB": "192GB（48GB×4）极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/10218517173978.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2167676",
@@ -18094,7 +18124,9 @@
    "vramGB": "24GB显示流畅",
    "ramGB": "64GB（32GB×2）极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/10218517173979.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-1577878",
@@ -18301,7 +18333,9 @@
    "brightness": 400,
    "cooling": "双风扇，双侧进风",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100111270523.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2161082",
@@ -19136,7 +19170,7 @@
    "vramGB": "8GB显示流畅",
    "ramGB": "32GB（16GB×2）",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 页面无电商链接"
   },
   {
    "id": "zol-1284609",
@@ -19368,7 +19402,7 @@
    "vramGB": "2GB略显吃力",
    "ramGB": "16GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 页面无电商链接"
   },
   {
    "id": "zol-2183328",
@@ -19771,7 +19805,9 @@
    "vramGB": "共享内存容量略显吃力",
    "ramGB": "32GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100327725203.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2183326",
@@ -19971,7 +20007,9 @@
    "vramGB": "共享内存容量略显吃力",
    "ramGB": "32GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100429211448.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2183325",
@@ -20171,7 +20209,9 @@
    "vramGB": "共享内存容量略显吃力",
    "ramGB": "32GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100327725187.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2183324",
@@ -20371,7 +20411,9 @@
    "vramGB": "共享内存容量略显吃力",
    "ramGB": "32GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100327725121.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2183323",
@@ -20774,7 +20816,9 @@
    "vramGB": "共享内存容量略显吃力",
    "ramGB": "32GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100429211276.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2183321",
@@ -20974,7 +21018,9 @@
    "vramGB": "共享内存容量略显吃力",
    "ramGB": "32GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100429211278.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2183320",
@@ -21377,7 +21423,9 @@
    "vramGB": "共享内存容量略显吃力",
    "ramGB": "32GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100327725169.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-1974280",
@@ -22222,7 +22270,9 @@
    "vramGB": "8GB显示流畅",
    "ramGB": "16GB极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100257717777.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-1412659",
@@ -22418,7 +22468,9 @@
    "brightness": 400,
    "cooling": "双风扇，双热管，双出风口",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D%2BvaFu6KJ%2BAlw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PBSYqJsfVWnhCTpC4BIAwe3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOgaMXs7dY%2BEH4JZIctOXG2wlG2h%2Fgivzn1%2BR3nsfC13FlVHbMy8wYQhtJ6i5EC5nEINo%2BltgSKSUsmr3Rj1kUXVkO2CrDDsnYJjhNpm4Va9ah3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796322127%4021047a8c_0d86_1a23d246d84_07b1%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+   "buyUrlKind": "taobao"
   },
   {
    "id": "zol-2122121",
@@ -23264,7 +23316,9 @@
    "vramGB": "共享内存容量略显吃力",
    "ramGB": "8GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DT5vrqtHQmUBw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PBSYqJsfVWnRrnwkh9lDLO3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOm6u37V%2Fi3ceYPgQS3GjWA1LJSrFfN96HbDhJ%2F7k%2BIIscFqEy7beId5Od1nv7KxDWgHpJgrlbtOrbxuxsOc77gsCPpmQpw%2FQ3yPEbE91wkcfGITF0g23SGVxKmPmpIKZsA%3D%3D&union_lens=lensId%3AMAPI%401796322099%402166813d_0e77_1a23d240063_1095%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+   "buyUrlKind": "taobao"
   },
   {
    "id": "zol-1396293",
@@ -23476,7 +23530,9 @@
    "cooling": "双风扇，五热管，四出风口",
    "dGPU": "支持",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DSF0uq0FMHhpw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0K%2BwQPid3K1cD1T1xKbHNhS3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOn2DlSIXTpqSBBOZMSviQ3R9Uh47OwQIQKf2Lot4KPYfBcT274U0l6t1wnFpAec9h7v8XSYPDBBVAp7HUfmUkmOeRXMFXNDIDfCDVqKFvK0Nh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796238897%40212b1445_0e3a_1a2382e7325_6928%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+   "buyUrlKind": "taobao"
   },
   {
    "id": "zol-2122626",
@@ -23667,7 +23723,9 @@
    "vramGB": "共享内存容量 略显吃力",
    "ramGB": "16GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100153760309.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-1322032",
@@ -23896,7 +23954,7 @@
    "vramGB": "4GB正常",
    "ramGB": "16GB（8GB×2）极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 页面无电商链接"
   },
   {
    "id": "zol-1313461",
@@ -24100,7 +24158,9 @@
    "vramGB": "2GB略显吃力",
    "ramGB": "8GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DXGnabF6m%2FWZw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0PBSYqJsfVWnoZ9OtHmqW%2F63X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOn7Rb13ebcmNu5RrJTcFIGe3ZueUgqWZvHw2gbaIfWfWMC5CNvjCMsfL59QO1BNJzWpipVeh5KW6pNvNjpntLqPtEqVWfTwTSwIiBkuw%2FklKU%2BQfC9Oopuaw56xOKfL1JsYOae24fhW0&union_lens=lensId%3AMAPI%401796322108%40212b2a55_0d97_1a23d2423f8_0fab%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+   "buyUrlKind": "taobao"
   },
   {
    "id": "zol-1357313",
@@ -24321,7 +24381,9 @@
    "brightness": 500,
    "cooling": "双风扇，10mm主热管，4出风口，多区进风，霜刃Pro散热系统3.0",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DJLG5zb7SS0Bw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0K%2BwQPid3K1c441YJiiF3HK3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOoGQoC%2FcCBcUyOQvCoJ353OAy9PTA1Vd5ONqgBGjWtRzjxvUpvOgsCPF2IoNOrVpZjqekMN1ird%2BM89qgIsAdDes20RT0IEbE2K8Vx%2FCn0DqQ4Da2pPkPqSL8BGN1TIZSCGFCzYOOqAQ&union_lens=lensId%3AMAPI%401796238745%40210862fb_0e46_1a2382c1f89_5300%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+   "buyUrlKind": "taobao"
   },
   {
    "id": "zol-1339320",
@@ -24557,7 +24619,9 @@
    "vramGB": "2GB略显吃力",
    "ramGB": "8GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DBGk%2FQwn8aBVw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0K%2BwQPid3K1cOLNb11jQN7q3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOvPcP88OKp%2FfXhwHHUXYfmIeUzzz63f57I0J1uAOp3E447nvCB70Ql3972dKvY16GNmKisjgjt1%2FbIAV2LyuO0D7Amw24wduqC10Wfdb%2Bkw%2FwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796238702%40212ca319_0f7d_1a2382b76ac_3d96%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+   "buyUrlKind": "taobao"
   },
   {
    "id": "zol-1982652",
@@ -24754,7 +24818,7 @@
    "gpuModel": "Xe Graphics eligible",
    "ramGB": "32GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 页面无电商链接"
   },
   {
    "id": "zol-2128701",
@@ -24986,7 +25050,7 @@
    "vramGB": "8GB显示流畅",
    "ramGB": "32GB（16GB×2）极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 页面无电商链接"
   },
   {
    "id": "zol-2127514",
@@ -25223,7 +25287,9 @@
    "vramGB": "8GB显示流畅",
    "ramGB": "32GB（16GB×2）极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/10153883712741.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2165377",
@@ -25433,7 +25499,9 @@
    "brightness": 500,
    "cooling": "双风扇散热系统",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/10216720024225.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-1371997",
@@ -25650,7 +25718,7 @@
    "brightness": 300,
    "cooling": "双风扇，3热管（8mm），4出风口，多区进风，霜刃散热系统3.0",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 页面无电商链接"
   },
   {
    "id": "zol-2103849",
@@ -28843,7 +28911,9 @@
    "brightness": 400,
    "cooling": "双风扇，双热管，双出风口",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DQulvz2%2F46rVw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0K%2BwQPid3K1cOqvukwxSYK23X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOs%2FYv5z4pG3kfG6dkY%2FfhQQVUQaIeyJuy3JhFKSfEhwKDaHN2GXPbtMrpNjm2N%2BaSSq9Hm72kFzkCrZAF3xgOO7i3n%2FIszvGFpDqHV6KybJYhm7pd6YFL1qf389GtiWo0aJn5AyUbPoV&union_lens=lensId%3AMAPI%401796238834%400bb408d8_0dd6_1a2382d7bd9_1353%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+   "buyUrlKind": "taobao"
   },
   {
    "id": "zol-2103827",
@@ -29272,7 +29342,9 @@
    "vramGB": "8GB显示流畅",
    "ramGB": "16GB极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/10079682365752.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-1990873",
@@ -29693,7 +29765,9 @@
    "bodyWidthMm": 225.0,
    "brightness": 500,
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/10212848770578.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2164168",
@@ -29908,7 +29982,9 @@
    "vramGB": "共享内存容量 略显吃力",
    "ramGB": "32GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100333399550.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-1992889",
@@ -30055,7 +30131,9 @@
    "vramGB": "共享内存容量 略显吃力",
    "ramGB": "8GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D0e0PnyBFyENw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0ACfUHb2ajUBn0VGlIPb7US3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOgUrayMj%2BXX3OhS6RpUQ6ypvbrlbhoKBow%2F3r145mjvb3wACtf%2BZNgTjDX5CoTGimoFOnsFWvi734BxcJ1K5LewAjVi80SN2glPkHwvTqKbmsOesTiny9SbGDmntuH4VtA%3D%3D&union_lens=lensId%3AMAPI%401796239337%402133e220_0e61_1a238352930_d5f9%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+   "buyUrlKind": "taobao"
   },
   {
    "id": "zol-2144203",
@@ -30741,7 +30819,9 @@
    "vramGB": "12GB显示流畅",
    "ramGB": "16GB极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100258756373.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2164768",
@@ -30976,7 +31056,9 @@
    "vramGB": "8GB显示流畅",
    "ramGB": "16GB极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100258752205.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-1473942",
@@ -31613,7 +31695,9 @@
    "vramGB": "8GB显示流畅",
    "ramGB": "16GB极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100376287400.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2165920",
@@ -31990,7 +32074,9 @@
    "bodyWidthMm": 254.8,
    "brightness": 500,
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100336003088.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2165918",
@@ -32836,7 +32922,9 @@
    "vramGB": "8GB显示流畅",
    "ramGB": "16GB（16GB×1）极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://item.jd.com/100350183250.html",
+   "buyUrlKind": "jd"
   },
   {
    "id": "zol-2142787",
@@ -34475,7 +34563,7 @@
    "vramGB": "8GB显示流畅",
    "ramGB": "16GB极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 页面无电商链接"
   },
   {
    "id": "zol-2103835",
@@ -35492,7 +35580,7 @@
    "brightness": 300,
    "cooling": "双风扇，三热管，四出风口，风扇除尘通道，升降式风谷设计（升降式风谷散热系统）",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 页面无电商链接"
   },
   {
    "id": "zol-1398668",
@@ -35707,7 +35795,9 @@
    "cooling": "双风扇（106片），四出风口",
    "dGPU": "支持",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DuKMQVZmoMwJw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0K%2BwQPid3K1cV%2FZ67c680w63X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOjmQMQV1KGKJBIp3J0xC2c%2FaNIWsuNvTLqVzSuldWKU2LRhkXiYvod78g%2F00O0%2BSLILYi4QdXq85IndFQRPyTMsNk1jaEJNc9APQSAo2w%2F0pwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796238990%40213d48b1_0e2f_1a2382fddd4_76a9%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+   "buyUrlKind": "taobao"
   },
   {
    "id": "zol-1992944",
@@ -35919,7 +36009,7 @@
    "vramGB": "共享内存容量略显吃力",
    "ramGB": "16GB",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 页面无电商链接"
   },
   {
    "id": "zol-2167298",
@@ -36544,7 +36634,9 @@
    "cooling": "双风扇，双热管",
    "dGPU": "不支持",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接",
+   "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DwKrvgZ02Xhlw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0ACfUHb2ajUBLfB6JrS6PRS3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOpfaQTQWv25bZC3CM4u7HYfU%2FGNyx1c06ztAU7PmCR3t7WrLmQGjqAMsepMHihZ1oKSVtgccX7A3OUQykjCfbmeE5QZ%2B0%2F6QDplIQzAQxbifh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796239205%402105be8d_0e1d_1a2383325ec_7919%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
+   "buyUrlKind": "taobao"
   },
   {
    "id": "zol-1249925",
@@ -36750,7 +36842,7 @@
    "vramGB": "8GB显示流畅",
    "ramGB": "32GB（16GB×2）极速运行",
    "urlSource": "zol-detail",
-   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
+   "linkNote": "ZOL 页面无电商链接"
   },
   {
    "id": "zol-2104505",

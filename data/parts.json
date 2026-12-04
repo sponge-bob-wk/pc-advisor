@@ -2140,7 +2140,9 @@
     "priceSource": "人工核对",
     "priceRaw": 928.0,
     "priceOld": 928.0,
-    "nameFixed": "按商品标题修正（原：华南金牌X99-F8DPLUSC612芯片组）"
+    "nameFixed": "按商品标题修正（原：华南金牌X99-F8DPLUSC612芯片组）",
+    "chipset": "Intel X99",
+    "chipsetSrc": "按型号推断（X99 芯片组）"
    },
    {
     "name": "华硕TUF GAMING B850M-PLUS WIFI高效供电解决",
@@ -3532,7 +3534,7 @@
     "priceRaw": 629.0
    },
    {
-    "name": "长城X6",
+    "name": "长城 X6 额定650W 金牌全模组电源",
     "price": 369.0,
     "url": "https://detail.zol.com.cn/power/index1899919.shtml",
     "buyUrl": "https://item.jd.com/100011575915.html",
@@ -3543,10 +3545,11 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 449.0,
-    "priceRaw": 449.0
+    "priceRaw": 449.0,
+    "nameFixed": "补全型号（原：长城X6）"
    },
    {
-    "name": "长城V8",
+    "name": "长城 V8 额定750W 金牌全模组电源",
     "price": 799.0,
     "url": "https://detail.zol.com.cn/power/index1899944.shtml",
     "buyUrl": "https://item.jd.com/10042033809136.html",
@@ -3557,7 +3560,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 699.0,
-    "priceRaw": 699.0
+    "priceRaw": 699.0,
+    "nameFixed": "补全型号（原：长城V8）"
    },
    {
     "name": "长城X7 黑色",
@@ -5496,7 +5500,7 @@
     "priceOld": 290.0
    },
    {
-    "name": "雅浚E3",
+    "name": "雅浚 E3 单塔风冷散热器",
     "price": 69.0,
     "url": "https://detail.zol.com.cn/cooling_product/index1476161.shtml",
     "coolType": "风冷，热管，散热片",
@@ -5506,7 +5510,8 @@
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
     "priceSource": "京东",
-    "priceRaw": 69.0
+    "priceRaw": 69.0,
+    "nameFixed": "补全型号（原：雅浚E3）"
    },
    {
     "name": "超频三北境 GT360 Display水冷散热",
