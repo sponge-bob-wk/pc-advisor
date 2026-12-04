@@ -198,13 +198,24 @@ STEPS = {
     #   混在一起会让"只刷机型价格"变成"顺带刷 459 个配件"，很慢。
     # ══════════════════════════════════════════════════════════════
     "parts": {
-        "script": "fetch_parts.py",
+        # 🔴🔴 2026-12-04：**换成完整管线 refresh_parts.py。**
+        #
+        #    原来直接跑 fetch_parts.py，而它只写 name/price/url，
+        #    **不写规格（显存/容量/瓦数/芯片组），不写购买链接**。
+        #    后果：用户一点刷新，所有数据优化全丢，
+        #    而且会把「页面没有电商链接」的劣质配件重新抓回来。
+        #
+        #    新管线四步：
+        #      ① fetch_parts.py         抓列表
+        #      ② filter_strict_buylink  只留报价区内有京东/淘宝链接的
+        #      ③ enrich_parts_zol       从详情页抓真实规格
+        #      ④ final_fix_fields       单位校验（2TB → 2048）
+        #    任一步失败都会回滚，不会把旧数据弄坏。
+        "script": "refresh_parts.py",
         "where": "tools/agent",
-        "args": ["--ssd-pages", "5", "--ssd-max", "100"],
-        "timeout": 600,
-        # 9 类配件：CPU/显卡/内存/主板/机械盘/固态/散热器/电源/机箱
-        # 固态频道要翻 5 页 + 逐个抓单品页，是最慢的一环（约 2 分钟）
-        "desc": "抓 9 类装机配件价格（实测约 87 秒）",
+        "args": [],
+        "timeout": 5400,
+        "desc": "抓配件 + 只在售有链接 + 补真实规格（约 40 分钟）",
         "produces": ["data/parts.json"],
         "depends": [],
     },
