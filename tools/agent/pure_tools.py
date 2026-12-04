@@ -230,6 +230,14 @@ def _fmt_one(o, with_review=False):
         bits.append(AP.CAT_CN[o["cat"]])
     if o.get("spec"):
         bits.append(str(o["spec"])[:60])
+    # 2026-12-04：补模型需要的硬参数 —— 之前只有 spec 摘要，
+    # 用户问「续航怎么样」时模型答「库里查不到」，实际 91% 机型有电池容量。
+    _bw = o.get("batteryWh")
+    if _bw:
+        bits.append("电池%gWh" % _bw)
+    _w = core.effective_weight(o)
+    if _w:
+        bits.append("%gkg" % _w)
     if o.get("url"):
         bits.append(o["url"])
     line = " | ".join(bits)
@@ -681,6 +689,14 @@ def t_search_models(keyword=None, budget=None, cat=None, limit=15,
               "cat": AP.CAT_CN.get(o.get("cat") or "", o.get("cat")),
               "spec": AP._short_spec(o.get("spec"), 60)}
         if with_review:
+            # 2026-12-04：补硬参数 —— 91% 机型有电池容量，但模型看不到，
+            #    用户问「续航怎么样」时只能答「查不到」。
+            _bw = o.get("batteryWh")
+            if _bw:
+                it["batteryWh"] = _bw
+            _w = core.effective_weight(o)
+            if _w:
+                it.update({"weightKg": _w})
             # 🔴 2026-12-03：实时算，不读旧缓存（见 core._fresh_notes）
             dn = core._fresh_notes(o)
             it["pro"] = [str(x.get("text")) for x in dn

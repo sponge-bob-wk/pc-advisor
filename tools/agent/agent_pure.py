@@ -1544,10 +1544,13 @@ def to_card(o):
         "name": display_name(o),
         "price": o.get("price"),
         "url": o.get("url") or "",
-            # 2026-12-04：电商购买链接（ZOL 页面提取，jd/taobao/series）
-            "buyUrl": o.get("buyUrl") or "",
-            "buyUrlKind": o.get("buyUrlKind") or "",
+        # 2026-12-04：电商购买链接（ZOL 页面提取，jd/taobao/series）
+        "buyUrl": o.get("buyUrl") or "",
+        "buyUrlKind": o.get("buyUrlKind") or "",
         "spec": _short_spec(o.get("spec"), 60),
+        # 2026-12-04：补硬参数，让模型能回答「续航怎么样」
+        "batteryWh": o.get("batteryWh"),
+        "weightKg": core.effective_weight(o),
         "cat": CAT_CN.get(o.get("cat") or "", o.get("cat") or ""),
         # 🔴 2026-12-03：走实时计算，不读旧缓存。
         #    用户实测「未查到能效备案，每次怎么都显示」——
@@ -1646,6 +1649,7 @@ def answer(user_text, known=None, asked=None, last_stage=None,
     #    seen 里存的是 url 或机型名（见出口的累积逻辑）。
     #    这里转成人能读的名字，附在提示里。
     _seen_names = []
+    _seen_params = []   # 2026-12-04：给模型看硬参数
     for _sv in (seen or [])[-12:]:
         _sv = str(_sv)
         if _sv.startswith("http"):
@@ -1659,10 +1663,26 @@ def answer(user_text, known=None, asked=None, last_stage=None,
                 pass
             if _o2:
                 _seen_names.append(_o2.get("name"))
+                # 2026-12-04：顺手收集硬参数，模型才能回答「电池多大」
+                _pp = []
+                if _o2.get("batteryWh"):
+                    _pp.append("电池%gWh" % _o2["batteryWh"])
+                _wk = core.effective_weight(_o2)
+                if _wk:
+                    _pp.append("%gkg" % _wk)
+                if _o2.get("chip"):
+                    _pp.append(str(_o2["chip"])[:16])
+                if _pp:
+                    _seen_params.append("%s(%s)"
+                                        % (str(_o2.get("name"))[:20],
+                                           ",".join(_pp)))
         else:
             _seen_names.append(_sv)
     if _seen_names:
         _ctx.append("已经给用户看过：%s" % "、".join(_seen_names[:8]))
+        # 2026-12-04：参数在 seen 转换时已收集（见 _seen_params）
+        if _seen_params:
+            _ctx.append("它们的参数：%s" % "；".join(_seen_params[:5]))
 
     # 🔴🔴 2026-12-03：**_ctx 原来是死代码 —— 拼好了但从来没发给模型。**
     #
