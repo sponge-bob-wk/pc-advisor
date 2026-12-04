@@ -1134,6 +1134,9 @@ def _pool_to_offer(m, bench):
         #    而台式机配件走 parts.json，那边 url 一直在，所以能跳。
         #    没有 url 的机型返回 None，下游渲染时跳过链接，不给空 href。
         "url": m.get("url"),
+        # 2026-12-04：电商购买链接（从 ZOL 页面提取，分 jd/taobao/series）
+        "buyUrl": m.get("buyUrl"),
+        "buyUrlKind": m.get("buyUrlKind"),
         "cat": cat,
         "spec": _spec_text(m),
         "price": price,
@@ -2320,7 +2323,12 @@ def build_recommendation(slots, data=None, exclude=None):
             #    「凡是上游加了标记、下游要用的字段，都得在这里加一行」。
             #    今天补了 pool_offers 的 url，忘了这层，所以前端一直拿不到。
             "url": o.get("url"),
-            "linkKind": ("jd" if "jd.com" in str(o.get("url") or "") else ("zol" if "zol.com.cn" in str(o.get("url") or "") else "")),
+            "buyUrl": o.get("buyUrl"),
+            "buyUrlKind": o.get("buyUrlKind"),
+            "linkKind": (
+                "jd" if "jd.com" in str(o.get("buyUrl") or o.get("url") or "")
+                else ("taobao" if "taobao" in str(o.get("buyUrl") or "")
+                else ("zol" if "zol.com.cn" in str(o.get("url") or "") else ""))),
             "spec": o.get("spec"), "perf": o.get("perf"),
             "upgrade": o.get("upgrade"), "portable": o.get("portable"),
             "tag": o.get("tag"),

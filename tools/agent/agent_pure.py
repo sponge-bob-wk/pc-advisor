@@ -1544,6 +1544,9 @@ def to_card(o):
         "name": display_name(o),
         "price": o.get("price"),
         "url": o.get("url") or "",
+            # 2026-12-04：电商购买链接（ZOL 页面提取，jd/taobao/series）
+            "buyUrl": o.get("buyUrl") or "",
+            "buyUrlKind": o.get("buyUrlKind") or "",
         "spec": _short_spec(o.get("spec"), 60),
         "cat": CAT_CN.get(o.get("cat") or "", o.get("cat") or ""),
         # 🔴 2026-12-03：走实时计算，不读旧缓存。

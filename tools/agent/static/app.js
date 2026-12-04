@@ -843,14 +843,14 @@ function cardsHTML(cards){
     // 有链接才做成可点；链接由后端保证归属正确
     // 2026-12-04：链接分两类，用户要知道点开是商品页还是参考页
     //   京东商品页能直接下单；ZOL 详情页只能看规格和参考报价
-    var _u = String(c.url || "");
+    var _u = String(c.buyUrl || c.url || "");
     var _lk = c.linkKind || (_u.indexOf("jd.com") >= 0 ? "jd"
                              : (_u.indexOf("zol.com.cn") >= 0 ? "zol" : ""));
     var _badge = _lk === "jd"
       ? '<span class="lk-badge lk-jd">京东</span>'
       : (_lk === "zol" ? '<span class="lk-badge lk-zol">参考</span>' : "");
-    var nameHtml = c.url
-      ? '<a class="mc-name" href="'+esc(c.url)+'" target="_blank" rel="noopener">'+nm+'</a>' + _badge
+    var nameHtml = _u
+      ? '<a class="mc-name" href="'+esc(_u)+'" target="_blank" rel="noopener">'+nm+'</a>' + _badge
       : '<span class="mc-name">'+nm+'</span>';
 
     var priceHtml = (c.price != null)
