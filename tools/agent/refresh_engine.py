@@ -211,7 +211,11 @@ STEPS = {
         #      ③ enrich_parts_zol       从详情页抓真实规格
         #      ④ final_fix_fields       单位校验（2TB → 2048）
         #    任一步失败都会回滚，不会把旧数据弄坏。
-        "script": "refresh_parts.py",
+        # 🔴 2026-12-04 二次修正：**必须用增量版，不能用重建版。**
+        #    实测：重建版（fetch_parts 覆盖 + 过滤）跑完
+        #    329 条 → 252 条，补充的 77 条全丢。
+        #    增量版只补新 + 更新价，不破坏已有数据。
+        "script": "refresh_parts_incremental.py",
         "where": "tools/agent",
         "args": [],
         "timeout": 5400,
