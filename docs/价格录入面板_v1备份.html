@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>价格录入面板 · 35 条</title>
+<style>
+*{box-sizing:border-box}
+body{font:14px/1.55 -apple-system,"Microsoft YaHei",sans-serif;margin:0;padding:20px;background:#f5f6f8;color:#1f2937}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:#6b7280;font-size:13px;margin-bottom:14px}
+.bar{position:sticky;top:0;z-index:10;background:#fff;padding:12px 16px;border-radius:10px;
+     box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:14px inherit;padding:9px 18px;border:0;border-radius:7px;cursor:pointer;font-weight:500}
+#gen{background:#2563eb;color:#fff}
+#gen:hover{background:#1d4ed8}
+#clr{background:#e5e7eb;color:#374151}
+#cnt{color:#059669;font-weight:600}
+table{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border-radius:10px;overflow:hidden;
+      box-shadow:0 1px 4px rgba(0,0,0,.07)}
+th{background:#eef2f7;text-align:left;padding:11px 10px;font-size:12px;font-weight:600;color:#475569;
+   border-bottom:2px solid #dde3ec;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid #f0f2f5;vertical-align:middle}
+tr:hover td{background:#fafcff}
+tr.done td{background:#f0fdf4}
+.sid{font-family:ui-monospace,monospace;color:#2563eb;font-weight:700;font-size:13px;white-space:nowrap}
+.cat{color:#6b7280;font-size:12px;white-space:nowrap}
+.nm{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.raw{color:#9ca3af}
+a{color:#2563eb;text-decoration:none;white-space:nowrap;font-weight:500}
+a:hover{text-decoration:underline}
+.inp{width:92px;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font:14px inherit;text-align:right}
+.inp:focus{outline:2px solid #93c5fd;border-color:#3b82f6}
+.tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:500}
+.tag.est{background:#fef3c7;color:#92400e}
+.tag.sus{background:#fee2e2;color:#991b1b}
+.note{color:#b45309;font-size:11.5px;max-width:230px;line-height:1.4}
+#out{width:100%;height:130px;margin-top:14px;padding:12px;border:1px solid #d1d5db;border-radius:8px;
+     font:13px/1.6 ui-monospace,monospace;display:none;background:#fafafa}
+</style></head><body>
+
+<h1>价格录入面板</h1>
+<div class="sub">共 <b>35</b> 条待核对。点「打开 ↗」看实价，把数字填进右边的框。<br>
+填完点「生成文本」，复制后发我 —— 我用序号改，不会错位。</div>
+
+<div class="bar">
+  <button id="gen">生成文本</button>
+  <button id="clr">清空</button>
+  <span id="cnt">已填 0 / 35</span>
+</div>
+
+<table>
+<thead><tr>
+  <th>序号</th><th>品类</th><th>型号</th><th>当前标价</th><th>来源</th>
+  <th>原始参考</th><th>链接</th><th>实际价格</th><th>备注</th>
+</tr></thead>
+<tbody>
+<tr data-id="#001">
+  <td class="sid">#001</td>
+  <td class="cat">CPU</td>
+  <td class="nm" title="AMD Ryzen 7 5700X">AMD Ryzen 7 5700X</td>
+  <td class="num">1500</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">1999.0</td>
+  <td><a href="https://item.jd.com/10031649164790.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">京东¥999 偏离参考0.5倍</td>
+</tr><tr data-id="#002">
+  <td class="sid">#002</td>
+  <td class="cat">CPU</td>
+  <td class="nm" title="Intel 酷睿 i9 13900K">Intel 酷睿 i9 13900K</td>
+  <td class="num">4120</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">5500.0</td>
+  <td><a href="https://item.jd.com/10066416959271.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">京东¥1688 偏离参考0.3倍</td>
+</tr><tr data-id="#003">
+  <td class="sid">#003</td>
+  <td class="cat">CPU</td>
+  <td class="nm" title="AMD Ryzen 5 5600G">AMD Ryzen 5 5600G</td>
+  <td class="num">1200</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">1599.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3D%2BgiVeDz3N2dw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JGvBOnnMN8o20vjne1rvSO3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOh%2FPer9xIiMKnDgdckkDUQWMO0EgOJ4uxhA77B60i7IWWK4woB%2FAFKXOGYGH56crJ%2BWhCz%2FYOvGZTNpbK5Po2UdPtkafgCK6VruKK3jAjWPxhm7pd6YFL1qf389GtiWo0aJn5AyUbPoV&union_lens=lensId%3AMAPI%401796242647%402133e34c_0dd5_1a23867a907_3dea%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">淘宝¥692 偏离参考0.4倍</td>
+</tr><tr data-id="#004">
+  <td class="sid">#004</td>
+  <td class="cat">CPU</td>
+  <td class="nm" title="Intel 酷睿i3 8100">Intel 酷睿i3 8100</td>
+  <td class="num">670</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">899.0</td>
+  <td><a href="https://item.jd.com/10099506812718.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">京东¥189 偏离参考0.2倍</td>
+</tr><tr data-id="#005">
+  <td class="sid">#005</td>
+  <td class="cat">CPU</td>
+  <td class="nm" title="Intel 酷睿i7 8700">Intel 酷睿i7 8700</td>
+  <td class="num">2140</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">2859.0</td>
+  <td><a href="https://item.jd.com/10097348857761.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">京东¥719 偏离参考0.3倍</td>
+</tr><tr data-id="#006">
+  <td class="sid">#006</td>
+  <td class="cat">CPU</td>
+  <td class="nm" title="Intel 酷睿i5 8400">Intel 酷睿i5 8400</td>
+  <td class="num">1270</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">1689.0</td>
+  <td><a href="https://item.jd.com/10098278509304.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">京东¥409 偏离参考0.2倍</td>
+</tr><tr data-id="#007">
+  <td class="sid">#007</td>
+  <td class="cat">CPU</td>
+  <td class="nm" title="Intel 酷睿i7 9700">Intel 酷睿i7 9700</td>
+  <td class="num">1950</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">2599.0</td>
+  <td><a href="https://item.jd.com/10099452882387.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">京东¥964 偏离参考0.4倍</td>
+</tr><tr data-id="#008">
+  <td class="sid">#008</td>
+  <td class="cat">CPU</td>
+  <td class="nm" title="Intel 酷睿i3 9100F">Intel 酷睿i3 9100F</td>
+  <td class="num">600</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">799.0</td>
+  <td><a href="https://item.jd.com/10090395528085.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">京东¥159 偏离参考0.2倍</td>
+</tr><tr data-id="#009">
+  <td class="sid">#009</td>
+  <td class="cat">内存</td>
+  <td class="nm" title="金百达银爵 8G DDR4 3600">金百达银爵 8G DDR4 3600</td>
+  <td class="num">590</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">145.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3DHt1hpvec1YFw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wV3AjRQckUmNm3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtEMtmvkFKJcrk9f%2BSi1d3flcMwA0dCiAn6ozXXstuyo1yltk%2B0Lu3vohgysoXpzJlnV8%2BrYD%2Bjpa9HT8hU%2Fn9U9HU1C68JWp3Mi7MkIVXVJh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796240070%40212cdba9_0e31_1a238405618_1b29%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">单价¥18/GB 偏离中位0.4倍</td>
+</tr><tr data-id="#010">
+  <td class="sid">#010</td>
+  <td class="cat">内存</td>
+  <td class="nm" title="金百达银爵 16GB DDR4 3600">金百达银爵 16GB DDR4 3600</td>
+  <td class="num">1100</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">269.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3DHt1hpvec1YFw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wV3AjRQckUmNm3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtEMtmvkFKJcrk9f%2BSi1d3flcMwA0dCiAn6ozXXstuyo1yltk%2B0Lu3vohgysoXpzJlnV8%2BrYD%2Bjpa9HT8hU%2Fn9U9HU1C68JWp3Mi7MkIVXVJh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796240070%40212cdba9_0e31_1a238405618_1b29%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">单价¥17/GB 偏离中位0.3倍</td>
+</tr><tr data-id="#011">
+  <td class="sid">#011</td>
+  <td class="cat">内存</td>
+  <td class="nm" title="铭瑄 瑷雪 32GB 16GB*2  DDR4 3600">铭瑄 瑷雪 32GB 16GB*2  DDR4 3600</td>
+  <td class="num">1329</td>
+  <td><span class="tag sus">京东</span></td>
+  <td class="num raw">1329.0</td>
+  <td><a href="https://item.jd.com/10231080143239.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">单价¥42/GB 偏离中位0.3倍</td>
+</tr><tr data-id="#012">
+  <td class="sid">#012</td>
+  <td class="cat">固态</td>
+  <td class="nm" title="金士顿NV2 NVMe（250GB）">金士顿NV2 NVMe（250GB）</td>
+  <td class="num">460</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">189.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3Dzb5COEGBrmBw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0IaVHTCxm8yF7WwzhSJcnrK3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOgq%2FlP1jZUiCu5Hb7gRmA0ibLLIGpaG7rHQM9%2F8Uc5znlFJcr2EAZAWwEDMtKjblohU2i90%2BeioRh8ELe6alktf%2FqdLfBl8YMGFJguW6aydRhm7pd6YFL1qf389GtiWo0aJn5AyUbPoV&union_lens=lensId%3AMAPI%401796323498%400b52218b_0e96_1a23d395a5a_1e6b%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">天猫¥1299 偏离参考6.9倍</td>
+</tr><tr data-id="#013">
+  <td class="sid">#013</td>
+  <td class="cat">固态</td>
+  <td class="nm" title="Colorful CF500 镭风（2TB）">Colorful CF500 镭风（2TB）</td>
+  <td class="num">829</td>
+  <td><span class="tag sus">京东</span></td>
+  <td class="num raw">649.0</td>
+  <td><a href="https://item.jd.com/10066591900553.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">单价¥0.40/GB 偏离中位0.4倍</td>
+</tr><tr data-id="#014">
+  <td class="sid">#014</td>
+  <td class="cat">固态</td>
+  <td class="nm" title="Acer宏碁 掠夺者 GM7 4TB">Acer宏碁 掠夺者 GM7 4TB</td>
+  <td class="num">3400</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">1399.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3D%2Fhjmha%2FO8iNw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVq8nGtf4wca023X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtaV%2FTi6UHwExl%2F2KkWSXBvi0DEZ2DC2q7S0FolKMx1zxKnaJLQGEwMAUKToCRAzKsKlgMaA0reFB1i8dXovNPZXgpN6GvdzJli3O7YSoqOrUhqz6R9jZbhnJfj8zyBwTMfawhFUJsFj&union_lens=lensId%3AMAPI%401796250849%400b0fd71d_0d6f_1a238e4cfd8_1350%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">单价¥0.34/GB 偏离中位0.3倍</td>
+</tr><tr data-id="#015">
+  <td class="sid">#015</td>
+  <td class="cat">固态</td>
+  <td class="nm" title="铠侠VE10（4TB）">铠侠VE10（4TB）</td>
+  <td class="num">1369</td>
+  <td><span class="tag sus">天猫</span></td>
+  <td class="num raw">3299.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3DZBFKkiB%2FUGBw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0PeQ4hyrUvVqWYiHaNonGrW3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOgYs5RRFgtRYm40tSYrkbaZVaxZiQvSXj7QkI4KJuW4wb51h13H4KkpF46wTOugq5KOfHi59dgoeuGmlD%2B2hWVE6NVv6UgHMp1VXOZmGSAK7hm7pd6YFL1qf389GtiWo0aJn5AyUbPoV&union_lens=lensId%3AMAPI%401796250906%400b0fd71d_0d6f_1a238e5b049_3f8e%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">单价¥0.33/GB 偏离中位0.3倍</td>
+</tr><tr data-id="#016">
+  <td class="sid">#016</td>
+  <td class="cat">固态</td>
+  <td class="nm" title="希捷酷玩520（1TB）">希捷酷玩520（1TB）</td>
+  <td class="num">499</td>
+  <td><span class="tag sus">天猫</span></td>
+  <td class="num raw">499.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3DT1zVP%2F%2B%2B5gpw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0PeQ4hyrUvVqSMYXlHgnavK3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOn2fljB49TxGfxtUeIK%2FYRAy%2B09oo%2BlC8cic4QYlwbg%2FBATGQfWAFkdjAYSIYWX05aP0lAcaLG0Fy4FxC9td5cvAuzyMbfmbXLph87w45wBIfp7YCGdRykHPZMUUR31Kpg%3D%3D&union_lens=lensId%3AMAPI%401796250877%400b51a47a_0e00_1a238e53d9a_b436%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">单价¥0.49/GB 偏离中位0.4倍</td>
+</tr><tr data-id="#017">
+  <td class="sid">#017</td>
+  <td class="cat">固态</td>
+  <td class="nm" title="佰维NV7200（4TB）">佰维NV7200（4TB）</td>
+  <td class="num">929</td>
+  <td><span class="tag sus">天猫</span></td>
+  <td class="num raw">1559.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3DZzWNd6MrfMtw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0JNFgQry3Ub2L1hQlfAznyG3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOke7QJFbQTu%2BE6Zc6ovZRZdmCMYFTPjtL5ckeSlS2BaEOq4fXp258bnp3z1Hvleuf8paxrMbaclaNNBlGOUL5oY9aBRM7rPrpViVPHXme3Gsh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796251116%402132da66_0d9e_1a238e8e4ee_1e68%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">单价¥0.23/GB 偏离中位0.2倍</td>
+</tr><tr data-id="#018">
+  <td class="sid">#018</td>
+  <td class="cat">固态</td>
+  <td class="nm" title="Lexar（雷克沙）NM710 500GB">Lexar（雷克沙）NM710 500GB</td>
+  <td class="num">269</td>
+  <td><span class="tag sus">淘宝</span></td>
+  <td class="num raw">299.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3D6KmWUOo%2FpyZw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVqBj2BsLX67aW3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOp2%2BcGudr2Z5ftqXnndfU0nLRznNRp2X4vvhx59tmITYzkbj%2FCvR%2FoD%2BogIjcCi7%2FVsgb%2BJBNSJSnNs5xz2WpweMOOuSmoIju21lW4NWNXggwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796250935%402150281d_0d9b_1a238e62102_7fb7%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">单价¥0.54/GB 偏离中位0.4倍</td>
+</tr><tr data-id="#019">
+  <td class="sid">#019</td>
+  <td class="cat">固态</td>
+  <td class="nm" title="长城GW600S（1TB）">长城GW600S（1TB）</td>
+  <td class="num">468</td>
+  <td><span class="tag sus">淘宝</span></td>
+  <td class="num raw">399.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3DG5%2BTMynvL3tw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVqrAI%2Fv%2Fq1MUW3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOhT%2BDnd%2BsPatr%2BRtEVZG73u2t8bCnCyb11j7nS9NeoWsEtnKCBvlbeU2QbYkVVCG%2Bx%2FVZvcWujJ7XiH4m2ImyAV9hfuq2mDtL2exAZfmv7L%2FZyX4%2FM8gcEzH2sIRVCbBYw%3D%3D&union_lens=lensId%3AMAPI%401796250932%40213f048b_0f7b_1a238e614b9_b26c%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">单价¥0.46/GB 偏离中位0.4倍</td>
+</tr><tr data-id="#020">
+  <td class="sid">#020</td>
+  <td class="cat">固态</td>
+  <td class="nm" title="致态TiPlus7100 2TB">致态TiPlus7100 2TB</td>
+  <td class="num">499</td>
+  <td><span class="tag sus">淘宝</span></td>
+  <td class="num raw">899.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3DzUnMQ93joqNw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVq%2F8BuP6M3awu3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOqRFS%2B36gLvqe8ot76xOX4LZ6uPdo4DdCB5vYA1G2ZereSLjDuWGzFOmvOn45MdwJdc9MiFsVf4CMHrri%2Bx6XGYTZZZOzrYJfob5EIatR4rwh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796250790%402132db66_0e34_1a238e3e9e0_d14d%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">单价¥0.24/GB 偏离中位0.2倍</td>
+</tr><tr data-id="#021">
+  <td class="sid">#021</td>
+  <td class="cat">固态</td>
+  <td class="nm" title="致态TiPlus7100 1TB">致态TiPlus7100 1TB</td>
+  <td class="num">499</td>
+  <td><span class="tag sus">淘宝</span></td>
+  <td class="num raw">499.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3D2ULAPYnPDIdw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0IaVHTCxm8yF5ZgrgZz4iQK3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOqRFS%2B36gLvqe8ot76xOX4JgP1hempHNKE8e5uOb6UteuUXxmPbKiQhECsyZOeqz0vkK4qhXd9w%2BCs9yM2fCdaBduA9%2FEncClvApKXKeKxfGCn0WEYI%2BAl6w56xOKfL1JsYOae24fhW0&union_lens=lensId%3AMAPI%401796323459%40213116c7_0e35_1a23d38c050_5c58%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">单价¥0.49/GB 偏离中位0.4倍</td>
+</tr><tr data-id="#022">
+  <td class="sid">#022</td>
+  <td class="cat">电源</td>
+  <td class="nm" title="海韵SPX750">海韵SPX750</td>
+  <td class="num">120</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">149.0</td>
+  <td><a href="https://item.jd.com/100013494019.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">SFX 750W 金牌实价通常 ¥600-900，页面参考价 ¥149 明显偏低</td>
+</tr><tr data-id="#023">
+  <td class="sid">#023</td>
+  <td class="cat">主板</td>
+  <td class="nm" title="华硕TUF B360M-PLUS GAMING S强化型">华硕TUF B360M-PLUS GAMING S强化型</td>
+  <td class="num">700</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">879.0</td>
+  <td><a href="https://item.jd.com/10089909575610.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">京东¥292 偏离参考0.3倍</td>
+</tr><tr data-id="#024">
+  <td class="sid">#024</td>
+  <td class="cat">主板</td>
+  <td class="nm" title="华硕P8B75-V全固态电容">华硕P8B75-V全固态电容</td>
+  <td class="num">620</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">779.0</td>
+  <td><a href="https://item.jd.com/10093400261989.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">京东¥118 偏离参考0.2倍</td>
+</tr><tr data-id="#025">
+  <td class="sid">#025</td>
+  <td class="cat">主板</td>
+  <td class="nm" title="华硕PRIME Z370-P双原生M.2">华硕PRIME Z370-P双原生M.2</td>
+  <td class="num">760</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">949.0</td>
+  <td><a href="https://item.jd.com/10088894779457.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">京东¥239 偏离参考0.3倍</td>
+</tr><tr data-id="#026">
+  <td class="sid">#026</td>
+  <td class="cat">主板</td>
+  <td class="nm" title="华硕ROG MAXIMUS Z790 EXTREME">华硕ROG MAXIMUS Z790 EXTREME</td>
+  <td class="num">8000</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">9999.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3DqPjuLPEHHkZw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVhfF8cP%2Fi%2F9q3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOhiV569D5RlgOCrxgt8PuTxwoxdq%2BjNU9ffZY3XlITt7NAacvq%2BAL6%2ByG%2Bs5UsNzZNMLpGPMZ%2FYoFjdhWO9xT7jXrMPHV0%2F3mgASU54Sexxti%2FARjdUyGUghhQs2DjqgEA%3D%3D&union_lens=lensId%3AMAPI%401796240242%4021364bf3_0d90_1a23842f908_4094%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note">淘宝¥2499 偏离参考0.2倍</td>
+</tr><tr data-id="#027">
+  <td class="sid">#027</td>
+  <td class="cat">主板</td>
+  <td class="nm" title="华硕ROG MAXIMUS Z890 HERO">华硕ROG MAXIMUS Z890 HERO</td>
+  <td class="num">800</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">999.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3DqSkrAuckRHZw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0PBSYqJsfVWn8dCVVHEn%2B9G3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOuZ8ORYUOdpXftqXnndfU0nx3RT9PHz9sUB9utOgei87azjTKPwnw2S4RNMoDv2iTGN6hkMvDMyP4PdrL9r02xhrnkm0Keht95BdSDSSQHhpfp7YCGdRykHPZMUUR31Kpg%3D%3D&union_lens=lensId%3AMAPI%401796322352%40212b8108_0e71_1a23d27dc8b_7f7f%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note"></td>
+</tr><tr data-id="#028">
+  <td class="sid">#028</td>
+  <td class="cat">散热</td>
+  <td class="nm" title="酷冷至尊Hyper 612 APEX双莫比乌斯风">酷冷至尊Hyper 612 APEX双莫比乌斯风</td>
+  <td class="num">290</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">364.0</td>
+  <td><a href="https://item.jd.com/100189040564.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note"></td>
+</tr><tr data-id="#029">
+  <td class="sid">#029</td>
+  <td class="cat">散热</td>
+  <td class="nm" title="超频三红海至尊版多平台CPU散热器">超频三红海至尊版多平台CPU散热器</td>
+  <td class="num">100</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">119.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3DQm%2BWlj0matZw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JehkWBjUiHvmLZdsaM3UA%2B3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOgjE6nG6b5TGMOGA%2BcQQI0Cy7xohoaLiRLEGNyoBtfYuhz5OYXPV8ma97lTNNLHJ0BXenf29X0M61WzjFhOtDrIh5aMaICTGjsU3iSbeMFn2fp7YCGdRykHPZMUUR31Kpg%3D%3D&union_lens=lensId%3AMAPI%401796252593%40213f0b36_0e0a_1a238ff6c5f_4cc0%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note"></td>
+</tr><tr data-id="#030">
+  <td class="sid">#030</td>
+  <td class="cat">散热</td>
+  <td class="nm" title="利民AQUA ELITE 240 BLACK V3双平台兼容">利民AQUA ELITE 240 BLACK V3双平台兼容</td>
+  <td class="num">210</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">259.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3DOxrtu4Z5t%2F1w4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0JehkWBjUiHvVSG%2Bc1h4z9i3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOrK6n%2BYql3b%2FibBcB0sJasVxt5AvNDWkEGqrYK6SEjeV45JfS0QD1oIj9SwRaePWEcOw0vyFo8ouDVqoisq2s%2F7Wb%2BQaAQ6cxcRIWXVHptZmOQ001NTFeHmw56xOKfL1JsYOae24fhW0&union_lens=lensId%3AMAPI%401796252630%400bbb3184_0e05_1a238fffee4_757a%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note"></td>
+</tr><tr data-id="#031">
+  <td class="sid">#031</td>
+  <td class="cat">散热</td>
+  <td class="nm" title="酷冷至尊挑战者SE ARGB 3DHP两热管散热器金属顶盖">酷冷至尊挑战者SE ARGB 3DHP两热管散热器金属顶盖</td>
+  <td class="num">80</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">99.0</td>
+  <td><a href="https://item.jd.com/10186712649253.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note"></td>
+</tr><tr data-id="#032">
+  <td class="sid">#032</td>
+  <td class="cat">散热</td>
+  <td class="nm" title="利民FROZEN WARFRAME 360 BLACK ARGB模块化可拆液">利民FROZEN WARFRAME 360 BLACK ARGB模块化可拆液</td>
+  <td class="num">370</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">459.0</td>
+  <td><a href="https://item.jd.com/100078463792.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note"></td>
+</tr><tr data-id="#033">
+  <td class="sid">#033</td>
+  <td class="cat">散热</td>
+  <td class="nm" title="瓦尔基里CQ125 ARGB BLACK6根6mm高性能热管">瓦尔基里CQ125 ARGB BLACK6根6mm高性能热管</td>
+  <td class="num">100</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">129.0</td>
+  <td><a href="https://item.jd.com/100295797218.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note"></td>
+</tr><tr data-id="#034">
+  <td class="sid">#034</td>
+  <td class="cat">散热</td>
+  <td class="nm" title="利民AQUA ELITE 240 WHITE V2 ARGB双平台兼容">利民AQUA ELITE 240 WHITE V2 ARGB双平台兼容</td>
+  <td class="num">200</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">255.0</td>
+  <td><a href="https://item.jd.com/10073150282988.html" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note"></td>
+</tr><tr data-id="#035">
+  <td class="sid">#035</td>
+  <td class="cat">散热</td>
+  <td class="nm" title="利民FROZEN WARFRAME 360 BLACK">利民FROZEN WARFRAME 360 BLACK</td>
+  <td class="num">360</td>
+  <td><span class="tag est">估算</span></td>
+  <td class="num raw">449.0</td>
+  <td><a href="https://s.click.taobao.com/t?e=m%3D2%26s%3DwsxaW26HtH5w4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0JehkWBjUiHv6gUq%2Fu52mlu3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOrK6n%2BYql3b%2FibBcB0sJasXrOpQRkdyRw%2BDj0ZAbfUePfH4oWpe3TlrBER6rKuRk3SOssIU2DeI%2F8QhMVASdXuY%2BAWgGjH60eB2WbQNXH7TYxwIZ5nwpz7ew56xOKfL1JsYOae24fhW0&union_lens=lensId%3AMAPI%401796252616%400bbb3184_0e05_1a238ffc6ca_6b5b%4001%40eyJmbG9vcklkIjo4MDMwOX0ie" target="_blank" rel="noopener">打开 ↗</a></td>
+  <td><input type="number" class="inp" placeholder="填实价" step="1"></td>
+  <td class="note"></td>
+</tr>
+</tbody></table>
+
+<textarea id="out" readonly placeholder="生成后这里显示，全选复制发我"></textarea>
+
+<script>
+const inputs = document.querySelectorAll('.inp');
+const cnt = document.getElementById('cnt');
+const out = document.getElementById('out');
+
+function refresh() {
+  let n = 0;
+  inputs.forEach(i => {
+    const tr = i.closest('tr');
+    if (i.value.trim()) { n++; tr.classList.add('done'); }
+    else { tr.classList.remove('done'); }
+  });
+  cnt.textContent = '已填 ' + n + ' / ' + inputs.length;
+}
+inputs.forEach(i => i.addEventListener('input', refresh));
+
+document.getElementById('gen').onclick = () => {
+  const lines = [];
+  inputs.forEach(i => {
+    const v = i.value.trim();
+    if (v) lines.push(i.closest('tr').dataset.id + '=' + v);
+  });
+  if (!lines.length) { alert('还没填任何价格'); return; }
+  out.style.display = 'block';
+  out.value = lines.join('\n');
+  out.select();
+  document.execCommand('copy');
+  alert('已复制 ' + lines.length + ' 条到剪贴板，直接粘贴给我即可');
+};
+
+document.getElementById('clr').onclick = () => {
+  if (!confirm('清空所有已填内容？')) return;
+  inputs.forEach(i => i.value = '');
+  out.style.display = 'none';
+  out.value = '';
+  refresh();
+};
+
+refresh();
+</script>
+</body></html>

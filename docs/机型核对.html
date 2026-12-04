@@ -1,0 +1,2871 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>机型核对 · 208 台</title>
+<style>
+*{box-sizing:border-box}
+body{font:13px/1.55 -apple-system,"Microsoft YaHei",sans-serif;margin:0;padding:16px;background:#f4f6f9;color:#1f2937}
+h1{font-size:19px;margin:0 0 4px}
+.sub{color:#64748b;font-size:12.5px;line-height:1.8;margin-bottom:10px}
+.sub b{color:#dc2626}
+.bar{position:sticky;top:0;z-index:20;background:#fff;padding:9px 13px;border-radius:9px;
+     box-shadow:0 2px 12px rgba(0,0,0,.1);margin-bottom:10px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+button{font:13px inherit;padding:7px 15px;border:0;border-radius:6px;cursor:pointer;font-weight:600}
+#gen{background:#2563eb;color:#fff} #gen:hover{background:#1d4ed8}
+#clr{background:#e8eaed;color:#374151}
+#cnt{color:#059669;font-weight:700}
+#saved{color:#9ca3af;font-size:11px}
+.filters{display:flex;gap:6px;margin-left:auto}
+.filters button{background:#eef2f7;color:#475569;font-size:12px;padding:5px 11px}
+.filters button.on{background:#2563eb;color:#fff}
+table{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border-radius:8px;overflow:hidden;
+      box-shadow:0 1px 4px rgba(0,0,0,.07)}
+th{background:#eaeff6;text-align:left;padding:9px 6px;font-size:11px;font-weight:700;color:#3d4b60;
+   border-bottom:2px solid #d6dde8;white-space:nowrap}
+td{padding:6px;border-bottom:1px solid #f0f2f5;vertical-align:middle;font-size:12.5px}
+tr:hover td{background:#fafcff}
+tr.done td{background:#f0fdf4}
+tr.hard td{background:#fff7f7}
+tr.hard .why{color:#b91c1c;font-weight:600}
+.sid{font-family:ui-monospace,Consolas,monospace;color:#2563eb;font-weight:700;font-size:11.5px;white-space:nowrap}
+.cat{color:#7b8794;font-size:11px;white-space:nowrap}
+.nm{max-width:195px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.spec{color:#64748b;font-size:11px;max-width:165px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{color:#7b8794;font-size:11px;white-space:nowrap;max-width:88px;overflow:hidden;text-overflow:ellipsis}
+.why{color:#b45309;font-size:11px;max-width:190px;line-height:1.4}
+.lk a{display:inline-block;padding:3px 8px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:600}
+.lk .jd{background:#e4393c;color:#fff}
+.lk .pc{background:#e8f0fe;color:#1a56db}
+.lk .none{color:#cbd5e1;font-size:11px}
+.inp{padding:4px 6px;border:1px solid #d5dce6;border-radius:4px;font:12px inherit;width:100%}
+.inp:focus{outline:2px solid #93c5fd;border-color:#3b82f6;background:#f0f9ff}
+.f-name{min-width:110px}
+.f-price{min-width:56px;text-align:right}
+.f-spec{min-width:105px}
+.f-note{min-width:86px;color:#475569}
+#out{width:100%;height:150px;margin-top:12px;padding:11px;border:1px solid #d5dce6;border-radius:7px;
+     font:12px/1.6 ui-monospace,Consolas,monospace;display:none;background:#fbfcfd}
+</style></head><body>
+
+<h1>机型核对</h1>
+<div class="sub">
+共 <b>208</b> 台（游戏本 107 · 轻薄本 95 · 其他 6）。<br>
+<span style="background:#fff7f7;padding:2px 7px;border-radius:4px;color:#b91c1c;font-weight:600">红底 7 台有疑问，已排最前</span>　其余正常，也可顺手扫一眼。<br>
+点 <span style="background:#e4393c;color:#fff;padding:1px 6px;border-radius:3px;font-size:11px;font-weight:600">京东↗</span> 打开商品页（已转移动版，桌面能开）。四列可填，留空保持原样。
+</div>
+
+<div class="bar">
+  <button id="gen">生成文本</button>
+  <button id="clr">清空</button>
+  <span id="cnt">已填 0</span>
+  <span id="saved"></span>
+  <div class="filters">
+    <button data-f="all" class="on">全部</button>
+    <button data-f="sus">只看有疑问</button>
+    <button data-f="game">游戏本</button>
+    <button data-f="thin">轻薄本</button>
+  </div>
+</div>
+
+<table>
+<thead><tr>
+  <th>序号</th><th>品类</th><th>名称</th><th>价格</th><th>规格</th><th>芯片</th>
+  <th>疑点</th><th>链接</th><th>正确名称</th><th>实价</th><th>规格</th><th>备注</th>
+</tr></thead>
+<tbody>
+<tr data-id="L001" class="hard">
+  <td class="sid">L001</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者 创世 Ultra（Ultra9290HX/92G/RTX5090/18.0"）">联想拯救者 创世 Ultra（Ultra9290HX/92G/RTX5090/18.0"）</td>
+  <td class="num">84999</td>
+  <td class="spec" title="Ultra 9 290HX · 92G + 192G · RTX5090 18 寸 3840×2400 超竞屏3D 240Hz 100% DCI-P3">Ultra 9 290HX · 92G + 192G · RTX5090 18 寸 3840×2400 超竞屏3D 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 290HX</td>
+  <td class="why">价格为同品类中位 7 倍</td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2167/2167677/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L002" class="">
+  <td class="sid">L002</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者 创世 Ultra（Ultra9290HX/64G/RTX5090/18.0"）">联想拯救者 创世 Ultra（Ultra9290HX/64G/RTX5090/18.0"）</td>
+  <td class="num">52999</td>
+  <td class="spec" title="Ultra 9 290HX · 64G + 2T · RTX5090 18 寸 3840×2400 超竞屏3D 240Hz 100% DCI-P3">Ultra 9 290HX · 64G + 2T · RTX5090 18 寸 3840×2400 超竞屏3D 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 290HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2167/2167676/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L003" class="">
+  <td class="sid">L003</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者Y9000P（Ultra9275HX/64G/RTX5090/16.0"）">联想拯救者Y9000P（Ultra9275HX/64G/RTX5090/16.0"）</td>
+  <td class="num">29999</td>
+  <td class="spec" title="Ultra 9 275HX · 64G + 2T · RTX5090 16 寸 2560×1600 OLED 240Hz 100% DCI-P3">Ultra 9 275HX · 64G + 2T · RTX5090 16 寸 2560×1600 OLED 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 275HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2125/2125908/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L004" class="">
+  <td class="sid">L004</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="ROG 枪神9 Plus 超竞版 Ultra">ROG 枪神9 Plus 超竞版 Ultra</td>
+  <td class="num">25999</td>
+  <td class="spec" title="Ultra 9 275HX · 16G + 1T · RTX5080 18 寸 2560×1600 Mini LED 240Hz 100% DCI-P3">Ultra 9 275HX · 16G + 1T · RTX5080 18 寸 2560×1600 Mini LED 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 275HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2122/2122122/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L005" class="">
+  <td class="sid">L005</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者（i914900HX/32G/RTX4090/16.0"）">联想拯救者（i914900HX/32G/RTX4090/16.0"）</td>
+  <td class="num">25399</td>
+  <td class="spec" title="i9 14900HX · 32G + 2T · RTX4090 16 寸 2560×1600 IPS 240Hz 100% sRGB">i9 14900HX · 32G + 2T · RTX4090 16 寸 2560×1600 IPS 240Hz 100% sRGB</td>
+  <td class="chip">i9 14900HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2103/2103835/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L006" class="">
+  <td class="sid">L006</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="msi微星微星泰坦16 Max">msi微星微星泰坦16 Max</td>
+  <td class="num">23999</td>
+  <td class="spec" title="Ultra 9 285HX · 32G + 1T · RTX5080 16 寸 2560×1600 IPS-Level窄边框电竞屏 240Hz 100% DCI-P3">Ultra 9 285HX · 32G + 1T · RTX5080 16 寸 2560×1600 IPS-Level窄边框电竞屏 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 285HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2164/2164161/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L007" class="">
+  <td class="sid">L007</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="ROG幻16 Air 2026（Ultra9-386H/RTX5070/32G/1T）">ROG幻16 Air 2026（Ultra9-386H/RTX5070/32G/1T）</td>
+  <td class="num">23499</td>
+  <td class="spec" title="Core Ultra 9 386H · 32G + 1T · RTX 5070 16 寸 2560×1600 OLED（ROG 星云原画屏，防反射） 240Hz 100% DCI-P3">Core Ultra 9 386H · 32G + 1T · RTX 5070 16 寸 2560×1600 OLED（ROG 星云原画屏，防反射） 240Hz 100% DCI-P3</td>
+  <td class="chip">Core Ultra 9 386H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10218319809016.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L008" class="">
+  <td class="sid">L008</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="ROG 枪神9 Plus Ultra（Ultra9275HX/16G/RTX5080/18.0"）">ROG 枪神9 Plus Ultra（Ultra9275HX/16G/RTX5080/18.0"）</td>
+  <td class="num">21999</td>
+  <td class="spec" title="Ultra 9 275HX · 16G + 1T · RTX5080 18 寸 2560×1600 IPS 240Hz 100% DCI-P3">Ultra 9 275HX · 16G + 1T · RTX5080 18 寸 2560×1600 IPS 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 275HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2122/2122134/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L009" class="">
+  <td class="sid">L009</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="拯救者 Y9000X 2026（Ultra9-290HX Plus/RTX5060/32G/1T）">拯救者 Y9000X 2026（Ultra9-290HX Plus/RTX5060/32G/1T）</td>
+  <td class="num">19489</td>
+  <td class="spec" title="Ultra 9 290HX Plus · 32G + 1T · RTX 5060 16 寸 2560×1600 OLED 240Hz 100% DCI-P3">Ultra 9 290HX Plus · 32G + 1T · RTX 5060 16 寸 2560×1600 OLED 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 290HX Plus</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10171183122033.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L010" class="">
+  <td class="sid">L010</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者Y9000P（Ultra9275HX/32G/RTX5070/16.0"）">联想拯救者Y9000P（Ultra9275HX/32G/RTX5070/16.0"）</td>
+  <td class="num">17999</td>
+  <td class="spec" title="Ultra 9 275HX · 32G + 1T · RTX5070 16 寸 2560×1600 OLED 240Hz 100% DCI-P3">Ultra 9 275HX · 32G + 1T · RTX5070 16 寸 2560×1600 OLED 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 275HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2127/2127514/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L011" class="">
+  <td class="sid">L011</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命 耀世16 Ultra">机械革命 耀世16 Ultra</td>
+  <td class="num">17499</td>
+  <td class="spec" title="Ultra 9 290HX Plus · 32G + 1T · RTX 5070 Ti 16 寸 2560×1600 IPS 240Hz 100% DCI-P3">Ultra 9 290HX Plus · 32G + 1T · RTX 5070 Ti 16 寸 2560×1600 IPS 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 290HX Plus</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/series/16/10920788_1.html" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L012" class="">
+  <td class="sid">L012</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者R9000P（Ryzen98945HX/32G/RTX5070/16.0"）">联想拯救者R9000P（Ryzen98945HX/32G/RTX5070/16.0"）</td>
+  <td class="num">17499</td>
+  <td class="spec" title="Ryzen 9 8945HX · 32G + 1T · RTX5070 16 寸 2560×1600 240Hz 100% DCI-P3">Ryzen 9 8945HX · 32G + 1T · RTX5070 16 寸 2560×1600 240Hz 100% DCI-P3</td>
+  <td class="chip">Ryzen 9 8945HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2127/2127515/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L013" class="">
+  <td class="sid">L013</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者Y9000P（Ultra9275HX/32G/RTX5070TI/16.0"）">联想拯救者Y9000P（Ultra9275HX/32G/RTX5070TI/16.0"）</td>
+  <td class="num">17249</td>
+  <td class="spec" title="Ultra 9 275HX · 32G + 1T · RTX5070TI 16 寸 2560×1600 OLED 240Hz 100% DCI-P3">Ultra 9 275HX · 32G + 1T · RTX5070TI 16 寸 2560×1600 OLED 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 275HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2127/2127545/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L014" class="">
+  <td class="sid">L014</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="拯救者 R9000P 2026 32G版（R9-8945HX/RTX5060/32G/1T）">拯救者 R9000P 2026 32G版（R9-8945HX/RTX5060/32G/1T）</td>
+  <td class="num">16999</td>
+  <td class="spec" title="R9-8945HX · 32G + 1T · RTX 5060 16 寸 2560×1600 IPS 240Hz 100% DCI-P3">R9-8945HX · 32G + 1T · RTX 5060 16 寸 2560×1600 IPS 240Hz 100% DCI-P3</td>
+  <td class="chip">R9-8945HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10156572856608.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L015" class="">
+  <td class="sid">L015</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="ROG 枪神9 Plus Ultra（Ultra9275HX/16G/RTX5070TI/18.0"）">ROG 枪神9 Plus Ultra（Ultra9275HX/16G/RTX5070TI/18.0"）</td>
+  <td class="num">16999</td>
+  <td class="spec" title="Ultra 9 275HX · 16G + 1T · RTX5070TI 18 寸 2560×1600 IPS 240Hz 100% DCI-P3">Ultra 9 275HX · 16G + 1T · RTX5070TI 18 寸 2560×1600 IPS 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 275HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2142/2142784/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L016" class="">
+  <td class="sid">L016</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者Y9000P（i9-14900HX/16G/RTX5060/16.0"）">联想拯救者Y9000P（i9-14900HX/16G/RTX5060/16.0"）</td>
+  <td class="num">16699</td>
+  <td class="spec" title="i9-14900HX · 16G + 1T · RTX5060 16 寸 2560×1600 专业超竞屏 240Hz 100% DCI-P3">i9-14900HX · 16G + 1T · RTX5060 16 寸 2560×1600 专业超竞屏 240Hz 100% DCI-P3</td>
+  <td class="chip">i9-14900HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2167/2167818/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L017" class="">
+  <td class="sid">L017</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="宏碁 掠夺者 战斧10 Neo S">宏碁 掠夺者 战斧10 Neo S</td>
+  <td class="num">16499</td>
+  <td class="spec" title="Ultra 7 356H · 32G + 1T · RTX 5070 16 寸 2560×1600 OLED 165Hz 100% DCI-P3">Ultra 7 356H · 32G + 1T · RTX 5070 16 寸 2560×1600 OLED 165Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 7 356H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100341518130.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L018" class="">
+  <td class="sid">L018</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="ThinkBook 16p 2026（U7-255HX/RTX5060/32G/1T）">ThinkBook 16p 2026（U7-255HX/RTX5060/32G/1T）</td>
+  <td class="num">15999</td>
+  <td class="spec" title="Ultra 7 255HX · 32G + 1T · RTX 5060 16 寸 2560×1600 IPS 240Hz 100% DCI-P3">Ultra 7 255HX · 32G + 1T · RTX 5060 16 寸 2560×1600 IPS 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 7 255HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10178895795408.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L019" class="">
+  <td class="sid">L019</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者（i914900HX/16G/RTX4060/16.0"）">联想拯救者（i914900HX/16G/RTX4060/16.0"）</td>
+  <td class="num">15999</td>
+  <td class="spec" title="i9 14900HX · 16G + 1T · RTX4060 16 寸 2560×1600 IPS 240Hz 100% sRGB">i9 14900HX · 16G + 1T · RTX4060 16 寸 2560×1600 IPS 240Hz 100% sRGB</td>
+  <td class="chip">i9 14900HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/1974/1974294/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L020" class="">
+  <td class="sid">L020</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="天选6 Pro 酷睿版（U9-275HX/RTX5070/16G/2T）">天选6 Pro 酷睿版（U9-275HX/RTX5070/16G/2T）</td>
+  <td class="num">15599</td>
+  <td class="spec" title="Ultra 9 275HX · 16G + 2T · RTX 5070 16 寸 2560×1600 IPS 165Hz 100% sRGB">Ultra 9 275HX · 16G + 2T · RTX 5070 16 寸 2560×1600 IPS 165Hz 100% sRGB</td>
+  <td class="chip">Ultra 9 275HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/series/16/10918738_1.html" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L021" class="">
+  <td class="sid">L021</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="拯救者 Y9000P 2026">拯救者 Y9000P 2026</td>
+  <td class="num">15499</td>
+  <td class="spec" title="Core Ultra 9 290HX Plus · 16G + 1T · RTX 5060 16 寸 2560×1600 OLED 240Hz 100% DCI-P3">Core Ultra 9 290HX Plus · 16G + 1T · RTX 5060 16 寸 2560×1600 OLED 240Hz 100% DCI-P3</td>
+  <td class="chip">Core Ultra 9 290HX Plus</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100377405028.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L022" class="">
+  <td class="sid">L022</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="ROG 枪神9 Plus 超竞版 18英寸（U9-275HX/16G/1T/RTX5070Ti 140W）">ROG 枪神9 Plus 超竞版 18英寸（U9-275HX/16G/1T/RTX5070Ti 140W）</td>
+  <td class="num">14999</td>
+  <td class="spec" title="Ultra9-275HX · 16G + 1T · RTX 5070 Ti 18 寸 2560×1600 MiniLED 240Hz 100% DCI-P3">Ultra9-275HX · 16G + 1T · RTX 5070 Ti 18 寸 2560×1600 MiniLED 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra9-275HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://rog.asus.com.cn/laptops/rog-strix/rog-strix-scar-18-2025/spec/?config=90NR0LI1-M00100" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L023" class="">
+  <td class="sid">L023</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="ROG 枪神9 Plus Ultra（Ultra9275HX/32G/RTX5060/18.0"）">ROG 枪神9 Plus Ultra（Ultra9275HX/32G/RTX5060/18.0"）</td>
+  <td class="num">14999</td>
+  <td class="spec" title="Ultra 9 275HX · 32G + 1T · RTX5060 18 寸 2560×1600 IPS 240Hz 100% DCI-P3">Ultra 9 275HX · 32G + 1T · RTX5060 18 寸 2560×1600 IPS 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 275HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2142/2142787/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L024" class="">
+  <td class="sid">L024</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="ROG 枪神9 Plus Ultra（Ultra9275HX/16G/RTX5070/18.0"）">ROG 枪神9 Plus Ultra（Ultra9275HX/16G/RTX5070/18.0"）</td>
+  <td class="num">14999</td>
+  <td class="spec" title="Ultra 9 275HX · 16G + 1T · RTX5070 18 寸 2560×1600 IPS 240Hz 100% DCI-P3">Ultra 9 275HX · 16G + 1T · RTX5070 18 寸 2560×1600 IPS 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 275HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2142/2142786/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L025" class="">
+  <td class="sid">L025</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="雷神 猎刃16">雷神 猎刃16</td>
+  <td class="num">14799</td>
+  <td class="spec" title="i7-13650HX · 32G + 1T · RTX 5070 16 寸 2560×1600 IPS 300Hz 100% sRGB">i7-13650HX · 32G + 1T · RTX 5070 16 寸 2560×1600 IPS 300Hz 100% sRGB</td>
+  <td class="chip">i7-13650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10233892839969.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L026" class="">
+  <td class="sid">L026</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者Y7000X">联想拯救者Y7000X</td>
+  <td class="num">14799</td>
+  <td class="spec" title="Ultra 7 251HX · 16G + 1T · RTX5060 15.3 寸 2560×1600 OLED 165Hz 100% DCI-P3">Ultra 7 251HX · 16G + 1T · RTX5060 15.3 寸 2560×1600 OLED 165Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 7 251HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2167/2167141/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L027" class="">
+  <td class="sid">L027</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="拯救者 R7000X 2026">拯救者 R7000X 2026</td>
+  <td class="num">14488</td>
+  <td class="spec" title="Ryzen 7 H255 · 32G + 1T · RTX 5060 15.3 寸 2560×1600 IPS 165Hz 100% DCI-P3">Ryzen 7 H255 · 32G + 1T · RTX 5060 15.3 寸 2560×1600 IPS 165Hz 100% DCI-P3</td>
+  <td class="chip">Ryzen 7 H255</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10223890977110.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L028" class="">
+  <td class="sid">L028</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="宏碁 掠夺者 战斧9 Neo S">宏碁 掠夺者 战斧9 Neo S</td>
+  <td class="num">14449</td>
+  <td class="spec" title="Ultra 9 275HX · 32G + 1T · RTX 5070 16 寸 2560×1600 OLED 240Hz 100% DCI-P3">Ultra 9 275HX · 32G + 1T · RTX 5070 16 寸 2560×1600 OLED 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 275HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/series/16/10925400_1.html" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L029" class="">
+  <td class="sid">L029</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者（i914900HX/32G/RTX4070/16.0"）">联想拯救者（i914900HX/32G/RTX4070/16.0"）</td>
+  <td class="num">14199</td>
+  <td class="spec" title="i9 14900HX · 32G + 2T · RTX4070 16 寸 2560×1600 IPS 240Hz 100% sRGB">i9 14900HX · 32G + 2T · RTX4070 16 寸 2560×1600 IPS 240Hz 100% sRGB</td>
+  <td class="chip">i9 14900HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2103/2103834/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L030" class="">
+  <td class="sid">L030</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="ROG 枪神9 Plus Ultra（Ultra9275HX/16G/RTX5060/18.0"）">ROG 枪神9 Plus Ultra（Ultra9275HX/16G/RTX5060/18.0"）</td>
+  <td class="num">13999</td>
+  <td class="spec" title="Ultra 9 275HX · 16G + 1T · RTX5060 18 寸 2560×1600 IPS 240Hz 100% DCI-P3">Ultra 9 275HX · 16G + 1T · RTX5060 18 寸 2560×1600 IPS 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 275HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2142/2142785/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L031" class="">
+  <td class="sid">L031</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="拯救者 Y7000P 2026">拯救者 Y7000P 2026</td>
+  <td class="num">13499</td>
+  <td class="spec" title="Core Ultra 7 251HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 240Hz 100% DCI-P3">Core Ultra 7 251HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 240Hz 100% DCI-P3</td>
+  <td class="chip">Core Ultra 7 251HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100319918295.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L032" class="">
+  <td class="sid">L032</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="惠普HyperX 暗影精灵 Pro（Ultra9290HX/16G/RTX5060/15.3"）">惠普HyperX 暗影精灵 Pro（Ultra9290HX/16G/RTX5060/15.3"）</td>
+  <td class="num">13498</td>
+  <td class="spec" title="Ultra9 290HX · 16G + 1T · RTX5060 15.3 寸 2560×1600 IPS 180Hz 100% sRGB">Ultra9 290HX · 16G + 1T · RTX5060 15.3 寸 2560×1600 IPS 180Hz 100% sRGB</td>
+  <td class="chip">Ultra9 290HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2164/2164771/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L033" class="">
+  <td class="sid">L033</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="惠普HyperX 暗影精灵 Pro（Ultra7255HX/16G/RTX5070/15.3"）">惠普HyperX 暗影精灵 Pro（Ultra7255HX/16G/RTX5070/15.3"）</td>
+  <td class="num">13498</td>
+  <td class="spec" title="Ultra7 255HX · 16G + 1T · RTX5070 15.3 寸 2560×1600 IPS 180Hz 100% sRGB">Ultra7 255HX · 16G + 1T · RTX5070 15.3 寸 2560×1600 IPS 180Hz 100% sRGB</td>
+  <td class="chip">Ultra7 255HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2164/2164770/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L034" class="">
+  <td class="sid">L034</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="华硕天选7 Pro 酷睿版 酷睿Ultra">华硕天选7 Pro 酷睿版 酷睿Ultra</td>
+  <td class="num">13299</td>
+  <td class="spec" title="Ultra 7 251HX · 16G + 512G · RTX5060 16 寸 2560×1600 IPS 300Hz 100% sRGB">Ultra 7 251HX · 16G + 512G · RTX5060 16 寸 2560×1600 IPS 300Hz 100% sRGB</td>
+  <td class="chip">Ultra 7 251HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2167/2167081/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L035" class="">
+  <td class="sid">L035</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="惠普HyperX 暗影精灵 Pro（Ultra7255HX/16G/RTX5060/16.0"）">惠普HyperX 暗影精灵 Pro（Ultra7255HX/16G/RTX5060/16.0"）</td>
+  <td class="num">13198</td>
+  <td class="spec" title="Ultra7 255HX · 16G + 1T · RTX5060 16 寸 2560×1600 IPS 240Hz 100% sRGB">Ultra7 255HX · 16G + 1T · RTX5060 16 寸 2560×1600 IPS 240Hz 100% sRGB</td>
+  <td class="chip">Ultra7 255HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2164/2164759/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L036" class="">
+  <td class="sid">L036</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="蛟龙16 Pro 2026 新模具（R9-8945HX/16G/1T/RTX5070/2.5K 300Hz 白）">蛟龙16 Pro 2026 新模具（R9-8945HX/16G/1T/RTX5070/2.5K 300Hz 白）</td>
+  <td class="num">12999</td>
+  <td class="spec" title="R9-8945HX · 16G + 1T · RTX 5070 16 寸 2560×1600 IPS 300Hz 100% DCI-P3">R9-8945HX · 16G + 1T · RTX 5070 16 寸 2560×1600 IPS 300Hz 100% DCI-P3</td>
+  <td class="chip">R9-8945HX</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L037" class="">
+  <td class="sid">L037</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="天选 Air 2026">天选 Air 2026</td>
+  <td class="num">12999</td>
+  <td class="spec" title="锐龙AI 7 H 350 · 32G + 1T · RTX 5060 14 寸 2560×1600 IPS 165Hz 100% DCI-P3">锐龙AI 7 H 350 · 32G + 1T · RTX 5060 14 寸 2560×1600 IPS 165Hz 100% DCI-P3</td>
+  <td class="chip">锐龙AI 7 H 350</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100428711022.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L038" class="">
+  <td class="sid">L038</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="蛟龙16 Pro 2026 旗舰版（R9-8945HX/RTX5070Ti/32G/1T）">蛟龙16 Pro 2026 旗舰版（R9-8945HX/RTX5070Ti/32G/1T）</td>
+  <td class="num">12999</td>
+  <td class="spec" title="R9-8945HX · 32G + 1T · RTX 5070 Ti 16 寸 2560×1600 IPS 300Hz 100% sRGB">R9-8945HX · 32G + 1T · RTX 5070 Ti 16 寸 2560×1600 IPS 300Hz 100% sRGB</td>
+  <td class="chip">R9-8945HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10223478565942.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L039" class="">
+  <td class="sid">L039</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想YOGA Pro">联想YOGA Pro</td>
+  <td class="num">12999</td>
+  <td class="spec" title="Ultra 7 356H · 32G + 1T · RTX5060 15.3 寸 2560×1600 165Hz 100% sRGB">Ultra 7 356H · 32G + 1T · RTX5060 15.3 寸 2560×1600 165Hz 100% sRGB</td>
+  <td class="chip">Ultra 7 356H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2161/2161087/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L040" class="">
+  <td class="sid">L040</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="天选6 2026（锐龙7 H260/RTX5050/32G/1T）">天选6 2026（锐龙7 H260/RTX5050/32G/1T）</td>
+  <td class="num">12898</td>
+  <td class="spec" title="锐龙7 H 260 · 32G + 1T · RTX5050 16 寸 1920×1200 IPS 165Hz">锐龙7 H 260 · 32G + 1T · RTX5050 16 寸 1920×1200 IPS 165Hz</td>
+  <td class="chip">锐龙7 H 260</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10176572919699.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L041" class="">
+  <td class="sid">L041</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="拯救者 R9000P 2026（R9-8945HX/16G/1T/RTX5060/240Hz）">拯救者 R9000P 2026（R9-8945HX/16G/1T/RTX5060/240Hz）</td>
+  <td class="num">12854</td>
+  <td class="spec" title="R9-8945HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 240Hz 100% DCI-P3">R9-8945HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 240Hz 100% DCI-P3</td>
+  <td class="chip">R9-8945HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://m.lenovo.com.cn/wiki/article-49882.html" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L042" class="">
+  <td class="sid">L042</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="雷神 猎刃S">雷神 猎刃S</td>
+  <td class="num">12599</td>
+  <td class="spec" title="R7-7745HX · 32G + 1T · RTX 5070 16 寸 2560×1600 IPS 240Hz 100% DCI-P3">R7-7745HX · 32G + 1T · RTX 5070 16 寸 2560×1600 IPS 240Hz 100% DCI-P3</td>
+  <td class="chip">R7-7745HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10172531993595.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L043" class="">
+  <td class="sid">L043</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="苍龙16 Pro">苍龙16 Pro</td>
+  <td class="num">12499</td>
+  <td class="spec" title="R9-9955HX · 16G + 1T · RTX 5070 16 寸 2560×1600 IPS 300Hz 100% sRGB">R9-9955HX · 16G + 1T · RTX 5070 16 寸 2560×1600 IPS 300Hz 100% sRGB</td>
+  <td class="chip">R9-9955HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10233211997612.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L044" class="">
+  <td class="sid">L044</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="惠普HyperX 暗影精灵 Pro（R99955HX/16G/RTX5060/16.0"）">惠普HyperX 暗影精灵 Pro（R99955HX/16G/RTX5060/16.0"）</td>
+  <td class="num">12498</td>
+  <td class="spec" title="R9 9955HX · 16G + 1T · RTX5060 16 寸 2560×1600 IPS 240Hz 100% sRGB">R9 9955HX · 16G + 1T · RTX5060 16 寸 2560×1600 IPS 240Hz 100% sRGB</td>
+  <td class="chip">R9 9955HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2164/2164772/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L045" class="">
+  <td class="sid">L045</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="华硕 天选7 Pro 酷睿版（U7-255HX/16G/1T/RTX5060/2.5K 300Hz）">华硕 天选7 Pro 酷睿版（U7-255HX/16G/1T/RTX5060/2.5K 300Hz）</td>
+  <td class="num">12398</td>
+  <td class="spec" title="Ultra7-255HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 300Hz 100% DCI-P3">Ultra7-255HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 300Hz 100% DCI-P3</td>
+  <td class="chip">Ultra7-255HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://nb.zol.com.cn/1238/12380108.html" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L046" class="">
+  <td class="sid">L046</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命 苍龙 18 Pro">机械革命 苍龙 18 Pro</td>
+  <td class="num">12124</td>
+  <td class="spec" title="R9-9955HX · 16G + 1TB · RTX 5070 12G · 2.5K 180Hz">R9-9955HX · 16G + 1TB · RTX 5070 12G · 2.5K 180Hz</td>
+  <td class="chip">R9-9955HX</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L047" class="">
+  <td class="sid">L047</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="宏碁 暗影骑士·擎8 2026（i7-14650HX/16G/1T/RTX5060/2.5K 180Hz）">宏碁 暗影骑士·擎8 2026（i7-14650HX/16G/1T/RTX5060/2.5K 180Hz）</td>
+  <td class="num">11999</td>
+  <td class="spec" title="i7-14650HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 180Hz">i7-14650HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 180Hz</td>
+  <td class="chip">i7-14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L048" class="">
+  <td class="sid">L048</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="惠普暗影精灵11（i714650HX/32G/RTX5070/16.0"）">惠普暗影精灵11（i714650HX/32G/RTX5070/16.0"）</td>
+  <td class="num">11999</td>
+  <td class="spec" title="i7 14650HX · 32G + 1T · RTX5070 16 寸 2560×1600 IPS 240Hz 100% sRGB">i7 14650HX · 32G + 1T · RTX5070 16 寸 2560×1600 IPS 240Hz 100% sRGB</td>
+  <td class="chip">i7 14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2165/2165479/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L049" class="">
+  <td class="sid">L049</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者Y9000P（Ultra9275HX/32G/RTX5060/16.0"）">联想拯救者Y9000P（Ultra9275HX/32G/RTX5060/16.0"）</td>
+  <td class="num">11999</td>
+  <td class="spec" title="Ultra 9 275HX · 32G + 1T · RTX5060 16 寸 2560×1600 OLED 240Hz 100% DCI-P3">Ultra 9 275HX · 32G + 1T · RTX5060 16 寸 2560×1600 OLED 240Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 275HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2128/2128701/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L050" class="">
+  <td class="sid">L050</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="惠普HyperX 暗影精灵 Pro（Ultra7255HX/16G/RTX5050/15.3"）">惠普HyperX 暗影精灵 Pro（Ultra7255HX/16G/RTX5050/15.3"）</td>
+  <td class="num">11998</td>
+  <td class="spec" title="Ultra7 255HX · 16G + 1T · RTX5050 15.3 寸 2560×1600 IPS 180Hz 100% sRGB">Ultra7 255HX · 16G + 1T · RTX5050 15.3 寸 2560×1600 IPS 180Hz 100% sRGB</td>
+  <td class="chip">Ultra7 255HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2164/2164768/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L051" class="">
+  <td class="sid">L051</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="msi微星微星神影16 魔龙姬限定款（i914900HX/16G/RTX5060/16.0"）">msi微星微星神影16 魔龙姬限定款（i914900HX/16G/RTX5060/16.0"）</td>
+  <td class="num">11979</td>
+  <td class="spec" title="i9 14900HX · 16G + 1T · RTX5060 16 寸 2560×1600 IPS-Level窄边框电竞屏 240Hz 100% DCI-P3">i9 14900HX · 16G + 1T · RTX5060 16 寸 2560×1600 IPS-Level窄边框电竞屏 240Hz 100% DCI-P3</td>
+  <td class="chip">i9 14900HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2175/2175193/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L052" class="">
+  <td class="sid">L052</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者（i914900HX/32G/RTX4060/16.0"）">联想拯救者（i914900HX/32G/RTX4060/16.0"）</td>
+  <td class="num">11899</td>
+  <td class="spec" title="i9 14900HX · 32G + 2T · RTX4060 16 寸 2560×1600 IPS 240Hz 100% sRGB">i9 14900HX · 32G + 2T · RTX4060 16 寸 2560×1600 IPS 240Hz 100% sRGB</td>
+  <td class="chip">i9 14900HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2103/2103833/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L053" class="">
+  <td class="sid">L053</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="华硕天选6 Pro 酷睿版（U5-235HX/16G/RTX5060/16.0"/¥11799）">华硕天选6 Pro 酷睿版（U5-235HX/16G/RTX5060/16.0"/¥11799）</td>
+  <td class="num">11799</td>
+  <td class="spec" title="U5-235HX · 16G + 512G · RTX5060 16 寸 2560×1600 LED 165Hz 100% sRGB">U5-235HX · 16G + 512G · RTX5060 16 寸 2560×1600 LED 165Hz 100% sRGB</td>
+  <td class="chip">U5-235HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2164/2164279/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L054" class="">
+  <td class="sid">L054</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="msi微星微星神影16 魔龙姬限定款（i714700HX/16G/RTX5060/16.0"）">msi微星微星神影16 魔龙姬限定款（i714700HX/16G/RTX5060/16.0"）</td>
+  <td class="num">11499</td>
+  <td class="spec" title="i7 14700HX · 16G + 1T · RTX5060 16 寸 2560×1600 IPS-Level窄边框电竞屏 240Hz 100% DCI-P3">i7 14700HX · 16G + 1T · RTX5060 16 寸 2560×1600 IPS-Level窄边框电竞屏 240Hz 100% DCI-P3</td>
+  <td class="chip">i7 14700HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2175/2175194/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L055" class="">
+  <td class="sid">L055</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="七彩虹 隐星P16 Pro 星风版 2026（U7-251HX/RTX5060/32G/1T）">七彩虹 隐星P16 Pro 星风版 2026（U7-251HX/RTX5060/32G/1T）</td>
+  <td class="num">11304</td>
+  <td class="spec" title="Ultra 7 251HX · 32G + 1T · RTX 5060 16 寸 2560×1600 IPS 300Hz 100% sRGB">Ultra 7 251HX · 32G + 1T · RTX 5060 16 寸 2560×1600 IPS 300Hz 100% sRGB</td>
+  <td class="chip">Ultra 7 251HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10234256592222.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L056" class="">
+  <td class="sid">L056</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="暗影精灵 11（2026，Ultra7-251HX/RTX5060）">暗影精灵 11（2026，Ultra7-251HX/RTX5060）</td>
+  <td class="num">10899</td>
+  <td class="spec" title="Ultra7-251HX · 32G + 2T · RTX 5060 16 寸 2560×1600 IPS 240Hz">Ultra7-251HX · 32G + 2T · RTX 5060 16 寸 2560×1600 IPS 240Hz</td>
+  <td class="chip">Ultra7-251HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10230684199053.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L057" class="">
+  <td class="sid">L057</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="苍龙 18 Pro">苍龙 18 Pro</td>
+  <td class="num">10899</td>
+  <td class="spec" title="R9-9955HX · 16G + 1T · RTX 5060 18 寸 2560×1600 IPS 180Hz 100% DCI-P3">R9-9955HX · 16G + 1T · RTX 5060 18 寸 2560×1600 IPS 180Hz 100% DCI-P3</td>
+  <td class="chip">R9-9955HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10208175685680.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L058" class="">
+  <td class="sid">L058</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="星影15 MAX 2026（i7-13620H/RTX5050/32G/1T）">星影15 MAX 2026（i7-13620H/RTX5050/32G/1T）</td>
+  <td class="num">10599</td>
+  <td class="spec" title="i7-13620H · 32G + 1T · RTX5050 15.6 寸 2560×1440 IPS 165Hz 100% DCI-P3">i7-13620H · 32G + 1T · RTX5050 15.6 寸 2560×1440 IPS 165Hz 100% DCI-P3</td>
+  <td class="chip">i7-13620H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10238215184189.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L059" class="">
+  <td class="sid">L059</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="惠普暗影精灵11（i714650HX/32G/RTX5060/16.0"）">惠普暗影精灵11（i714650HX/32G/RTX5060/16.0"）</td>
+  <td class="num">10498</td>
+  <td class="spec" title="i7 14650HX · 32G + 1T · RTX5060 16 寸 2560×1600 IPS 240Hz 100% sRGB">i7 14650HX · 32G + 1T · RTX5060 16 寸 2560×1600 IPS 240Hz 100% sRGB</td>
+  <td class="chip">i7 14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2165/2165480/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L060" class="">
+  <td class="sid">L060</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命 耀世 18 Pro">机械革命 耀世 18 Pro</td>
+  <td class="num">10299</td>
+  <td class="spec" title="Ultra 7 251HX · 16G + 1TB · RTX 5060 · 18 寸 180Hz">Ultra 7 251HX · 16G + 1TB · RTX 5060 · 18 寸 180Hz</td>
+  <td class="chip">Ultra 7 251HX</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L061" class="">
+  <td class="sid">L061</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="天选6 Pro 锐龙版">天选6 Pro 锐龙版</td>
+  <td class="num">10299</td>
+  <td class="spec" title="R9-8940HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 165Hz 100% DCI-P3">R9-8940HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 165Hz 100% DCI-P3</td>
+  <td class="chip">R9-8940HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/series/16/10918739_1.html" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L062" class="">
+  <td class="sid">L062</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者R7000P（98945HX/16G/RTX5070/16.0"）">联想拯救者R7000P（98945HX/16G/RTX5070/16.0"）</td>
+  <td class="num">10299</td>
+  <td class="spec" title="锐龙9 8945HX · 16G + 1T · RTX5070 16 寸 2560×1600 专业超竞屏 240Hz 100% DCI-P3">锐龙9 8945HX · 16G + 1T · RTX5070 16 寸 2560×1600 专业超竞屏 240Hz 100% DCI-P3</td>
+  <td class="chip">锐龙9 8945HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2137/2137419/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L063" class="">
+  <td class="sid">L063</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="惠普暗影精灵11（i914900HX/32G/RTX5070/16.0"）">惠普暗影精灵11（i914900HX/32G/RTX5070/16.0"）</td>
+  <td class="num">9999</td>
+  <td class="spec" title="i9 14900HX · 32G + 1T · RTX5070 16 寸 2560×1600 IPS 240Hz 100% sRGB">i9 14900HX · 32G + 1T · RTX5070 16 寸 2560×1600 IPS 240Hz 100% sRGB</td>
+  <td class="chip">i9 14900HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2128/2128664/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L064" class="">
+  <td class="sid">L064</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者（i714700HX/16G/RTX4060/16.0"）">联想拯救者（i714700HX/16G/RTX4060/16.0"）</td>
+  <td class="num">9848</td>
+  <td class="spec" title="i7 14700HX · 16G + 2T · RTX4060 16 寸 2560×1600 IPS 165Hz 100% sRGB">i7 14700HX · 16G + 2T · RTX4060 16 寸 2560×1600 IPS 165Hz 100% sRGB</td>
+  <td class="chip">i7 14700HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2103/2103847/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L065" class="">
+  <td class="sid">L065</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者（i714700HX/32G/RTX4060/16.0"）">联想拯救者（i714700HX/32G/RTX4060/16.0"）</td>
+  <td class="num">9799</td>
+  <td class="spec" title="i7 14700HX · 32G + 2T · RTX4060 16 寸 2560×1600 IPS 165Hz 100% sRGB">i7 14700HX · 32G + 2T · RTX4060 16 寸 2560×1600 IPS 165Hz 100% sRGB</td>
+  <td class="chip">i7 14700HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2103/2103849/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L066" class="">
+  <td class="sid">L066</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者（i714650HX/16G/RTX4060/16.0"）">联想拯救者（i714650HX/16G/RTX4060/16.0"）</td>
+  <td class="num">9548</td>
+  <td class="spec" title="i7 14650HX · 16G + 2T · RTX4060 16 寸 2560×1600 IPS 165Hz 100% sRGB">i7 14650HX · 16G + 2T · RTX4060 16 寸 2560×1600 IPS 165Hz 100% sRGB</td>
+  <td class="chip">i7 14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2103/2103844/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L067" class="">
+  <td class="sid">L067</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者Y7000P（i914900HX/16G/RTX5060/16.0"）">联想拯救者Y7000P（i914900HX/16G/RTX5060/16.0"）</td>
+  <td class="num">9499</td>
+  <td class="spec" title="i9 14900HX · 16G + 1T · RTX5060 16 寸 2560×1600 240Hz 100% DCI-P3">i9 14900HX · 16G + 1T · RTX5060 16 寸 2560×1600 240Hz 100% DCI-P3</td>
+  <td class="chip">i9 14900HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2128/2128706/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L068" class="">
+  <td class="sid">L068</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者（i714650HX/32G/RTX4060/16.0"）">联想拯救者（i714650HX/32G/RTX4060/16.0"）</td>
+  <td class="num">9399</td>
+  <td class="spec" title="i7 14650HX · 32G + 2T · RTX4060 16 寸 2560×1600 IPS 165Hz 100% sRGB">i7 14650HX · 32G + 2T · RTX4060 16 寸 2560×1600 IPS 165Hz 100% sRGB</td>
+  <td class="chip">i7 14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2103/2103846/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L069" class="">
+  <td class="sid">L069</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="来酷斗战者 战7000  酷睿版">来酷斗战者 战7000  酷睿版</td>
+  <td class="num">9299</td>
+  <td class="spec" title="i7-14650HX · 16G + 1T · RTX5060 16 寸 2560×1600 猎光电竞屏 180Hz 100% sRGB">i7-14650HX · 16G + 1T · RTX5060 16 寸 2560×1600 猎光电竞屏 180Hz 100% sRGB</td>
+  <td class="chip">i7-14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2137/2137401/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L070" class="">
+  <td class="sid">L070</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者R7000P（98945HX/16G/RTX5060/16.0"）">联想拯救者R7000P（98945HX/16G/RTX5060/16.0"）</td>
+  <td class="num">9299</td>
+  <td class="spec" title="锐龙9 8945HX · 16G + 1T · RTX5060 16 寸 2560×1600 专业超竞屏 240Hz 100% DCI-P3">锐龙9 8945HX · 16G + 1T · RTX5060 16 寸 2560×1600 专业超竞屏 240Hz 100% DCI-P3</td>
+  <td class="chip">锐龙9 8945HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2137/2137418/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L071" class="">
+  <td class="sid">L071</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者（i714700HX/32G/RTX4060/16.0"/¥9299）">联想拯救者（i714700HX/32G/RTX4060/16.0"/¥9299）</td>
+  <td class="num">9299</td>
+  <td class="spec" title="i7 14700HX · 32G + 1T · RTX4060 16 寸 2560×1600 IPS 165Hz 100% sRGB">i7 14700HX · 32G + 1T · RTX4060 16 寸 2560×1600 IPS 165Hz 100% sRGB</td>
+  <td class="chip">i7 14700HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2103/2103848/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L072" class="">
+  <td class="sid">L072</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命 极光 X">机械革命 极光 X</td>
+  <td class="num">9287</td>
+  <td class="spec" title="U7-251HX · 16G + 1TB · RTX 5060 · 300Hz">U7-251HX · 16G + 1TB · RTX 5060 · 300Hz</td>
+  <td class="chip">Ultra 7 251HX</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L073" class="">
+  <td class="sid">L073</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="七彩虹隐星P16 Pro">七彩虹隐星P16 Pro</td>
+  <td class="num">9188</td>
+  <td class="spec" title="i9-13900HX · 32G + 1T · RTX5070TI 16 寸 2560×1600 IPS 165Hz 100% sRGB">i9-13900HX · 32G + 1T · RTX5070TI 16 寸 2560×1600 IPS 165Hz 100% sRGB</td>
+  <td class="chip">i9-13900HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2130/2130961/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L074" class="">
+  <td class="sid">L074</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="旷世X 2026（i5-14450HX/RTX5050/32G/1T）">旷世X 2026（i5-14450HX/RTX5050/32G/1T）</td>
+  <td class="num">9099</td>
+  <td class="spec" title="i5-14450HX · 32G + 1T · RTX5050 2560×1600 240Hz 100% sRGB">i5-14450HX · 32G + 1T · RTX5050 2560×1600 240Hz 100% sRGB</td>
+  <td class="chip">i5-14450HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10235128439583.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L075" class="">
+  <td class="sid">L075</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者R7000P（98940HX/16G/RTX5060/16.0"）">联想拯救者R7000P（98940HX/16G/RTX5060/16.0"）</td>
+  <td class="num">8999</td>
+  <td class="spec" title="锐龙9 8940HX · 16G + 1T · RTX5060 16 寸 2560×1600 专业超竞屏 240Hz 100% DCI-P3">锐龙9 8940HX · 16G + 1T · RTX5060 16 寸 2560×1600 专业超竞屏 240Hz 100% DCI-P3</td>
+  <td class="chip">锐龙9 8940HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2137/2137416/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L076" class="">
+  <td class="sid">L076</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命极光X（i7-14650HX/32G/RTX4070/16.0"）">机械革命极光X（i7-14650HX/32G/RTX4070/16.0"）</td>
+  <td class="num">8999</td>
+  <td class="spec" title="i7-14650HX · 32G + 1T · RTX4070 16 寸 2560×1600 165Hz 100% sRGB">i7-14650HX · 32G + 1T · RTX4070 16 寸 2560×1600 165Hz 100% sRGB</td>
+  <td class="chip">i7-14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2106/2106503/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L077" class="">
+  <td class="sid">L077</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="华硕天选6 Pro 酷睿版（U7-255HX/16G/RTX5060/16.0"）">华硕天选6 Pro 酷睿版（U7-255HX/16G/RTX5060/16.0"）</td>
+  <td class="num">8900</td>
+  <td class="spec" title="U7-255HX · 16G + 1T · RTX5060 16 寸 2560×1600 IPS 165Hz 100% sRGB">U7-255HX · 16G + 1T · RTX5060 16 寸 2560×1600 IPS 165Hz 100% sRGB</td>
+  <td class="chip">U7-255HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2139/2139965/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L078" class="">
+  <td class="sid">L078</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="华硕天选6 Pro 酷睿版（U5-235HX/16G/RTX5060/16.0"）">华硕天选6 Pro 酷睿版（U5-235HX/16G/RTX5060/16.0"）</td>
+  <td class="num">8900</td>
+  <td class="spec" title="U5-235HX · 16G + 1T · RTX5060 16 寸 2560×1600 LED 165Hz 100% sRGB">U5-235HX · 16G + 1T · RTX5060 16 寸 2560×1600 LED 165Hz 100% sRGB</td>
+  <td class="chip">U5-235HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2164/2164280/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L079" class="">
+  <td class="sid">L079</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想来酷 斗战者 战7000">联想来酷 斗战者 战7000</td>
+  <td class="num">8888</td>
+  <td class="spec" title="R9-8945HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 165Hz 100% DCI-P3">R9-8945HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 165Hz 100% DCI-P3</td>
+  <td class="chip">R9-8945HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10235407460851.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L080" class="">
+  <td class="sid">L080</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者（i714650HX/16G/RTX4050/16.0"）">联想拯救者（i714650HX/16G/RTX4050/16.0"）</td>
+  <td class="num">8848</td>
+  <td class="spec" title="i7 14650HX · 16G + 2T · RTX4050 16 寸 2560×1600 IPS 165Hz 100% sRGB">i7 14650HX · 16G + 2T · RTX4050 16 寸 2560×1600 IPS 165Hz 100% sRGB</td>
+  <td class="chip">i7 14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2103/2103841/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L081" class="">
+  <td class="sid">L081</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者（i714650HX/32G/RTX4060/16.0"/¥8799）">联想拯救者（i714650HX/32G/RTX4060/16.0"/¥8799）</td>
+  <td class="num">8799</td>
+  <td class="spec" title="i7 14650HX · 32G + 1T · RTX4060 16 寸 2560×1600 IPS 165Hz 100% sRGB">i7 14650HX · 32G + 1T · RTX4060 16 寸 2560×1600 IPS 165Hz 100% sRGB</td>
+  <td class="chip">i7 14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2103/2103845/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L082" class="">
+  <td class="sid">L082</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="暗影精灵 Pro 15">暗影精灵 Pro 15</td>
+  <td class="num">8698</td>
+  <td class="spec" title="Ultra 7 255HX · 16G + 512G · RTX 5060 · 15.3 寸 180Hz">Ultra 7 255HX · 16G + 512G · RTX 5060 · 15.3 寸 180Hz</td>
+  <td class="chip">Ultra 7 255HX</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L083" class="">
+  <td class="sid">L083</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="惠普暗影精灵11（i714650HX/16G/RTX5050/16.0"）">惠普暗影精灵11（i714650HX/16G/RTX5050/16.0"）</td>
+  <td class="num">8698</td>
+  <td class="spec" title="i7 14650HX · 16G + 1T · RTX5050 16 寸 2560×1600 IPS 240Hz 100% sRGB">i7 14650HX · 16G + 1T · RTX5050 16 寸 2560×1600 IPS 240Hz 100% sRGB</td>
+  <td class="chip">i7 14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2165/2165482/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L084" class="">
+  <td class="sid">L084</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="惠普暗影精灵11（i714650HX/16G/16.0"）">惠普暗影精灵11（i714650HX/16G/16.0"）</td>
+  <td class="num">8698</td>
+  <td class="spec" title="i7 14650HX · 16G + 512G · 16 寸 2560×1600 IPS 240Hz 100% sRGB">i7 14650HX · 16G + 512G · 16 寸 2560×1600 IPS 240Hz 100% sRGB</td>
+  <td class="chip">i7 14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2165/2165481/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L085" class="">
+  <td class="sid">L085</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者R7000（R78745H/16G/RTX4060/15.6"）">联想拯救者R7000（R78745H/16G/RTX4060/15.6"）</td>
+  <td class="num">8698</td>
+  <td class="spec" title="R7 8745H · 16G + 1T · RTX4060 15.6 寸 1920×1080 IPS 144Hz 100% sRGB">R7 8745H · 16G + 1T · RTX4060 15.6 寸 1920×1080 IPS 144Hz 100% sRGB</td>
+  <td class="chip">R7 8745H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2103/2103826/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L086" class="">
+  <td class="sid">L086</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="微星 神影16 锐龙版 2026（R7-8840HX/16G/512G/RTX5060/2.5K 240Hz）">微星 神影16 锐龙版 2026（R7-8840HX/16G/512G/RTX5060/2.5K 240Hz）</td>
+  <td class="num">8499</td>
+  <td class="spec" title="R7-8840HX · 16G + 512G · RTX 5060 16 寸 2560×1600 IPS 240Hz 100% DCI-P3">R7-8840HX · 16G + 512G · RTX 5060 16 寸 2560×1600 IPS 240Hz 100% DCI-P3</td>
+  <td class="chip">R7-8840HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100436874764.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L087" class="">
+  <td class="sid">L087</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="神舟 战神T8（i7-13650HX/16G/1T/RTX5060/2.5K 180Hz）">神舟 战神T8（i7-13650HX/16G/1T/RTX5060/2.5K 180Hz）</td>
+  <td class="num">8499</td>
+  <td class="spec" title="i7-13650HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 180Hz">i7-13650HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 180Hz</td>
+  <td class="chip">i7-13650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10225903910189.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L088" class="">
+  <td class="sid">L088</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="七彩虹 将星 X16 Pro（i5-14450HX/16G/512G/RTX5050/2.5K 180Hz）">七彩虹 将星 X16 Pro（i5-14450HX/16G/512G/RTX5050/2.5K 180Hz）</td>
+  <td class="num">8499</td>
+  <td class="spec" title="i5-14450HX · 16G + 512G · RTX 5050 16 寸 2560×1600 IPS 180Hz">i5-14450HX · 16G + 512G · RTX 5050 16 寸 2560×1600 IPS 180Hz</td>
+  <td class="chip">i5-14450HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/series/16/10920035_1.html" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L089" class="">
+  <td class="sid">L089</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者R7000P（98940HX/16G/RTX5050/16.0"）">联想拯救者R7000P（98940HX/16G/RTX5050/16.0"）</td>
+  <td class="num">8499</td>
+  <td class="spec" title="锐龙9 8940HX · 16G + 1T · RTX5050 16 寸 2560×1600 专业超竞屏 240Hz 100% DCI-P3">锐龙9 8940HX · 16G + 1T · RTX5050 16 寸 2560×1600 专业超竞屏 240Hz 100% DCI-P3</td>
+  <td class="chip">锐龙9 8940HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2137/2137417/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L090" class="">
+  <td class="sid">L090</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者（i714650HX/32G/RTX4050/16.0"）">联想拯救者（i714650HX/32G/RTX4050/16.0"）</td>
+  <td class="num">8499</td>
+  <td class="spec" title="i7 14650HX · 32G + 2T · RTX4050 16 寸 2560×1600 IPS 165Hz 100% sRGB">i7 14650HX · 32G + 2T · RTX4050 16 寸 2560×1600 IPS 165Hz 100% sRGB</td>
+  <td class="chip">i7 14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2103/2103843/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L091" class="">
+  <td class="sid">L091</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命极光X（i7-14650HX/16G/RTX4070/16.0"）">机械革命极光X（i7-14650HX/16G/RTX4070/16.0"）</td>
+  <td class="num">8299</td>
+  <td class="spec" title="i7-14650HX · 16G + 512G · RTX4070 16 寸 2560×1600 165Hz 100% sRGB">i7-14650HX · 16G + 512G · RTX4070 16 寸 2560×1600 165Hz 100% sRGB</td>
+  <td class="chip">i7-14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2106/2106505/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L092" class="">
+  <td class="sid">L092</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="隐星 P16 Pro">隐星 P16 Pro</td>
+  <td class="num">8237</td>
+  <td class="spec" title="Ultra 7 251HX · 16G + 1TB · RTX 5060 · 2.5K 180Hz">Ultra 7 251HX · 16G + 1TB · RTX 5060 · 2.5K 180Hz</td>
+  <td class="chip">Ultra 7 251HX</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L093" class="">
+  <td class="sid">L093</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者（i714650HX/32G/RTX4050/16.0"/¥8099）">联想拯救者（i714650HX/32G/RTX4050/16.0"/¥8099）</td>
+  <td class="num">8099</td>
+  <td class="spec" title="i7 14650HX · 32G + 1T · RTX4050 16 寸 2560×1600 IPS 165Hz 100% sRGB">i7 14650HX · 32G + 1T · RTX4050 16 寸 2560×1600 IPS 165Hz 100% sRGB</td>
+  <td class="chip">i7 14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2103/2103842/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L094" class="">
+  <td class="sid">L094</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命极光X（i7-14650HX/32G/RTX4060/16.0"）">机械革命极光X（i7-14650HX/32G/RTX4060/16.0"）</td>
+  <td class="num">7899</td>
+  <td class="spec" title="i7-14650HX · 32G + 1T · RTX4060 16 寸 2560×1600 165Hz 100% sRGB">i7-14650HX · 32G + 1T · RTX4060 16 寸 2560×1600 165Hz 100% sRGB</td>
+  <td class="chip">i7-14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2106/2106502/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L095" class="">
+  <td class="sid">L095</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者（i714650HX/16G/RTX4050/16.0"/¥7499）">联想拯救者（i714650HX/16G/RTX4050/16.0"/¥7499）</td>
+  <td class="num">7499</td>
+  <td class="spec" title="i7 14650HX · 16G + 1T · RTX4050 16 寸 2560×1600 IPS 165Hz 100% sRGB">i7 14650HX · 16G + 1T · RTX4050 16 寸 2560×1600 IPS 165Hz 100% sRGB</td>
+  <td class="chip">i7 14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/1974/1974296/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L096" class="">
+  <td class="sid">L096</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="华硕天选4 锐龙版">华硕天选4 锐龙版</td>
+  <td class="num">7300</td>
+  <td class="spec" title="R7 7735H · 16G + 512G · RTX4060 15.6 寸 1920×1080 IPS 144Hz 100% sRGB">R7 7735H · 16G + 512G · RTX4060 15.6 寸 1920×1080 IPS 144Hz 100% sRGB</td>
+  <td class="chip">R7 7735H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/1465/1465620/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L097" class="">
+  <td class="sid">L097</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命极光X（i7-14650HX/16G/RTX4060/16.0"）">机械革命极光X（i7-14650HX/16G/RTX4060/16.0"）</td>
+  <td class="num">7299</td>
+  <td class="spec" title="i7-14650HX · 16G + 512G · RTX4060 16 寸 2560×1600 165Hz 100% sRGB">i7-14650HX · 16G + 512G · RTX4060 16 寸 2560×1600 165Hz 100% sRGB</td>
+  <td class="chip">i7-14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2106/2106504/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L098" class="">
+  <td class="sid">L098</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="华硕天选 7">华硕天选 7</td>
+  <td class="num">6799</td>
+  <td class="spec" title="R7 H260 · 16G + 512G · RTX 5050 · 2.5K 165Hz OLED">R7 H260 · 16G + 512G · RTX 5050 · 2.5K 165Hz OLED</td>
+  <td class="chip">R7 H260</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L099" class="">
+  <td class="sid">L099</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命蛟龙16 Pro（R77745HX/16G/RTX4060/16.0"）">机械革命蛟龙16 Pro（R77745HX/16G/RTX4060/16.0"）</td>
+  <td class="num">6698</td>
+  <td class="spec" title="R7 7745HX · 16G + 1T · RTX4060 16 寸 2560×1600 240Hz 100% sRGB">R7 7745HX · 16G + 1T · RTX4060 16 寸 2560×1600 240Hz 100% sRGB</td>
+  <td class="chip">R7 7745HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/1842/1842754/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L100" class="">
+  <td class="sid">L100</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="暗影精灵11 锐龙版（R9-8945HX/16G/1T/RTX5060/2.5K 240Hz）">暗影精灵11 锐龙版（R9-8945HX/16G/1T/RTX5060/2.5K 240Hz）</td>
+  <td class="num">6687</td>
+  <td class="spec" title="R9-8945HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 240Hz">R9-8945HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 240Hz</td>
+  <td class="chip">R9-8945HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://m.zol.com.cn/article/11304756.html" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L101" class="">
+  <td class="sid">L101</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者R7000（R78745H/16G/RTX4050/15.6"）">联想拯救者R7000（R78745H/16G/RTX4050/15.6"）</td>
+  <td class="num">6600</td>
+  <td class="spec" title="R7 8745H · 16G + 1T · RTX4050 15.6 寸 1920×1080 IPS 144Hz 100% sRGB">R7 8745H · 16G + 1T · RTX4050 15.6 寸 1920×1080 IPS 144Hz 100% sRGB</td>
+  <td class="chip">R7 8745H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2103/2103827/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L102" class="">
+  <td class="sid">L102</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="联想拯救者R7000（R77840H/16G/RTX4060/15.6"）">联想拯救者R7000（R77840H/16G/RTX4060/15.6"）</td>
+  <td class="num">6600</td>
+  <td class="spec" title="R7 7840H · 16G + 512G · RTX4060 15.6 寸 1920×1080 IPS 144Hz 100% sRGB">R7 7840H · 16G + 512G · RTX4060 15.6 寸 1920×1080 IPS 144Hz 100% sRGB</td>
+  <td class="chip">R7 7840H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/1990/1990873/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L103" class="">
+  <td class="sid">L103</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命 蛟龙 15K（R5-7640H/16G/512G）">机械革命 蛟龙 15K（R5-7640H/16G/512G）</td>
+  <td class="num">6499</td>
+  <td class="spec" title="R5-7640H · 16G + 512G · RTX 3050 15.6 寸 1920×1080 IPS 144Hz">R5-7640H · 16G + 512G · RTX 3050 15.6 寸 1920×1080 IPS 144Hz</td>
+  <td class="chip">R5-7640H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/series/16/10859755_1.html" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L104" class="">
+  <td class="sid">L104</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命蛟龙16Pro（R9-7845HX/16G/RTX5050/16.0"）">机械革命蛟龙16Pro（R9-7845HX/16G/RTX5050/16.0"）</td>
+  <td class="num">6199</td>
+  <td class="spec" title="R9-7845HX · 16G + 512G · RTX5050 16 寸 2560×1600 180Hz 100% sRGB">R9-7845HX · 16G + 512G · RTX5050 16 寸 2560×1600 180Hz 100% sRGB</td>
+  <td class="chip">R9-7845HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2137/2137389/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L105" class="">
+  <td class="sid">L105</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="极光X 潮玩版（i7-14650HX/32G/1T/RTX5060/300Hz）">极光X 潮玩版（i7-14650HX/32G/1T/RTX5060/300Hz）</td>
+  <td class="num">6159</td>
+  <td class="spec" title="i7-14650HX · 32G + 1T · RTX 5060 16 寸 2560×1600 IPS 300Hz">i7-14650HX · 32G + 1T · RTX 5060 16 寸 2560×1600 IPS 300Hz</td>
+  <td class="chip">i7-14650HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="http://m.bjbpc.com/view.php?aid=2400" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L106" class="">
+  <td class="sid">L106</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命极光X（i7-12800HX/16G/RTX4060/16.0"）">机械革命极光X（i7-12800HX/16G/RTX4060/16.0"）</td>
+  <td class="num">5788</td>
+  <td class="spec" title="i7-12800HX · 16G + 512G · RTX4060 16 寸 2560×1600 165Hz 100% sRGB">i7-12800HX · 16G + 512G · RTX4060 16 寸 2560×1600 165Hz 100% sRGB</td>
+  <td class="chip">i7-12800HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2066/2066357/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L107" class="">
+  <td class="sid">L107</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命无界15X Pro 锐龙7 H">机械革命无界15X Pro 锐龙7 H</td>
+  <td class="num">4189</td>
+  <td class="spec" title="Ryzen7 H 255 · 32G + 1T · 15.3 寸 2560×1600 120Hz 100% sRGB">Ryzen7 H 255 · 32G + 1T · 15.3 寸 2560×1600 120Hz 100% sRGB</td>
+  <td class="chip">Ryzen7 H 255</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2138/2138630/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L108" class="hard">
+  <td class="sid">L108</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想宗卫CF4720J-63f 飞腾D3000M/32G/4T/集显/2.8K屏/麒麟GF版系统+WPS+OFD+杀毒">联想宗卫CF4720J-63f 飞腾D3000M/32G/4T/集显/2.8K屏/麒麟GF版系统+WPS+OFD+杀毒</td>
+  <td class="num">38999</td>
+  <td class="spec" title="腾锐 D2000 · 32G + 4T · 14 寸 2880×1800 LED">腾锐 D2000 · 32G + 4T · 14 寸 2880×1800 LED</td>
+  <td class="chip">腾锐 D2000</td>
+  <td class="why">价格为同品类中位 6 倍</td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2183/2183328/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L109" class="hard">
+  <td class="sid">L109</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想宗卫CF4720J-63f 飞腾D3000M/32G/4T/集显/2.8K屏/麒麟GF版系统+WPS+杀毒">联想宗卫CF4720J-63f 飞腾D3000M/32G/4T/集显/2.8K屏/麒麟GF版系统+WPS+杀毒</td>
+  <td class="num">36999</td>
+  <td class="spec" title="腾锐 D2000 · 32G + 4T · 14 寸 2880×1800 LED">腾锐 D2000 · 32G + 4T · 14 寸 2880×1800 LED</td>
+  <td class="chip">腾锐 D2000</td>
+  <td class="why">价格为同品类中位 5 倍</td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2183/2183327/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L110" class="hard">
+  <td class="sid">L110</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="ThinkPad（UltraX7358H/64G/ArcB390GPU/14.0"）">ThinkPad（UltraX7358H/64G/ArcB390GPU/14.0"）</td>
+  <td class="num">34999</td>
+  <td class="spec" title="酷睿Ultra X7 358H · 64G + 2T · 14 寸 2880×1800 3A-OLED屏幕 120Hz 100% DCI-P3">酷睿Ultra X7 358H · 64G + 2T · 14 寸 2880×1800 3A-OLED屏幕 120Hz 100% DCI-P3</td>
+  <td class="chip">酷睿Ultra X7 358H</td>
+  <td class="why">价格为同品类中位 5 倍</td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2165/2165374/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L111" class="hard">
+  <td class="sid">L111</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华为MateBook Fold 非凡大师（32G）">华为MateBook Fold 非凡大师（32G）</td>
+  <td class="num">23999</td>
+  <td class="spec" title="32G + 1T · 3296×2472 双层 OLED（柔性显示屏） 100% DCI-P3">32G + 1T · 3296×2472 双层 OLED（柔性显示屏） 100% DCI-P3</td>
+  <td class="chip"></td>
+  <td class="why">缺芯片型号</td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2128/2128381/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L112" class="hard">
+  <td class="sid">L112</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="荣耀笔记本">荣耀笔记本</td>
+  <td class="num">4849</td>
+  <td class="spec" title="酷睿5 320 · 16G + 512G · 14 寸 1920×1200 LCD 60Hz">酷睿5 320 · 16G + 512G · 14 寸 1920×1200 LCD 60Hz</td>
+  <td class="chip">酷睿5 320</td>
+  <td class="why">名称过短（5 字），缺型号</td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2168/2168141/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L113" class="hard">
+  <td class="sid">L113</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新">联想小新</td>
+  <td class="num">4399</td>
+  <td class="spec" title="i5 1340P · 16G + 512G · 16 寸 1920×1200 IPS 60Hz">i5 1340P · 16G + 512G · 16 寸 1920×1200 IPS 60Hz</td>
+  <td class="chip">i5 1340P</td>
+  <td class="why">名称过短（4 字），缺型号</td>
+  <td class="lk"><a href="https://detail.zol.com.cn/1463/1463030/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L114" class="">
+  <td class="sid">L114</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想宗卫CF4720J-63f 飞腾D3000M/32G/4T/集显/2.8K屏/麒麟GF版系统+WPS">联想宗卫CF4720J-63f 飞腾D3000M/32G/4T/集显/2.8K屏/麒麟GF版系统+WPS</td>
+  <td class="num">32999</td>
+  <td class="spec" title="腾锐 D2000 · 32G + 4T · 14 寸 2880×1800 LED">腾锐 D2000 · 32G + 4T · 14 寸 2880×1800 LED</td>
+  <td class="chip">腾锐 D2000</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2183/2183326/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L115" class="">
+  <td class="sid">L115</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想宗卫CF4720J-63f 飞腾D3000M/32G/2T/集显/2.8K屏/麒麟GF版系统+WPS+OFD+杀毒">联想宗卫CF4720J-63f 飞腾D3000M/32G/2T/集显/2.8K屏/麒麟GF版系统+WPS+OFD+杀毒</td>
+  <td class="num">32999</td>
+  <td class="spec" title="腾锐 D2000 · 32G + 2T · 14 寸 2880×1800 LED">腾锐 D2000 · 32G + 2T · 14 寸 2880×1800 LED</td>
+  <td class="chip">腾锐 D2000</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2183/2183323/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L116" class="">
+  <td class="sid">L116</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想宗卫CF4720J-63f 飞腾D3000M/32G/2T/集显/2.8K屏/麒麟GF版系统+WPS+杀毒">联想宗卫CF4720J-63f 飞腾D3000M/32G/2T/集显/2.8K屏/麒麟GF版系统+WPS+杀毒</td>
+  <td class="num">29999</td>
+  <td class="spec" title="腾锐 D2000 · 32G + 2T · 14 寸 2880×1800 LED">腾锐 D2000 · 32G + 2T · 14 寸 2880×1800 LED</td>
+  <td class="chip">腾锐 D2000</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2183/2183322/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L117" class="">
+  <td class="sid">L117</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想宗卫CF4720J-63f 飞腾D3000M/32G/4T/集显/2.8K屏/银河麒麟操作系统V10GF正版">联想宗卫CF4720J-63f 飞腾D3000M/32G/4T/集显/2.8K屏/银河麒麟操作系统V10GF正版</td>
+  <td class="num">28999</td>
+  <td class="spec" title="腾锐 D2000 · 32G + 4T · 14 寸 2880×1800 LED">腾锐 D2000 · 32G + 4T · 14 寸 2880×1800 LED</td>
+  <td class="chip">腾锐 D2000</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2183/2183325/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L118" class="">
+  <td class="sid">L118</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想宗卫CF4720J-63f 飞腾D3000M/32G/2T/集显/2.8K屏/麒麟GF版系统+WPS">联想宗卫CF4720J-63f 飞腾D3000M/32G/2T/集显/2.8K屏/麒麟GF版系统+WPS</td>
+  <td class="num">26999</td>
+  <td class="spec" title="腾锐 D2000 · 32G + 2T · 14 寸 2880×1800 LED">腾锐 D2000 · 32G + 2T · 14 寸 2880×1800 LED</td>
+  <td class="chip">腾锐 D2000</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2183/2183321/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L119" class="">
+  <td class="sid">L119</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想宗卫CF4720J-63f 飞腾D3000M/32G/4T/集显/2.8K屏/银河麒麟操作系统V10试用版">联想宗卫CF4720J-63f 飞腾D3000M/32G/4T/集显/2.8K屏/银河麒麟操作系统V10试用版</td>
+  <td class="num">24999</td>
+  <td class="spec" title="腾锐 D2000 · 32G + 4T · 14 寸 2880×1800 LED">腾锐 D2000 · 32G + 4T · 14 寸 2880×1800 LED</td>
+  <td class="chip">腾锐 D2000</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2183/2183324/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L120" class="">
+  <td class="sid">L120</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华为MateBook Fold 非凡大师（KirinX90Plus/24G/18.0"）">华为MateBook Fold 非凡大师（KirinX90Plus/24G/18.0"）</td>
+  <td class="num">24999</td>
+  <td class="spec" title="Kirin X90 Plus · 24G + 512G · 18 寸 3296×2472 双层OLED（柔性显示屏）">Kirin X90 Plus · 24G + 512G · 18 寸 3296×2472 双层OLED（柔性显示屏）</td>
+  <td class="chip">Kirin X90 Plus</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2173/2173892/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L121" class="">
+  <td class="sid">L121</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想宗卫CF4720J-63f 飞腾D3000M/32G/2T/集显/2.8K屏/银河麒麟操作系统V10GF正版">联想宗卫CF4720J-63f 飞腾D3000M/32G/2T/集显/2.8K屏/银河麒麟操作系统V10GF正版</td>
+  <td class="num">22999</td>
+  <td class="spec" title="腾锐 D2000 · 32G + 2T · 14 寸 2880×1800 LED">腾锐 D2000 · 32G + 2T · 14 寸 2880×1800 LED</td>
+  <td class="chip">腾锐 D2000</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2183/2183320/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L122" class="">
+  <td class="sid">L122</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="ThinkPad（Ultra7356H/32G/14.0"）">ThinkPad（Ultra7356H/32G/14.0"）</td>
+  <td class="num">20999</td>
+  <td class="spec" title="Ultra 7 356H · 32G + 1T · 14 寸 2880×1800 3A-OLED屏幕 120Hz 100% DCI-P3">Ultra 7 356H · 32G + 1T · 14 寸 2880×1800 3A-OLED屏幕 120Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 7 356H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2165/2165373/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L123" class="">
+  <td class="sid">L123</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想宗卫CF4720J-63f 飞腾D3000M/32G/2T/集显/2.8K屏/银河麒麟操作系统V10试用版">联想宗卫CF4720J-63f 飞腾D3000M/32G/2T/集显/2.8K屏/银河麒麟操作系统V10试用版</td>
+  <td class="num">19999</td>
+  <td class="spec" title="腾锐 D2000 · 32G + 2T · 14 寸 2880×1800 LED">腾锐 D2000 · 32G + 2T · 14 寸 2880×1800 LED</td>
+  <td class="chip">腾锐 D2000</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2183/2183319/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L124" class="">
+  <td class="sid">L124</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="ThinkPad（Ultra5325/32G/14.0"）">ThinkPad（Ultra5325/32G/14.0"）</td>
+  <td class="num">18999</td>
+  <td class="spec" title="Ultra 5 325 · 32G + 1T · 14 寸 2880×1800 3A-OLED屏幕 120Hz 100% DCI-P3">Ultra 5 325 · 32G + 1T · 14 寸 2880×1800 3A-OLED屏幕 120Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 5 325</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2165/2165372/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L125" class="">
+  <td class="sid">L125</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="ROG 幻X（RyzenAIMax+395/64G/Radeon8060S/13.4"）">ROG 幻X（RyzenAIMax+395/64G/Radeon8060S/13.4"）</td>
+  <td class="num">16299</td>
+  <td class="spec" title="RyzenAI Max+ 395 · 64G + 1T · 13.4 寸 2560×1600 IPS 180Hz 100% DCI-P3">RyzenAI Max+ 395 · 64G + 1T · 13.4 寸 2560×1600 IPS 180Hz 100% DCI-P3</td>
+  <td class="chip">RyzenAI Max+ 395</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2122/2122121/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L126" class="">
+  <td class="sid">L126</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="ROG 幻X（RyzenAIMax+395/32G/Radeon8060S/13.4"）">ROG 幻X（RyzenAIMax+395/32G/Radeon8060S/13.4"）</td>
+  <td class="num">16299</td>
+  <td class="spec" title="RyzenAI Max+ 395 · 32G + 1T · 13.4 寸 2560×1600 IPS 180Hz 100% DCI-P3">RyzenAI Max+ 395 · 32G + 1T · 13.4 寸 2560×1600 IPS 180Hz 100% DCI-P3</td>
+  <td class="chip">RyzenAI Max+ 395</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2122/2122120/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L127" class="">
+  <td class="sid">L127</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="ThinkPad（UltraX7358H/32G/ArcB390GPU/14.0"）">ThinkPad（UltraX7358H/32G/ArcB390GPU/14.0"）</td>
+  <td class="num">14999</td>
+  <td class="spec" title="酷睿Ultra X7 358H · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3">酷睿Ultra X7 358H · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">酷睿Ultra X7 358H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2165/2165377/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L128" class="">
+  <td class="sid">L128</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="微软Surface Pro">微软Surface Pro</td>
+  <td class="num">14388</td>
+  <td class="spec" title="Snapdragon X2 ELite · 16G + 512G · 13 寸 OLED">Snapdragon X2 ELite · 16G + 512G · 13 寸 OLED</td>
+  <td class="chip">Snapdragon X2 ELite</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2171/2171911/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L129" class="">
+  <td class="sid">L129</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="ROG 幻X（RyzenAIMax390/32G/Radeon8050S/13.4"）">ROG 幻X（RyzenAIMax390/32G/Radeon8050S/13.4"）</td>
+  <td class="num">13999</td>
+  <td class="spec" title="RyzenAI Max 390 · 32G + 1T · 13.4 寸 2560×1600 IPS 180Hz 100% DCI-P3">RyzenAI Max 390 · 32G + 1T · 13.4 寸 2560×1600 IPS 180Hz 100% DCI-P3</td>
+  <td class="chip">RyzenAI Max 390</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2122/2122119/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L130" class="">
+  <td class="sid">L130</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="拯救者 R7000P 2026（R7000 系列自营在售款）">拯救者 R7000P 2026（R7000 系列自营在售款）</td>
+  <td class="num">12999</td>
+  <td class="spec" title="R9-8940HX · 16G + 1T · RTX5060 16 寸 2600×1600 IPS 240Hz 100% DCI-P3">R9-8940HX · 16G + 1T · RTX5060 16 寸 2600×1600 IPS 240Hz 100% DCI-P3</td>
+  <td class="chip">R9-8940HX</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100418894814.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L131" class="">
+  <td class="sid">L131</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="惠普星Book Pro（UltraX7358H/32G/ArcB390GPU/16.0"）">惠普星Book Pro（UltraX7358H/32G/ArcB390GPU/16.0"）</td>
+  <td class="num">12698</td>
+  <td class="spec" title="酷睿Ultra X7 358H · 32G + 1T · 16 寸 2560×1600 IPS 240Hz 100% sRGB">酷睿Ultra X7 358H · 32G + 1T · 16 寸 2560×1600 IPS 240Hz 100% sRGB</td>
+  <td class="chip">酷睿Ultra X7 358H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2165/2165918/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L132" class="">
+  <td class="sid">L132</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="戴尔XPS（i71360P/16G/IrisXeGraphics/13.4"）">戴尔XPS（i71360P/16G/IrisXeGraphics/13.4"）</td>
+  <td class="num">11999</td>
+  <td class="spec" title="酷睿i7 1360P · 16G + 1T · 13.4 寸 3456×2160 OLED 60Hz 100% DCI-P3">酷睿i7 1360P · 16G + 1T · 13.4 寸 3456×2160 OLED 60Hz 100% DCI-P3</td>
+  <td class="chip">酷睿i7 1360P</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/1577/1577878/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L133" class="">
+  <td class="sid">L133</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华硕灵耀14 Air">华硕灵耀14 Air</td>
+  <td class="num">11999</td>
+  <td class="spec" title="Ultra 7 356H · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3">Ultra 7 356H · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 7 356H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2164/2164168/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L134" class="">
+  <td class="sid">L134</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="ThinkPad E14 2026（Ultra 版）">ThinkPad E14 2026（Ultra 版）</td>
+  <td class="num">11499</td>
+  <td class="spec" title="Ultra5-336H · 32G + 1T · 14 寸 2900×1800 120Hz">Ultra5-336H · 32G + 1T · 14 寸 2900×1800 120Hz</td>
+  <td class="chip">Ultra5-336H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100273798057.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L135" class="">
+  <td class="sid">L135</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="小米Book Pro">小米Book Pro</td>
+  <td class="num">9999</td>
+  <td class="spec" title="英特尔 酷睿Ultra 3代 · 32G + 1T · 14.6 寸 3120×1080 OLED 120Hz 100% DCI-P3">英特尔 酷睿Ultra 3代 · 32G + 1T · 14.6 寸 3120×1080 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">英特尔 酷睿Ultra 3代</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2160/2160947/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L136" class="">
+  <td class="sid">L136</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="惠普星Book Pro（Ultra5338H/32G/ArcB370GPU/16.0"）">惠普星Book Pro（Ultra5338H/32G/ArcB370GPU/16.0"）</td>
+  <td class="num">9998</td>
+  <td class="spec" title="Ultra 5 338H · 32G + 1T · 16 寸 2560×1600 IPS 240Hz 100% sRGB">Ultra 5 338H · 32G + 1T · 16 寸 2560×1600 IPS 240Hz 100% sRGB</td>
+  <td class="chip">Ultra 5 338H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2165/2165920/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L137" class="">
+  <td class="sid">L137</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="ThinkBook 16+ 锐龙版 2026">ThinkBook 16+ 锐龙版 2026</td>
+  <td class="num">9479</td>
+  <td class="spec" title="R7-H255 · 32G + 1T · 16 寸 3200×2000 IPS 165Hz 100% DCI-P3">R7-H255 · 32G + 1T · 16 寸 3200×2000 IPS 165Hz 100% DCI-P3</td>
+  <td class="chip">R7-H255</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10170569808797.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L138" class="">
+  <td class="sid">L138</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="荣耀 MagicBook Pro 16 2026（Ultra5-338H/32G/1T/京东/¥8455）">荣耀 MagicBook Pro 16 2026（Ultra5-338H/32G/1T/京东/¥8455）</td>
+  <td class="num">9399</td>
+  <td class="spec" title="Ultra5-338H · 32G + 1T · 16 寸 3072×1920 LCD 165Hz 100% DCI-P3">Ultra5-338H · 32G + 1T · 16 寸 3072×1920 LCD 165Hz 100% DCI-P3</td>
+  <td class="chip">Ultra5-338H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100252337015.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L139" class="">
+  <td class="sid">L139</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="惠普星Book Pro（Ultra5338H/16G/ArcB370GPU/16.0"）">惠普星Book Pro（Ultra5338H/16G/ArcB370GPU/16.0"）</td>
+  <td class="num">9198</td>
+  <td class="spec" title="Ultra 5 338H · 16G + 1T · 16 寸 2560×1600 IPS 240Hz 100% sRGB">Ultra 5 338H · 16G + 1T · 16 寸 2560×1600 IPS 240Hz 100% sRGB</td>
+  <td class="chip">Ultra 5 338H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2165/2165919/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L140" class="">
+  <td class="sid">L140</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="戴尔XPS（5320/16G/13.4"）">戴尔XPS（5320/16G/13.4"）</td>
+  <td class="num">8999</td>
+  <td class="spec" title="酷睿5 320 · 16G + 512G · 13.4 寸 2560×1600 QHD 120Hz 100% DCI-P3">酷睿5 320 · 16G + 512G · 13.4 寸 2560×1600 QHD 120Hz 100% DCI-P3</td>
+  <td class="chip">酷睿5 320</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2173/2173486/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L141" class="">
+  <td class="sid">L141</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新Pro14（锐龙200/32G/Radeon780M/14.0"）">联想小新Pro14（锐龙200/32G/Radeon780M/14.0"）</td>
+  <td class="num">8999</td>
+  <td class="spec" title="AMD 锐龙 200 · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3 100% sRGB">AMD 锐龙 200 · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3 100% sRGB</td>
+  <td class="chip">AMD 锐龙 200</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2175/2175977/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L142" class="">
+  <td class="sid">L142</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="小新 Pro 16 超能本（酷睿 Ultra 7 版）">小新 Pro 16 超能本（酷睿 Ultra 7 版）</td>
+  <td class="num">8499</td>
+  <td class="spec" title="Ultra7-356H · 32G + 1T · 16 寸 2900×1800 OLED 120Hz 100% DCI-P3">Ultra7-356H · 32G + 1T · 16 寸 2900×1800 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">Ultra7-356H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100245296781.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L143" class="">
+  <td class="sid">L143</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华硕无畏Pro16 酷睿版">华硕无畏Pro16 酷睿版</td>
+  <td class="num">8499</td>
+  <td class="spec" title="酷睿Ultra X7 358H · 32G + 1T · 16 寸 2560×1600 OLED 165Hz 100% DCI-P3">酷睿Ultra X7 358H · 32G + 1T · 16 寸 2560×1600 OLED 165Hz 100% DCI-P3</td>
+  <td class="chip">酷睿Ultra X7 358H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2154/2154434/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L144" class="">
+  <td class="sid">L144</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新Pro14GT AI元启版 Ultra">联想小新Pro14GT AI元启版 Ultra</td>
+  <td class="num">8399</td>
+  <td class="spec" title="Ultra 9 285H · 32G + 1T · 14 寸 2880×1800 120Hz 100% DCI-P3">Ultra 9 285H · 32G + 1T · 14 寸 2880×1800 120Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 9 285H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2120/2120369/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L145" class="">
+  <td class="sid">L145</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="小新 Pro 14 2026（酷睿 Ultra 7 版）">小新 Pro 14 2026（酷睿 Ultra 7 版）</td>
+  <td class="num">8329</td>
+  <td class="spec" title="Ultra7 356H · 32G + 1T · 14 寸 2900×1800 OLED 120Hz 100% DCI-P3">Ultra7 356H · 32G + 1T · 14 寸 2900×1800 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">Ultra7 356H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100245296805.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L146" class="">
+  <td class="sid">L146</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新Pro14 酷睿 AI元启版 Ultra">联想小新Pro14 酷睿 AI元启版 Ultra</td>
+  <td class="num">8299</td>
+  <td class="spec" title="Ultra 7 356H · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3">Ultra 7 356H · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 7 356H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2161/2161082/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L147" class="">
+  <td class="sid">L147</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="REDMI Book Pro 16 2026（Ultra5-338H/32G/1T）">REDMI Book Pro 16 2026（Ultra5-338H/32G/1T）</td>
+  <td class="num">8199</td>
+  <td class="spec" title="Ultra5-338H · 32G + 1T · 16 寸 3200×2000 IPS 165Hz 100% DCI-P3">Ultra5-338H · 32G + 1T · 16 寸 3200×2000 IPS 165Hz 100% DCI-P3</td>
+  <td class="chip">Ultra5-338H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10218286158282.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L148" class="">
+  <td class="sid">L148</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="无畏Pro14 酷睿版 2026（Ultra7-356H/核显）">无畏Pro14 酷睿版 2026（Ultra7-356H/核显）</td>
+  <td class="num">8074</td>
+  <td class="spec" title="Ultra7-356H · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3">Ultra7-356H · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">Ultra7-356H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100315130636.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L149" class="">
+  <td class="sid">L149</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华硕 无畏Pro16 锐龙版 2026（锐龙AI 9 H465/16G/512G）">华硕 无畏Pro16 锐龙版 2026（锐龙AI 9 H465/16G/512G）</td>
+  <td class="num">7999</td>
+  <td class="spec" title="锐龙 AI 9 H 465 · 16G + 512G · 16 寸 2560×1600 OLED 165Hz">锐龙 AI 9 H 465 · 16G + 512G · 16 寸 2560×1600 OLED 165Hz</td>
+  <td class="chip">锐龙 AI 9 H 465</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10239282755983.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L150" class="">
+  <td class="sid">L150</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华为MateBook Pro S 麒麟XE90/16GB/512GB">华为MateBook Pro S 麒麟XE90/16GB/512GB</td>
+  <td class="num">7999</td>
+  <td class="spec" title="Kirin XE90 · 16G + 512G · 14.2 寸 3120×2080 柔性OLED 120Hz">Kirin XE90 · 16G + 512G · 14.2 寸 3120×2080 柔性OLED 120Hz</td>
+  <td class="chip">Kirin XE90</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2173/2173891/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L151" class="">
+  <td class="sid">L151</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新Pro14（锐龙200/24G/Radeon780M/14.0"）">联想小新Pro14（锐龙200/24G/Radeon780M/14.0"）</td>
+  <td class="num">7999</td>
+  <td class="spec" title="AMD 锐龙 200 · 24G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3 100% sRGB">AMD 锐龙 200 · 24G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3 100% sRGB</td>
+  <td class="chip">AMD 锐龙 200</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2175/2175978/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L152" class="">
+  <td class="sid">L152</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="荣耀 MagicBook Pro 14 2026">荣耀 MagicBook Pro 14 2026</td>
+  <td class="num">7904</td>
+  <td class="spec" title="Ultra 5 338H · 32G + 1T · 14 寸 2560×1600 OLED 120Hz 100% DCI-P3">Ultra 5 338H · 32G + 1T · 14 寸 2560×1600 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 5 338H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/series/16/10910726_1.html" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L153" class="">
+  <td class="sid">L153</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="小新 Pro 16 2026（酷睿 Ultra 5 版）">小新 Pro 16 2026（酷睿 Ultra 5 版）</td>
+  <td class="num">7649</td>
+  <td class="spec" title="Ultra5-336H · 24G + 1T · 16 寸 2880×1800 OLED 120Hz 100% DCI-P3">Ultra5-336H · 24G + 1T · 16 寸 2880×1800 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">Ultra5-336H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100415546708.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L154" class="">
+  <td class="sid">L154</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="ThinkPad E16 Gen 2（Ultra5 版）">ThinkPad E16 Gen 2（Ultra5 版）</td>
+  <td class="num">7538</td>
+  <td class="spec" title="Ultra5（第1代） · 32G + 1T · 16 寸 2560×1600 IPS 60Hz">Ultra5（第1代） · 32G + 1T · 16 寸 2560×1600 IPS 60Hz</td>
+  <td class="chip">Ultra5（第1代）</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10143602866442.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L155" class="">
+  <td class="sid">L155</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="ThinkBook 16+ 2026（酷睿 Ultra5 338H）">ThinkBook 16+ 2026（酷睿 Ultra5 338H）</td>
+  <td class="num">7394</td>
+  <td class="spec" title="Core Ultra 5 338H · 32G + 1T · 16 寸 3200×2000 IPS 165Hz 100% DCI-P3">Core Ultra 5 338H · 32G + 1T · 16 寸 3200×2000 IPS 165Hz 100% DCI-P3</td>
+  <td class="chip">Core Ultra 5 338H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100433748810.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L156" class="">
+  <td class="sid">L156</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="荣耀MagicBook Pro（U5-225H/32G/Arc130TGPU/14.6"）">荣耀MagicBook Pro（U5-225H/32G/Arc130TGPU/14.6"）</td>
+  <td class="num">7099</td>
+  <td class="spec" title="U5-225H · 32G + 1T · 14.6 寸 3120×2080 OLED 120Hz 100% DCI-P3 100% sRGB">U5-225H · 32G + 1T · 14.6 寸 3120×2080 OLED 120Hz 100% DCI-P3 100% sRGB</td>
+  <td class="chip">U5-225H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2168/2168160/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L157" class="">
+  <td class="sid">L157</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华硕无畏14 酷睿版（Ultra5-325/16G/14.0"）">华硕无畏14 酷睿版（Ultra5-325/16G/14.0"）</td>
+  <td class="num">6999</td>
+  <td class="spec" title="Ultra5-325 · 16G + 1T · 14 寸 2560×1600 IPS 144Hz 100% sRGB">Ultra5-325 · 16G + 1T · 14 寸 2560×1600 IPS 144Hz 100% sRGB</td>
+  <td class="chip">Ultra5-325</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2167/2167297/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L158" class="">
+  <td class="sid">L158</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="ThinkBook 14+ 2026 锐龙版">ThinkBook 14+ 2026 锐龙版</td>
+  <td class="num">6799</td>
+  <td class="spec" title="Ryzen 7 H255 · 32G + 1T · 14.5 寸 3072×1920 IPS 120Hz 100% DCI-P3">Ryzen 7 H255 · 32G + 1T · 14.5 寸 3072×1920 IPS 120Hz 100% DCI-P3</td>
+  <td class="chip">Ryzen 7 H255</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100429925578.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L159" class="">
+  <td class="sid">L159</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="小新 Pro 16 超能本（锐龙版）（R7-H255/24G/核显/16.0"）">小新 Pro 16 超能本（锐龙版）（R7-H255/24G/核显/16.0"）</td>
+  <td class="num">6799</td>
+  <td class="spec" title="R7-H255 · 24G + 1T · 16 寸 2880×1800 OLED 120Hz">R7-H255 · 24G + 1T · 16 寸 2880×1800 OLED 120Hz</td>
+  <td class="chip">R7-H255</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100344858296.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L160" class="">
+  <td class="sid">L160</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="小新 Air 14（酷睿 Ultra7 版）">小新 Air 14（酷睿 Ultra7 版）</td>
+  <td class="num">6799</td>
+  <td class="spec" title="Ultra7-256V · 16G + 1T · 14 寸 2600×1600 LCD 120Hz">Ultra7-256V · 16G + 1T · 14 寸 2600×1600 LCD 120Hz</td>
+  <td class="chip">Ultra7-256V</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100389788454.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L161" class="">
+  <td class="sid">L161</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="Redmi Book Pro 14">Redmi Book Pro 14</td>
+  <td class="num">6799</td>
+  <td class="spec" title="U5-338H · 32G + 1TB（首销 7999）">U5-338H · 32G + 1TB（首销 7999）</td>
+  <td class="chip">Ultra 5 338H</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L162" class="">
+  <td class="sid">L162</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="惠普星Book Pro Air">惠普星Book Pro Air</td>
+  <td class="num">6799</td>
+  <td class="spec" title="Ultra 5 225H · 16G + 512G · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3">Ultra 5 225H · 16G + 512G · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 5 225H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2165/2165921/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L163" class="">
+  <td class="sid">L163</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="小新 Pro 14 2026（锐龙版）（Ryzen7H255/24G/Radeon780M/14"）">小新 Pro 14 2026（锐龙版）（Ryzen7H255/24G/Radeon780M/14"）</td>
+  <td class="num">6629</td>
+  <td class="spec" title="Ryzen 7 H255 · 24G + 1T · 14 寸 2880×1800 IPS 120Hz">Ryzen 7 H255 · 24G + 1T · 14 寸 2880×1800 IPS 120Hz</td>
+  <td class="chip">Ryzen 7 H255</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100241441971.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L164" class="">
+  <td class="sid">L164</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="小新 Pro 16 2025（锐龙版）">小新 Pro 16 2025（锐龙版）</td>
+  <td class="num">6629</td>
+  <td class="spec" title="R7-H255 · 24G + 1T · 16 寸 2900×1800 OLED 120Hz 100% DCI-P3">R7-H255 · 24G + 1T · 16 寸 2900×1800 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">R7-H255</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10210827170896.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L165" class="">
+  <td class="sid">L165</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="a豆 14 Air 2026">a豆 14 Air 2026</td>
+  <td class="num">6599</td>
+  <td class="spec" title="R7-8840H · 16G + 512G · 14 寸 2560×1600 OLED 120Hz 100% DCI-P3">R7-8840H · 16G + 512G · 14 寸 2560×1600 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">R7-8840H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10235494209791.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L166" class="">
+  <td class="sid">L166</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="ThinkPad E16 2026">ThinkPad E16 2026</td>
+  <td class="num">6374</td>
+  <td class="spec" title="Core5-320 · 16G + 512G · 16 寸 1920×1200 IPS 60Hz">Core5-320 · 16G + 512G · 16 寸 1920×1200 IPS 60Hz</td>
+  <td class="chip">Core5-320</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100312925235.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L167" class="">
+  <td class="sid">L167</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="MateBook 14 2026">MateBook 14 2026</td>
+  <td class="num">6299</td>
+  <td class="spec" title="Ultra 7 255H · 16G + 512G · 14.2 寸 2880×1920 OLED 120Hz 100% DCI-P3">Ultra 7 255H · 16G + 512G · 14.2 寸 2880×1920 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 7 255H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100343412164.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L168" class="">
+  <td class="sid">L168</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="荣耀MagicBook Pro（U5-225H/32G/Arc130TGPU/14.6"/¥6299）">荣耀MagicBook Pro（U5-225H/32G/Arc130TGPU/14.6"/¥6299）</td>
+  <td class="num">6299</td>
+  <td class="spec" title="U5-225H · 32G + 1T · 14.6 寸 3120×2080 OLED 120Hz 100% DCI-P3 100% sRGB">U5-225H · 32G + 1T · 14.6 寸 3120×2080 OLED 120Hz 100% DCI-P3 100% sRGB</td>
+  <td class="chip">U5-225H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2121/2121879/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L169" class="">
+  <td class="sid">L169</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华硕a豆14 Air（R78845H/32G/14.0"）">华硕a豆14 Air（R78845H/32G/14.0"）</td>
+  <td class="num">6299</td>
+  <td class="spec" title="R7 8845H · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3 133% sRGB">R7 8845H · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3 133% sRGB</td>
+  <td class="chip">R7 8845H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/1982/1982184/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L170" class="">
+  <td class="sid">L170</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="星 Book Pro 14 2026 锐龙版">星 Book Pro 14 2026 锐龙版</td>
+  <td class="num">6203</td>
+  <td class="spec" title="Ryzen 7 H255 · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3">Ryzen 7 H255 · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">Ryzen 7 H255</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100346311456.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L171" class="">
+  <td class="sid">L171</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华硕无畏14 酷睿版（Ultra5-325/32G/14.0"）">华硕无畏14 酷睿版（Ultra5-325/32G/14.0"）</td>
+  <td class="num">6199</td>
+  <td class="spec" title="Ultra5-325 · 32G + 1T · 14 寸 2560×1600 IPS 144Hz 100% sRGB">Ultra5-325 · 32G + 1T · 14 寸 2560×1600 IPS 144Hz 100% sRGB</td>
+  <td class="chip">Ultra5-325</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2167/2167298/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L172" class="">
+  <td class="sid">L172</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新 Pro">联想小新 Pro</td>
+  <td class="num">5999</td>
+  <td class="spec" title="酷睿Ultra 5 125H · 16G + 1T · 16 寸 2560×1600 120Hz 100% sRGB">酷睿Ultra 5 125H · 16G + 1T · 16 寸 2560×1600 120Hz 100% sRGB</td>
+  <td class="chip">酷睿Ultra 5 125H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/1974/1974280/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L173" class="">
+  <td class="sid">L173</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="灵越 14 Plus 7440（自营最新款，未标 2026）">灵越 14 Plus 7440（自营最新款，未标 2026）</td>
+  <td class="num">5924</td>
+  <td class="spec" title="Core5-210H · 16G + 1T · 14 寸 2560×1600 IPS 120Hz">Core5-210H · 16G + 1T · 14 寸 2560×1600 IPS 120Hz</td>
+  <td class="chip">Core5-210H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100241145026.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L174" class="">
+  <td class="sid">L174</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="无界15X Pro（R7-H255/16G/1T）">无界15X Pro（R7-H255/16G/1T）</td>
+  <td class="num">5898</td>
+  <td class="spec" title="R7-H255 · 16G + 1T · 15.3 寸 2560×1600 120Hz">R7-H255 · 16G + 1T · 15.3 寸 2560×1600 120Hz</td>
+  <td class="chip">R7-H255</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10232234279921.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L175" class="">
+  <td class="sid">L175</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新 Air（Ultra5226V/16G/Arc130VGPU/14.0"）">联想小新 Air（Ultra5226V/16G/Arc130VGPU/14.0"）</td>
+  <td class="num">5699</td>
+  <td class="spec" title="Ultra 5 226V · 16G + 512G · 14 寸 2880×1800 120Hz 100% DCI-P3">Ultra 5 226V · 16G + 512G · 14 寸 2880×1800 120Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 5 226V</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2167/2167227/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L176" class="">
+  <td class="sid">L176</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="惠普星 Book Pro（i513500H/16G/集显/14.0"）">惠普星 Book Pro（i513500H/16G/集显/14.0"）</td>
+  <td class="num">5599</td>
+  <td class="spec" title="i5 13500H · 16G + 1T · 14 寸 2880×1800 OLED 90Hz 100% DCI-P3">i5 13500H · 16G + 1T · 14 寸 2880×1800 OLED 90Hz 100% DCI-P3</td>
+  <td class="chip">i5 13500H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/1473/1473942/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L177" class="">
+  <td class="sid">L177</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新Air（5320/16G/15.3"）">联想小新Air（5320/16G/15.3"）</td>
+  <td class="num">5499</td>
+  <td class="spec" title="酷睿5 320 · 16G + 512G · 15.3 寸 1920×1200 LCD 120Hz 100% sRGB">酷睿5 320 · 16G + 512G · 15.3 寸 1920×1200 LCD 120Hz 100% sRGB</td>
+  <td class="chip">酷睿5 320</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2168/2168787/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L178" class="">
+  <td class="sid">L178</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="红米Redmi  Book Pro">红米Redmi  Book Pro</td>
+  <td class="num">5499</td>
+  <td class="spec" title="英特尔 酷睿 Ultra 5 · 32G + 1T · 14 寸 2880×1800 120Hz 100% sRGB">英特尔 酷睿 Ultra 5 · 32G + 1T · 14 寸 2880×1800 120Hz 100% sRGB</td>
+  <td class="chip">英特尔 酷睿 Ultra 5</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/1982/1982652/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L179" class="">
+  <td class="sid">L179</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华硕a豆14 Air（R98945H/16G/14.0"）">华硕a豆14 Air（R98945H/16G/14.0"）</td>
+  <td class="num">5499</td>
+  <td class="spec" title="R9 8945H · 16G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3 133% sRGB">R9 8945H · 16G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3 133% sRGB</td>
+  <td class="chip">R9 8945H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2104/2104505/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L180" class="">
+  <td class="sid">L180</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="ThinkBook 14+（酷睿 Ultra5 版）">ThinkBook 14+（酷睿 Ultra5 版）</td>
+  <td class="num">5354</td>
+  <td class="spec" title="Ultra5-225H · 16G + 512G · 14 寸 2880×1800 IPS 120Hz">Ultra5-225H · 16G + 512G · 14 寸 2880×1800 IPS 120Hz</td>
+  <td class="chip">Ultra5-225H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10237426611503.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L181" class="">
+  <td class="sid">L181</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新 16">联想小新 16</td>
+  <td class="num">5192</td>
+  <td class="spec" title="R7 H255 · 16G + 512G（页面 6689）">R7 H255 · 16G + 512G（页面 6689）</td>
+  <td class="chip">R7 H255</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L182" class="">
+  <td class="sid">L182</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新 Air14 柔光版">联想小新 Air14 柔光版</td>
+  <td class="num">5100</td>
+  <td class="spec" title="Ultra 5 226V · 16G + 512G（原价 6799）">Ultra 5 226V · 16G + 512G（原价 6799）</td>
+  <td class="chip">Ultra 5 226V</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L183" class="">
+  <td class="sid">L183</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="小新 Air 14 2026（酷睿 Ultra5 版）">小新 Air 14 2026（酷睿 Ultra5 版）</td>
+  <td class="num">5099</td>
+  <td class="spec" title="Ultra5-226V · 16G + 512G · 14 寸 2600×1600 LCD 120Hz">Ultra5-226V · 16G + 512G · 14 寸 2600×1600 LCD 120Hz</td>
+  <td class="chip">Ultra5-226V</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100382485146.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L184" class="">
+  <td class="sid">L184</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="小新 Air 14（酷睿 Ultra5 版）">小新 Air 14（酷睿 Ultra5 版）</td>
+  <td class="num">5099</td>
+  <td class="spec" title="Ultra5-226v · 16G + 512G · 14 寸 2560×1600 LCD 120Hz">Ultra5-226v · 16G + 512G · 14 寸 2560×1600 LCD 120Hz</td>
+  <td class="chip">Ultra5-226v</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10228821882553.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L185" class="">
+  <td class="sid">L185</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="星Book Pro Air 14">星Book Pro Air 14</td>
+  <td class="num">5099</td>
+  <td class="spec" title="Ultra 5 225H · 16G + 512G · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3">Ultra 5 225H · 16G + 512G · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">Ultra 5 225H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10237951553571.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L186" class="">
+  <td class="sid">L186</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="惠普战 66 八代锐龙版">惠普战 66 八代锐龙版</td>
+  <td class="num">5009</td>
+  <td class="spec" title="R7 H255 · 16G + 512G">R7 H255 · 16G + 512G</td>
+  <td class="chip">R7 H255</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L187" class="">
+  <td class="sid">L187</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="机械革命星耀14 旗舰版 锐龙7 H">机械革命星耀14 旗舰版 锐龙7 H</td>
+  <td class="num">4999</td>
+  <td class="spec" title="锐龙7 H 255 · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3">锐龙7 H 255 · 32G + 1T · 14 寸 2880×1800 OLED 120Hz 100% DCI-P3</td>
+  <td class="chip">锐龙7 H 255</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2129/2129143/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L188" class="">
+  <td class="sid">L188</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="无畏16 2026 锐龙版（R7-H260/核显）">无畏16 2026 锐龙版（R7-H260/核显）</td>
+  <td class="num">4929</td>
+  <td class="spec" title="R7-H260 · 16G + 512G · 16 寸 2560×1600 IPS 144Hz">R7-H260 · 16G + 512G · 16 寸 2560×1600 IPS 144Hz</td>
+  <td class="chip">R7-H260</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100319957003.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L189" class="">
+  <td class="sid">L189</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="无畏14 SE 2026">无畏14 SE 2026</td>
+  <td class="num">4844</td>
+  <td class="spec" title="Core 5 320 · 16G + 512G · 14 寸 2560×1600 IPS 144Hz 100% sRGB">Core 5 320 · 16G + 512G · 14 寸 2560×1600 IPS 144Hz 100% sRGB</td>
+  <td class="chip">Core 5 320</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/series/16/10927048_1.html" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L190" class="">
+  <td class="sid">L190</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="荣耀 X14 锐龙版">荣耀 X14 锐龙版</td>
+  <td class="num">4699</td>
+  <td class="spec" title="R5-6600H · 16G + 512G · 14 寸 1920×1200 IPS 60Hz 100% sRGB">R5-6600H · 16G + 512G · 14 寸 1920×1200 IPS 60Hz 100% sRGB</td>
+  <td class="chip">R5-6600H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10237778881374.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L191" class="">
+  <td class="sid">L191</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="战66 八代 14 英寸（2026 款锐龙版）">战66 八代 14 英寸（2026 款锐龙版）</td>
+  <td class="num">4674</td>
+  <td class="spec" title="Ryzen 7 H255 · 16G + 1T · 14 寸 2560×1600 IPS 120Hz 100% DCI-P3">Ryzen 7 H255 · 16G + 1T · 14 寸 2560×1600 IPS 120Hz 100% DCI-P3</td>
+  <td class="chip">Ryzen 7 H255</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100252158679.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L192" class="">
+  <td class="sid">L192</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="荣耀 X14 战斗版 2026">荣耀 X14 战斗版 2026</td>
+  <td class="num">4607</td>
+  <td class="spec" title="酷睿5 320 · 16G + 512G">酷睿5 320 · 16G + 512G</td>
+  <td class="chip">酷睿5 320</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L193" class="">
+  <td class="sid">L193</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华为 MateBook D16">华为 MateBook D16</td>
+  <td class="num">4589</td>
+  <td class="spec" title="i5-13420H · 16G + 1TB">i5-13420H · 16G + 1TB</td>
+  <td class="chip">i5-13420H</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L194" class="">
+  <td class="sid">L194</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华硕无畏 16SE 2026">华硕无畏 16SE 2026</td>
+  <td class="num">4249</td>
+  <td class="spec" title="酷睿5 320 · 16G + 512G">酷睿5 320 · 16G + 512G</td>
+  <td class="chip">酷睿5 320</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L195" class="">
+  <td class="sid">L195</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="无界14 2026（Ultra5-226V/16G/1T）">无界14 2026（Ultra5-226V/16G/1T）</td>
+  <td class="num">4241</td>
+  <td class="spec" title="Ultra5-226V · 16G + 1T · 14 寸 2880×1800 120Hz">Ultra5-226V · 16G + 1T · 14 寸 2880×1800 120Hz</td>
+  <td class="chip">Ultra5-226V</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100331584964.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L196" class="">
+  <td class="sid">L196</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="戴尔灵越 15 2026">戴尔灵越 15 2026</td>
+  <td class="num">4164</td>
+  <td class="spec" title="Ultra 5-225H · 16G">Ultra 5-225H · 16G</td>
+  <td class="chip">Ultra 5 225H</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L197" class="">
+  <td class="sid">L197</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="星Book Plus 14">星Book Plus 14</td>
+  <td class="num">4150</td>
+  <td class="spec" title="Core 5 320 · 16G + 512G · 14 寸 1920×1200 OLED 60Hz 100% DCI-P3">Core 5 320 · 16G + 512G · 14 寸 1920×1200 OLED 60Hz 100% DCI-P3</td>
+  <td class="chip">Core 5 320</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/100349634900.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L198" class="">
+  <td class="sid">L198</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想来酷 Air16 2026">联想来酷 Air16 2026</td>
+  <td class="num">3900</td>
+  <td class="spec" title="Core 5 320 · 16G + 512G · 16 寸 1920×1200 IPS 60Hz 100% sRGB">Core 5 320 · 16G + 512G · 16 寸 1920×1200 IPS 60Hz 100% sRGB</td>
+  <td class="chip">Core 5 320</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10234757377646.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L199" class="">
+  <td class="sid">L199</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华为MateBook D">华为MateBook D</td>
+  <td class="num">3899</td>
+  <td class="spec" title="i5 13500H · 16G + 1T · 16 寸 1920×1200 IPS 100% sRGB">i5 13500H · 16G + 1T · 16 寸 1920×1200 IPS 100% sRGB</td>
+  <td class="chip">i5 13500H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/1992/1992944/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L200" class="">
+  <td class="sid">L200</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新 Air15 2026">联想小新 Air15 2026</td>
+  <td class="num">3786</td>
+  <td class="spec" title="酷睿5 320 · 16G + 512G">酷睿5 320 · 16G + 512G</td>
+  <td class="chip">酷睿5 320</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L201" class="">
+  <td class="sid">L201</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新14">联想小新14</td>
+  <td class="num">3699</td>
+  <td class="spec" title="i5-13420H · 24G + 512G · 14 寸 1920×1200 60Hz 125% sRGB">i5-13420H · 24G + 512G · 14 寸 1920×1200 60Hz 125% sRGB</td>
+  <td class="chip">i5-13420H</td>
+  <td class="why"></td>
+  <td class="lk"><a href="https://detail.zol.com.cn/2144/2144203/param.shtml" target="_blank" rel="noopener" class="pc">链接↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L202" class="">
+  <td class="sid">L202</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="机械革命 无界 14X">机械革命 无界 14X</td>
+  <td class="num">3000</td>
+  <td class="spec" title="R7 H255 · 16G + 512G">R7 H255 · 16G + 512G</td>
+  <td class="chip">R7 H255</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L203" class="">
+  <td class="sid">L203</td>
+  <td class="cat">台式整机</td>
+  <td class="nm" title="DIY 整机 i5-14600KF + RTX5060 + 32G">DIY 整机 i5-14600KF + RTX5060 + 32G</td>
+  <td class="num">6720</td>
+  <td class="spec" title="i5-14600KF + 桌面版 RTX 5060 · 32G + 1TB">i5-14600KF + 桌面版 RTX 5060 · 32G + 1TB</td>
+  <td class="chip">i5-14600KF</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L204" class="">
+  <td class="sid">L204</td>
+  <td class="cat">台式整机</td>
+  <td class="nm" title="只换板 U：9800X3D + B850M">只换板 U：9800X3D + B850M</td>
+  <td class="num">3699</td>
+  <td class="spec" title="9800X3D + B850M · 沿用旧机箱、电源、显卡、内存">9800X3D + B850M · 沿用旧机箱、电源、显卡、内存</td>
+  <td class="chip">R7 9800X3D</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L205" class="">
+  <td class="sid">L205</td>
+  <td class="cat">升级件</td>
+  <td class="nm" title="DDR5 32G 套条">DDR5 32G 套条</td>
+  <td class="num">3600</td>
+  <td class="spec" title="2×16GB 套条">2×16GB 套条</td>
+  <td class="chip">不涉及 CPU</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L206" class="">
+  <td class="sid">L206</td>
+  <td class="cat">升级件</td>
+  <td class="nm" title="DDR5 16G 单条（就近买）">DDR5 16G 单条（就近买）</td>
+  <td class="num">1400</td>
+  <td class="spec" title="16GB SO-DIMM · 插槽机专用">16GB SO-DIMM · 插槽机专用</td>
+  <td class="chip">不涉及 CPU</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L207" class="">
+  <td class="sid">L207</td>
+  <td class="cat">升级件</td>
+  <td class="nm" title="1TB PCIe4.0 固态">1TB PCIe4.0 固态</td>
+  <td class="num">950</td>
+  <td class="spec" title="1TB · M.2">1TB · M.2</td>
+  <td class="chip">不涉及 CPU</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="L208" class="">
+  <td class="sid">L208</td>
+  <td class="cat">升级件</td>
+  <td class="nm" title="旧机加内存 / 换固态（不换整机）">旧机加内存 / 换固态（不换整机）</td>
+  <td class="num">950</td>
+  <td class="spec" title="沿用旧机，只动存储">沿用旧机，只动存储</td>
+  <td class="chip">不涉及 CPU</td>
+  <td class="why"></td>
+  <td class="lk"><span class="none">无</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr>
+</tbody></table>
+
+<textarea id="out" readonly placeholder="点「生成文本」后显示并自动复制"></textarea>
+
+<script>
+const KEY = 'laptop_check_v2';
+const out = document.getElementById('out');
+const cntEl = document.getElementById('cnt');
+const savedEl = document.getElementById('saved');
+function rowData(tr) {
+  const o = {};
+  const n = tr.querySelector('.f-name'), p = tr.querySelector('.f-price');
+  const s = tr.querySelector('.f-spec'), m = tr.querySelector('.f-note');
+  if (n && n.value.trim()) o.n = n.value.trim();
+  if (p && p.value.trim()) o.p = p.value.trim();
+  if (s && s.value.trim()) o.s = s.value.trim();
+  if (m && m.value.trim()) o.m = m.value.trim();
+  return Object.keys(o).length ? o : null;
+}
+let t = null;
+function save() {
+  const data = {}; let n = 0;
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    const o = rowData(tr);
+    if (o) { data[tr.dataset.id] = o; n++; tr.classList.add('done'); }
+    else if (!tr.classList.contains('hard')) tr.classList.remove('done');
+  });
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e) {}
+  cntEl.textContent = '已填 ' + n;
+  savedEl.textContent = '✓ 已保存'; savedEl.style.color = '#059669';
+  clearTimeout(t); t = setTimeout(() => savedEl.style.color = '#9ca3af', 1500);
+}
+function restore() {
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) {}
+  if (!data) return;
+  let n = 0;
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    const o = data[tr.dataset.id]; if (!o) return;
+    if (o.n) tr.querySelector('.f-name').value = o.n;
+    if (o.p) tr.querySelector('.f-price').value = o.p;
+    if (o.s) tr.querySelector('.f-spec').value = o.s;
+    if (o.m) tr.querySelector('.f-note').value = o.m;
+    tr.classList.add('done'); n++;
+  });
+  if (n) { cntEl.textContent = '已填 ' + n; savedEl.textContent = '✓ 已恢复'; }
+}
+document.querySelectorAll('.inp').forEach(el => {
+  ['input','change','blur','keyup'].forEach(ev => el.addEventListener(ev, save));
+  el.addEventListener('paste', () => setTimeout(save, 40));
+});
+document.querySelectorAll('.filters button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    const f = b.dataset.f;
+    document.querySelectorAll('tbody tr').forEach(tr => {
+      let show = true;
+      if (f === 'sus') show = tr.classList.contains('hard');
+      else if (f === 'game') show = tr.querySelector('.cat').textContent.includes('游戏');
+      else if (f === 'thin') show = tr.querySelector('.cat').textContent.includes('轻薄');
+      tr.style.display = show ? '' : 'none';
+    });
+  };
+});
+document.getElementById('gen').onclick = () => {
+  const lines = [];
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    const o = rowData(tr); if (!o) return;
+    const parts = [tr.dataset.id];
+    if (o.n) parts.push('名称=' + o.n);
+    if (o.p) parts.push('价=' + o.p);
+    if (o.s) parts.push('规格=' + o.s);
+    if (o.m) parts.push('备注=' + o.m);
+    lines.push(parts.join(' | '));
+  });
+  if (!lines.length) { alert('还没填'); return; }
+  out.style.display = 'block'; out.value = lines.join('\n');
+  out.select(); try { document.execCommand('copy'); } catch(e) {}
+  alert('已复制 ' + lines.length + ' 条');
+};
+document.getElementById('clr').onclick = () => {
+  if (!confirm('清空？')) return;
+  document.querySelectorAll('.inp').forEach(el => el.value = '');
+  try { localStorage.removeItem(KEY); } catch(e) {}
+  out.style.display = 'none'; out.value = ''; save();
+};
+restore();
+window.addEventListener('beforeunload', save);
+</script>
+</body></html>

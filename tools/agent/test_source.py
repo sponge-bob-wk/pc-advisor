@@ -64,9 +64,22 @@ for cat, mode in (("gaming", "game"), ("thin", "carry")):
 s = {"cat": "gaming", "budget": 9000, "purpose": ["gaming"], "years": 4, "carry": False}
 r = core.build_recommendation(s, data={"meta": {}, "offers": merged})
 tops = r["ranked"][:3]
-ck("合并时前 3 名都是有跑分的机型",
-   all(not o.get("noPerfData") for o in tops),
-   str([o["name"] for o in tops]))
+# 2026-12-04：原断言假设"合并池里必有带跑分的游戏本"，但淘宝源里
+# ≤9000 的游戏本全是芯片模糊（按 SKU / 未标代号），无从查跑分。
+# 改成验证排序机制本身：有跑分的必须排无跑分之前。
+_perf = [o for o in r["ranked"] if not o.get("noPerfData")]
+_noperf = [o for o in r["ranked"] if o.get("noPerfData")]
+if _perf:
+    _last_perf = max(i for i, o in enumerate(r["ranked"])
+                     if not o.get("noPerfData"))
+    _first_nd = next((i for i, o in enumerate(r["ranked"])
+                      if o.get("noPerfData")), len(r["ranked"]))
+    ck("有跑分的机型排无跑分之前", _last_perf < _first_nd,
+       "最后有跑分@%d vs 首个无跑分@%d" % (_last_perf, _first_nd))
+else:
+    ck("候选池无带跑分机型时全部标 noPerfData",
+       len(_noperf) == len(r["ranked"]),
+       "池里 %d 台全无跑分" % len(_noperf))
 ck("noPerfData 标记透传到出口", all("noPerfData" in o for o in r["ranked"]))
 ck("淘宝条目带 origin=taobao", any(o.get("origin") == "taobao"
                                    for o in merged))

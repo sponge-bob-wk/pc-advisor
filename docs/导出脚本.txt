@@ -1,0 +1,39 @@
+把下面整段代码复制到 Firefox 控制台（F12）里回车：
+
+(() => {
+  const rows = document.querySelectorAll('tbody tr');
+  const lines = [];
+  let n = 0;
+  rows.forEach(tr => {
+    const sid = tr.dataset.id;
+    const ins = [...tr.querySelectorAll('.inp')];
+    if (ins.length === 1) {
+      const v = ins[0].value.trim();
+      if (v) { lines.push(sid + '=' + v); n++; }
+    } else {
+      const s = ins.find(i => i.dataset.t === '散片');
+      const b = ins.find(i => i.dataset.t === '盒装');
+      const sv = s ? s.value.trim() : '';
+      const bv = b ? b.value.trim() : '';
+      if (sv || bv) {
+        const parts = [];
+        if (sv) parts.push('散片' + sv);
+        if (bv) parts.push('盒装' + bv);
+        lines.push(sid + '=' + parts.join('/'));
+        n++;
+      }
+    }
+  });
+  const text = lines.join('\n');
+  console.log('=== 共 ' + n + ' 条 ===');
+  console.log(text);
+  // 复制到剪贴板
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  ta.remove();
+  alert('已复制 ' + n + ' 条到剪贴板！直接 Ctrl+V 粘贴给助手');
+  return text;
+})();

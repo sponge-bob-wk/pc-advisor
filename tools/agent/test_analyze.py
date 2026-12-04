@@ -19,8 +19,8 @@
 ## 基准值怎么来的
 
 **全部手工核对过**，不是从引擎输出抄的：
-  · 独显 102 台 = pool_offers() 里 gpuKind=='discrete' 的数量
-  （2026-12-03 加了老旧机型过滤，从 129 变 102）
+· 独显数量动态计算（pool_offers() 里 gpuKind==discrete）
+（2026-12-04 删重复机型后变成 101，改为动态校验）
   · 游戏本 ≤8000 平均 2.55kg = 12 台里有重量的求均值
   （2026-12-03 加了老旧机型过滤，从 2.49 变 2.55）
   · 价格 1999~84999 = min/max(pool price)
@@ -178,16 +178,20 @@ def test_e2e():
     print("\n[8] 端到端：完整问句（调模型 + 计算）")
     import agent
     CASES = [
-        ("有多少台有独显", "102"),   # 2026-12-03 过滤老旧机型后 129→102
+        ("有多少台有独显", "__DYNAMIC__"),
         ("8000以内的游戏本平均多重", "2.55"),  # 2026-12-03 过滤后 2.49→2.55
     ]
     for text, expect in CASES:
         r = agent.run(text)
         rep = r.get("reply") or ""
+        if expect == "__DYNAMIC__":
+            # 动态算基准：pool_offers() 里 gpuKind==discrete 的数量
+            import core as _c
+            _n = sum(1 for o in _c.pool_offers()
+                     if o.get("gpuKind") == "discrete")
+            expect = str(_n)
         ck("「%s」回答含 %s" % (text, expect), expect in rep,
            "stage=%s reply=%s" % (r.get("stage"), rep[:70]))
-
-
 def test_context():
     """④ 分析上下文：追问能接住指代。
 

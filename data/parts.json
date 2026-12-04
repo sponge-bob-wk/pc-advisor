@@ -23,7 +23,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 1499.0,
-    "priceRaw": 1499.0
+    "priceRaw": 1499.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 Ultra 9 285K",
@@ -44,7 +45,8 @@
     "priceUpdated": true,
     "jdStatus": "unverified",
     "priceSource": "京东",
-    "priceRaw": 4699.0
+    "priceRaw": 4699.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i5 14600KF",
@@ -65,7 +67,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 2499.0,
-    "priceRaw": 2499.0
+    "priceRaw": 2499.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 7 9800X3D",
@@ -85,7 +88,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 3799.0,
-    "priceRaw": 3799.0
+    "priceRaw": 3799.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 7 9700X",
@@ -105,7 +109,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 2849.0,
-    "priceRaw": 2849.0
+    "priceRaw": 2849.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i5 14600K",
@@ -126,7 +131,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 2599.0,
-    "priceRaw": 2599.0
+    "priceRaw": 2599.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 7 7800X3D",
@@ -147,7 +153,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 3099.0,
-    "priceRaw": 3099.0
+    "priceRaw": 3099.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 7 9850X3D",
@@ -167,7 +174,8 @@
     "priceUpdated": true,
     "jdStatus": "unverified",
     "priceSource": "京东",
-    "priceRaw": 3599.0
+    "priceRaw": 3599.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 5 5600",
@@ -188,7 +196,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 1359.0,
-    "priceRaw": 1359.0
+    "priceRaw": 1359.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i5 12600KF",
@@ -211,7 +220,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 1830.0,
-    "priceRaw": 1830.0
+    "priceRaw": 1830.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i7 14700K",
@@ -233,7 +243,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 3499.0,
-    "priceRaw": 3499.0
+    "priceRaw": 3499.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i9 14900K",
@@ -254,11 +265,12 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 4999.0,
-    "priceRaw": 4999.0
+    "priceRaw": 4999.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 7 5700X",
-    "price": 1500.0,
+    "price": 929.0,
     "url": "https://detail.zol.com.cn/cpu/index1403089.shtml",
     "baseClock": "3.4GHz",
     "socket": "Socket AM4",
@@ -273,9 +285,12 @@
     "buyUrl": "https://item.jd.com/10031649164790.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceSuspect": "京东¥999 偏离参考0.5倍",
-    "priceRaw": 1999.0
+    "priceSource": "人工核对",
+    "priceRaw": 1999.0,
+    "cpuPackage": "散片",
+    "priceText": "散片929.0",
+    "priceOld": 1500.0,
+    "priceNote": "京东¥999 偏离参考0.5倍"
    },
    {
     "name": "Intel 酷睿 i5 12490F",
@@ -299,7 +314,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 1219.0,
-    "priceRaw": 1219.0
+    "priceRaw": 1219.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 Ultra 7 265K",
@@ -320,7 +336,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 3199.0,
-    "priceRaw": 3199.0
+    "priceRaw": 3199.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i7 12700KF",
@@ -342,7 +359,8 @@
     "buyUrlKind": "taobao",
     "priceSource": "淘宝",
     "priceOld": 2730.0,
-    "priceRaw": 2730.0
+    "priceRaw": 2730.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 5 5600GT",
@@ -363,7 +381,8 @@
     "priceUpdated": true,
     "jdStatus": "unverified",
     "priceSource": "京东",
-    "priceRaw": 949.0
+    "priceRaw": 949.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i5 12400F",
@@ -387,7 +406,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 1219.0,
-    "priceRaw": 1219.0
+    "priceRaw": 1219.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 Ultra 7 270K Plus",
@@ -409,7 +429,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 2499.0,
-    "priceRaw": 2499.0
+    "priceRaw": 2499.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i5 14490F",
@@ -432,7 +453,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 1400.0,
-    "priceRaw": 1400.0
+    "priceRaw": 1400.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i3 12100",
@@ -454,7 +476,8 @@
     "buyUrlKind": "taobao",
     "priceSource": "淘宝",
     "priceOld": 990.0,
-    "priceRaw": 990.0
+    "priceRaw": 990.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 5 7500F5nm",
@@ -476,7 +499,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 1239.0,
-    "priceRaw": 1239.0
+    "priceRaw": 1239.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i5 12400",
@@ -498,7 +522,8 @@
     "buyUrlKind": "taobao",
     "priceSource": "淘宝",
     "priceOld": 1480.0,
-    "priceRaw": 1480.0
+    "priceRaw": 1480.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i7 14700KF",
@@ -519,11 +544,12 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 3299.0,
-    "priceRaw": 3299.0
+    "priceRaw": 3299.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i9 13900K",
-    "price": 4120.0,
+    "price": 1688.0,
     "url": "https://detail.zol.com.cn/cpu/index1428844.shtml",
     "baseClock": "3GHz",
     "socket": "LGA 1700",
@@ -539,9 +565,12 @@
     "buyUrl": "https://item.jd.com/10066416959271.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceSuspect": "京东¥1688 偏离参考0.3倍",
-    "priceRaw": 5500.0
+    "priceSource": "人工核对",
+    "priceRaw": 5500.0,
+    "cpuPackage": "散片",
+    "priceText": "散片1688.0",
+    "priceOld": 4120.0,
+    "priceNote": "京东¥1688 偏离参考0.3倍"
    },
    {
     "name": "Intel 酷睿 i5 12600K",
@@ -563,7 +592,8 @@
     "buyUrlKind": "taobao",
     "priceSource": "淘宝",
     "priceOld": 1930.0,
-    "priceRaw": 1930.0
+    "priceRaw": 1930.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i5 13600K",
@@ -585,7 +615,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 2599.0,
-    "priceRaw": 2599.0
+    "priceRaw": 2599.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 5 5600X",
@@ -606,7 +637,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 1510.0,
-    "priceRaw": 1510.0
+    "priceRaw": 1510.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 Ultra 5 230F",
@@ -628,7 +660,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 1599.0,
-    "priceRaw": 1599.0
+    "priceRaw": 1599.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i7 13700K",
@@ -650,7 +683,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 3900.0,
-    "priceRaw": 3900.0
+    "priceRaw": 3900.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿i5 10400F",
@@ -671,7 +705,8 @@
     "buyUrlKind": "taobao",
     "priceSource": "淘宝",
     "priceOld": 880.0,
-    "priceRaw": 880.0
+    "priceRaw": 880.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 7 5800X",
@@ -692,11 +727,12 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 2480.0,
-    "priceRaw": 2480.0
+    "priceRaw": 2480.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 5 5600G",
-    "price": 1200.0,
+    "price": 1018.0,
     "url": "https://detail.zol.com.cn/cpu/index1366838.shtml",
     "baseClock": "3.9GHz",
     "socket": "Socket AM4",
@@ -710,9 +746,13 @@
     "threads": 12,
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D%2BgiVeDz3N2dw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JGvBOnnMN8o20vjne1rvSO3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOh%2FPer9xIiMKnDgdckkDUQWMO0EgOJ4uxhA77B60i7IWWK4woB%2FAFKXOGYGH56crJ%2BWhCz%2FYOvGZTNpbK5Po2UdPtkafgCK6VruKK3jAjWPxhm7pd6YFL1qf389GtiWo0aJn5AyUbPoV&union_lens=lensId%3AMAPI%401796242647%402133e34c_0dd5_1a23867a907_3dea%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
-    "priceSource": "估算",
-    "priceSuspect": "淘宝¥692 偏离参考0.4倍",
-    "priceRaw": 1599.0
+    "priceSource": "人工核对",
+    "priceRaw": 1599.0,
+    "cpuPackage": "散片",
+    "priceBoxed": 1126.2,
+    "priceText": "散片1018.0 / 盒装1126.2",
+    "priceOld": 1200.0,
+    "priceNote": "淘宝¥692 偏离参考0.4倍"
    },
    {
     "name": "AMD 锐龙 9 9950X3D2",
@@ -732,7 +772,8 @@
     "priceUpdated": true,
     "jdStatus": "unverified",
     "priceSource": "京东",
-    "priceRaw": 6339.0
+    "priceRaw": 6339.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿i5 9400F",
@@ -750,11 +791,12 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 1119.0,
-    "priceRaw": 1119.0
+    "priceRaw": 1119.0,
+    "cpuPackage": "未标注"
    },
    {
-    "name": "Intel 酷睿i3 8100",
-    "price": 670.0,
+    "name": "Intel 酷睿i3 8100（拆机散片）",
+    "price": 115.0,
     "url": "https://detail.zol.com.cn/cpu/index1179798.shtml",
     "buyUrl": "https://item.jd.com/10099506812718.html",
     "buyUrlKind": "jd",
@@ -766,13 +808,17 @@
     "threads": 4,
     "coreSrc": "intel-ark",
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceSuspect": "京东¥189 偏离参考0.2倍",
-    "priceRaw": 899.0
+    "priceSource": "人工核对",
+    "priceRaw": 899.0,
+    "cpuPackage": "散片",
+    "priceText": "散片115.0",
+    "priceOld": 670.0,
+    "priceNote": "拆机散片+赠硅脂",
+    "nameFixed": "按商品标题修正（原：Intel 酷睿i3 8100）"
    },
    {
     "name": "Intel 酷睿i7 8700",
-    "price": 2140.0,
+    "price": 555.0,
     "url": "https://detail.zol.com.cn/cpu/index1177029.shtml",
     "buyUrl": "https://item.jd.com/10097348857761.html",
     "buyUrlKind": "jd",
@@ -784,9 +830,12 @@
     "threads": 12,
     "coreSrc": "intel-ark",
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceSuspect": "京东¥719 偏离参考0.3倍",
-    "priceRaw": 2859.0
+    "priceSource": "人工核对",
+    "priceRaw": 2859.0,
+    "cpuPackage": "散片",
+    "priceText": "散片555.0",
+    "priceOld": 2140.0,
+    "priceNote": "京东¥719 偏离参考0.3倍"
    },
    {
     "name": "AMD Ryzen 9 9950X3D",
@@ -805,7 +854,8 @@
      "basis": "淘宝价"
     },
     "priceSource": "淘宝",
-    "priceRaw": 5659.0
+    "priceRaw": 5659.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿i7 7700",
@@ -821,11 +871,12 @@
     "threads": 8,
     "coreSrc": "intel-ark",
     "priceSource": "淘宝",
-    "priceRaw": 3150.0
+    "priceRaw": 3150.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿i5 8400",
-    "price": 1270.0,
+    "price": 279.0,
     "url": "https://detail.zol.com.cn/cpu/index1177032.shtml",
     "buyUrl": "https://item.jd.com/10098278509304.html",
     "buyUrlKind": "jd",
@@ -837,13 +888,16 @@
     "threads": 6,
     "coreSrc": "intel-ark",
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceSuspect": "京东¥409 偏离参考0.2倍",
-    "priceRaw": 1689.0
+    "priceSource": "人工核对",
+    "priceRaw": 1689.0,
+    "cpuPackage": "散片",
+    "priceText": "散片279.0",
+    "priceOld": 1270.0,
+    "priceNote": "京东¥409 偏离参考0.2倍"
    },
    {
     "name": "Intel 酷睿i7 9700",
-    "price": 1950.0,
+    "price": 640.0,
     "url": "https://detail.zol.com.cn/cpu/index1269848.shtml",
     "buyUrl": "https://item.jd.com/10099452882387.html",
     "buyUrlKind": "jd",
@@ -854,13 +908,16 @@
     "threads": 8,
     "coreSrc": "vendor-spec",
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceSuspect": "京东¥964 偏离参考0.4倍",
-    "priceRaw": 2599.0
+    "priceSource": "人工核对",
+    "priceRaw": 2599.0,
+    "cpuPackage": "散片",
+    "priceText": "散片640.0",
+    "priceOld": 1950.0,
+    "priceNote": "京东¥964 偏离参考0.4倍"
    },
    {
-    "name": "Intel 酷睿i3 9100F",
-    "price": 600.0,
+    "name": "Intel 酷睿i3 9100F（散片）",
+    "price": 99.0,
     "url": "https://detail.zol.com.cn/cpu/index1277885.shtml",
     "buyUrl": "https://item.jd.com/10090395528085.html",
     "buyUrlKind": "jd",
@@ -871,9 +928,13 @@
     "threads": 4,
     "coreSrc": "vendor-spec",
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceSuspect": "京东¥159 偏离参考0.2倍",
-    "priceRaw": 799.0
+    "priceSource": "人工核对",
+    "priceRaw": 799.0,
+    "cpuPackage": "散片",
+    "priceText": "散片99.0",
+    "priceOld": 600.0,
+    "priceNote": "散片",
+    "nameFixed": "按商品标题修正（原：Intel 酷睿i3 9100F）"
    },
    {
     "name": "AMD Ryzen 5 9600",
@@ -888,7 +949,8 @@
     "socket": "Socket AM5",
     "jdStatus": "unverified",
     "priceSource": "京东",
-    "priceRaw": 1349.0
+    "priceRaw": 1349.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 7 7700X3D",
@@ -904,7 +966,8 @@
     "coreSrc": "vendor-spec",
     "jdStatus": "unverified",
     "priceSource": "京东",
-    "priceRaw": 2199.0
+    "priceRaw": 2199.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 9 5900XT",
@@ -919,7 +982,8 @@
     "socket": "Socket AM4",
     "jdStatus": "unverified",
     "priceSource": "京东",
-    "priceRaw": 2169.0
+    "priceRaw": 2169.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 7 5800XT",
@@ -935,7 +999,8 @@
     "coreSrc": "vendor-spec",
     "jdStatus": "unverified",
     "priceSource": "京东",
-    "priceRaw": 1599.0
+    "priceRaw": 1599.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 Ultra 5 250KF Plus",
@@ -950,7 +1015,8 @@
     "socket": "LGA 1851",
     "jdStatus": "unverified",
     "priceSource": "京东",
-    "priceRaw": 1449.0
+    "priceRaw": 1449.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 i7 14790F",
@@ -966,7 +1032,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 1819.0,
-    "priceRaw": 1819.0
+    "priceRaw": 1819.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "AMD Ryzen 5 5500X3D",
@@ -982,7 +1049,8 @@
     "coreSrc": "vendor-spec",
     "priceSource": "淘宝",
     "priceOld": 1199.0,
-    "priceRaw": 1199.0
+    "priceRaw": 1199.0,
+    "cpuPackage": "未标注"
    },
    {
     "name": "Intel 酷睿 Ultra 5 250K Plus",
@@ -998,7 +1066,8 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 1699.0,
-    "priceRaw": 1699.0
+    "priceRaw": 1699.0,
+    "cpuPackage": "未标注"
    }
   ]
  },
@@ -1567,8 +1636,8 @@
   "fetchedAt": "2026-11-26 18:53",
   "items": [
    {
-    "name": "金士顿FURY Beast 32GB（2×16GB）DDR5 6000（KF560C40BBK2-32）支持",
-    "price": 3799.0,
+    "name": "金士顿FURY Beast 超级野兽 EXPO DDR5 6000 C30 16GB×2",
+    "price": 4029.0,
     "url": "https://detail.zol.com.cn/memory/index1416323.shtml",
     "gen": "DDR5",
     "mhz": 6000,
@@ -1580,13 +1649,15 @@
     "buyUrl": "https://item.jd.com/10051267618440.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "京东",
-    "priceOld": 1899.0,
-    "priceRaw": 1899.0
+    "priceSource": "人工核对",
+    "priceOld": 3799.0,
+    "priceRaw": 1899.0,
+    "priceNote": "海力士颗粒，C30",
+    "nameFixed": "按商品页修正（原：金士顿FURY Beast 32GB（2×16GB）DDR5 6000（KF560C40BBK2-32）支持）"
    },
    {
-    "name": "威刚XPG 龙耀 D500G DDR5 6000 32GB(16GBx2)RGB炫光",
-    "price": 4189.0,
+    "name": "威刚XPG 龙耀 D500G 套装灯条 DDR5 6000 C28 32GB(16GB×2)",
+    "price": 4199.0,
     "url": "https://detail.zol.com.cn/memory/index1984422.shtml",
     "gen": "DDR5",
     "mhz": 6000,
@@ -1596,9 +1667,11 @@
     "capSrc": "title",
     "buyUrl": "https://item.jd.com/10095333698861.html",
     "buyUrlKind": "jd",
-    "priceSource": "京东",
-    "priceOld": 979.0,
-    "priceRaw": 979.0
+    "priceSource": "人工核对",
+    "priceOld": 4189.0,
+    "priceRaw": 979.0,
+    "sticks": 2,
+    "nameFixed": "按商品页修正（原：威刚XPG 龙耀 D500G DDR5 6000 32GB(16GBx2)RGB炫光）"
    },
    {
     "name": "金士顿FURY Beast 16GB DDR5 6000（KF560C40BB-16）支持",
@@ -1651,20 +1724,21 @@
     "priceRaw": 519.0
    },
    {
-    "name": "金百达银爵 8G DDR4 3600",
-    "price": 590.0,
+    "name": "金百达银爵 32GB（16GB×2）DDR5 6000 C36",
+    "price": 1929.0,
     "url": "https://detail.zol.com.cn/memory/index1465798.shtml",
-    "gen": "DDR4",
-    "mhz": 3600,
+    "gen": "DDR5",
+    "mhz": 6000,
     "onSale": "confirmed",
     "onSaleNote": "1家经销商",
-    "capGB": 8,
+    "capGB": 32,
     "capSrc": "title",
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DHt1hpvec1YFw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wV3AjRQckUmNm3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtEMtmvkFKJcrk9f%2BSi1d3flcMwA0dCiAn6ozXXstuyo1yltk%2B0Lu3vohgysoXpzJlnV8%2BrYD%2Bjpa9HT8hU%2Fn9U9HU1C68JWp3Mi7MkIVXVJh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796240070%40212cdba9_0e31_1a238405618_1b29%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
-    "priceSource": "估算",
-    "priceSuspect": "单价¥18/GB 偏离中位0.4倍",
-    "priceRaw": 145.0
+    "priceSource": "人工核对",
+    "priceRaw": 145.0,
+    "sticks": 2,
+    "nameFixed": "按京东标题修正（原：8G DDR4 3600）"
    },
    {
     "name": "芝奇幻锋戟 DDR5 64GB（2×32GB）DDR5 6400 科技银流线美",
@@ -1685,8 +1759,8 @@
     "priceRaw": 1794.0
    },
    {
-    "name": "威刚XPG 威龙 D300 DDR5 6000 C30 16GB 釉白双平台认",
-    "price": 1739.0,
+    "name": "威刚XPG 威龙 D300 DDR5 6000 C36 16GB 白色（长鑫颗粒）",
+    "price": 2099.0,
     "url": "https://detail.zol.com.cn/memory/index1984584.shtml",
     "gen": "DDR5",
     "mhz": 6000,
@@ -1697,25 +1771,11 @@
     "buyUrl": "https://item.jd.com/10096653994348.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "京东",
-    "priceOld": 415.0,
-    "priceRaw": 415.0
-   },
-   {
-    "name": "金百达银爵 16GB DDR4 3600",
-    "price": 1100.0,
-    "url": "https://detail.zol.com.cn/memory/index1465799.shtml",
-    "gen": "DDR4",
-    "mhz": 3600,
-    "onSale": "confirmed",
-    "onSaleNote": "1家经销商",
-    "capGB": 16,
-    "capSrc": "title",
-    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DHt1hpvec1YFw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0HSgNUT%2Bi2wV3AjRQckUmNm3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtEMtmvkFKJcrk9f%2BSi1d3flcMwA0dCiAn6ozXXstuyo1yltk%2B0Lu3vohgysoXpzJlnV8%2BrYD%2Bjpa9HT8hU%2Fn9U9HU1C68JWp3Mi7MkIVXVJh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796240070%40212cdba9_0e31_1a238405618_1b29%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
-    "buyUrlKind": "taobao",
-    "priceSource": "估算",
-    "priceSuspect": "单价¥17/GB 偏离中位0.3倍",
-    "priceRaw": 269.0
+    "priceSource": "人工核对",
+    "priceOld": 1739.0,
+    "priceRaw": 415.0,
+    "sticks": 1,
+    "nameFixed": "按商品页修正（原：威刚XPG 威龙 D300 DDR5 6000 C30 16GB 釉白双平台认）"
    },
    {
     "name": "长城台式机内存条 8GB DDR4 3200",
@@ -1735,7 +1795,7 @@
     "priceRaw": 269.0
    },
    {
-    "name": "七彩虹16GB DDR4 3200 8GB",
+    "name": "七彩虹 DDR4 3200 16GB（8GB×2 套装）",
     "price": 879.0,
     "url": "https://detail.zol.com.cn/memory/index1629093.shtml",
     "gen": "DDR4",
@@ -1749,7 +1809,9 @@
     "jdStatus": "unverified",
     "priceSource": "京东",
     "priceOld": 179.0,
-    "priceRaw": 179.0
+    "priceRaw": 179.0,
+    "sticks": 2,
+    "nameFixed": "原名称「16GB DDR4 3200 8GB」自相矛盾"
    },
    {
     "name": "芝奇皇家戟 DDR5 6400 64GB（2×32GB）银色电镀镜面",
@@ -1769,8 +1831,8 @@
     "priceRaw": 2059.0
    },
    {
-    "name": "金士顿16GB DDR5 5600笔记本内存条",
-    "price": 1759.0,
+    "name": "金士顿 DDR5 5600 16GB 笔记本内存（SoDIMM 单条）",
+    "price": 2579.0,
     "url": "https://detail.zol.com.cn/memory/index1972805.shtml",
     "gen": "DDR5",
     "mhz": 5600,
@@ -1781,9 +1843,12 @@
     "buyUrl": "https://item.jd.com/100080925526.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "京东",
-    "priceOld": 429.0,
-    "priceRaw": 429.0
+    "priceSource": "人工核对",
+    "priceOld": 1759.0,
+    "priceRaw": 429.0,
+    "sticks": 1,
+    "priceNote": "笔记本内存，非台式机",
+    "nameFixed": "按商品页修正（原：金士顿16GB DDR5 5600笔记本内存条）"
    },
    {
     "name": "阿斯加特金伦加 TUF联名款 32GB 2×16GB DDR4 3200",
@@ -1818,8 +1883,8 @@
     "priceRaw": 1794.0
    },
    {
-    "name": "芝奇幻锋戟 DDR5 32GB 2×16GB DDR5 6800 黯雾黑",
-    "price": 4099.0,
+    "name": "芝奇幻锋戟 DDR5 6800 C34 32GB(16GB×2) 黯雾黑",
+    "price": 4708.85,
     "url": "https://detail.zol.com.cn/memory/index1985117.shtml",
     "buyUrl": "https://item.jd.com/100044083049.html",
     "buyUrlKind": "jd",
@@ -1829,9 +1894,11 @@
     "capGB": 32,
     "capSrc": "title",
     "jdStatus": "unverified",
-    "priceSource": "京东",
-    "priceOld": 949.0,
-    "priceRaw": 949.0
+    "priceSource": "人工核对",
+    "priceOld": 4099.0,
+    "priceRaw": 949.0,
+    "sticks": 2,
+    "nameFixed": "按商品页修正（原：芝奇幻锋戟 DDR5 32GB 2×16GB DDR5 6800 黯雾黑）"
    },
    {
     "name": "威刚XPG 威龙 D35 DDR4 3200 32GB 16GBx2  黑色",
@@ -1865,18 +1932,22 @@
     "priceRaw": 5399.0
    },
    {
-    "name": "新乐士屠龙勇士 RGB DDR5 白色 6000 CL28 64GB 2×32GB",
-    "price": 8299.0,
+    "name": "新乐士屠龙勇士 RGB DDR5 6000 C28 32GB(16GB×2)",
+    "price": 4139.0,
     "url": "https://detail.zol.com.cn/memory/index2182550.shtml",
     "buyUrl": "https://item.jd.com/100431397178.html",
     "buyUrlKind": "jd",
     "onSale": "confirmed",
     "gen": "DDR5",
     "mhz": 6000,
-    "capGB": 64,
+    "capGB": 32,
     "capSrc": "title",
-    "priceSource": "京东",
-    "priceRaw": 8299.0
+    "priceSource": "人工核对",
+    "priceRaw": 8299.0,
+    "sticks": 2,
+    "priceOld": 8299.0,
+    "priceNote": "原库记 64G(2×32G)，按实际改 32G",
+    "nameFixed": "按商品页修正（原：新乐士屠龙勇士 RGB DDR5 白色 6000 CL28 64GB 2×32GB）"
    },
    {
     "name": "新乐士屠龙勇士 RGB DDR5 白色 6000 CL28 32GB 2×16GB",
@@ -1894,19 +1965,23 @@
     "priceRaw": 4139.0
    },
    {
-    "name": "铭瑄 瑷雪 16GB DDR4 3200",
-    "price": 1049.0,
+    "name": "铭瑄瑷雪 DDR4 3200 32GB(16GB×2) 双平台兼容",
+    "price": 1799.0,
     "url": "https://detail.zol.com.cn/memory/index2181480.shtml",
     "buyUrl": "https://item.jd.com/10171904963298.html",
     "buyUrlKind": "jd",
     "onSale": "confirmed",
     "gen": "DDR4",
     "mhz": 3200,
-    "capGB": 16,
+    "capGB": 32,
     "capSrc": "title",
     "jdStatus": "unverified",
-    "priceSource": "京东",
-    "priceRaw": 1049.0
+    "priceSource": "人工核对",
+    "priceRaw": 1049.0,
+    "sticks": 2,
+    "priceOld": 1049.0,
+    "priceNote": "原库记 16G(8G×2)，按实际改 32G",
+    "nameFixed": "按商品页修正（原：铭瑄 瑷雪 16GB DDR4 3200）"
    },
    {
     "name": "铭瑄 瑷雪  16GB 8GB*2  DDR4 3200",
@@ -1934,8 +2009,7 @@
     "capGB": 32,
     "capSrc": "title",
     "jdStatus": "unverified",
-    "priceSource": "京东",
-    "priceSuspect": "单价¥42/GB 偏离中位0.3倍",
+    "priceSource": "人工核对",
     "priceRaw": 1329.0
    },
    {
@@ -2053,8 +2127,8 @@
     "priceRaw": 999.0
    },
    {
-    "name": "华南金牌X99-F8DPLUSC612芯片组",
-    "price": 928.0,
+    "name": "华南金牌 X99-F8D PLUS 双路主板",
+    "price": 978.0,
     "url": "https://detail.zol.com.cn/motherboard/index1897144.shtml",
     "memType": "8×DDR4 DIMM",
     "onSale": "confirmed",
@@ -2063,8 +2137,10 @@
     "buyUrlKind": "jd",
     "priceUpdated": true,
     "jdStatus": "unverified",
-    "priceSource": "京东",
-    "priceRaw": 928.0
+    "priceSource": "人工核对",
+    "priceRaw": 928.0,
+    "priceOld": 928.0,
+    "nameFixed": "按商品标题修正（原：华南金牌X99-F8DPLUSC612芯片组）"
    },
    {
     "name": "华硕TUF GAMING B850M-PLUS WIFI高效供电解决",
@@ -2158,8 +2234,8 @@
     "priceRaw": 470.0
    },
    {
-    "name": "华硕TUF B360M-PLUS GAMING S强化型",
-    "price": 700.0,
+    "name": "华硕TUF B360M-PLUS GAMING S",
+    "price": 280.48,
     "url": "https://detail.zol.com.cn/motherboard/index1222920.shtml",
     "chipset": "Intel B360",
     "memType": "4×DDR4 DIMM",
@@ -2168,9 +2244,10 @@
     "buyUrl": "https://item.jd.com/10089909575610.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceSuspect": "京东¥292 偏离参考0.3倍",
-    "priceRaw": 879.0
+    "priceSource": "人工核对",
+    "priceRaw": 879.0,
+    "priceOld": 700.0,
+    "nameFixed": "按商品标题修正（原：华硕TUF B360M-PLUS GAMING S强化型）"
    },
    {
     "name": "微星B450M MORTAR MAX迫击炮",
@@ -2232,8 +2309,8 @@
     "priceRaw": 2699.0
    },
    {
-    "name": "华硕P8B75-V全固态电容",
-    "price": 620.0,
+    "name": "华硕P8B75-V",
+    "price": 118.0,
     "url": "https://detail.zol.com.cn/motherboard/index318872.shtml",
     "chipset": "Intel B75",
     "memType": "4×DDR3 DIMM",
@@ -2242,9 +2319,10 @@
     "buyUrl": "https://item.jd.com/10093400261989.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceSuspect": "京东¥118 偏离参考0.2倍",
-    "priceRaw": 779.0
+    "priceSource": "人工核对",
+    "priceRaw": 779.0,
+    "priceOld": 620.0,
+    "nameFixed": "按商品标题修正（原：华硕P8B75-V全固态电容）"
    },
    {
     "name": "华硕ROG STRIX B850-E GAMING WIFI",
@@ -2396,8 +2474,8 @@
     "priceRaw": 999.0
    },
    {
-    "name": "华硕PRIME Z370-P双原生M.2",
-    "price": 760.0,
+    "name": "华硕Z370-P（多代CPU兼容扩展板）",
+    "price": 224.03,
     "url": "https://detail.zol.com.cn/motherboard/index1184289.shtml",
     "chipset": "Intel Z370",
     "memType": "4×DDR4 DIMM",
@@ -2406,9 +2484,10 @@
     "buyUrl": "https://item.jd.com/10088894779457.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceSuspect": "京东¥239 偏离参考0.3倍",
-    "priceRaw": 949.0
+    "priceSource": "人工核对",
+    "priceRaw": 949.0,
+    "priceOld": 760.0,
+    "nameFixed": "按商品标题修正（原：华硕PRIME Z370-P双原生M.2）"
    },
    {
     "name": "微星MPG Z890 EDGE TI WIFI16+1+1+1路智能供电",
@@ -2673,16 +2752,16 @@
    },
    {
     "name": "华硕ROG MAXIMUS Z790 EXTREME",
-    "price": 8000.0,
+    "price": 2499.0,
     "url": "https://detail.zol.com.cn/motherboard/index1429480.shtml",
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DqPjuLPEHHkZw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wVhfF8cP%2Fi%2F9q3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOhiV569D5RlgOCrxgt8PuTxwoxdq%2BjNU9ffZY3XlITt7NAacvq%2BAL6%2ByG%2Bs5UsNzZNMLpGPMZ%2FYoFjdhWO9xT7jXrMPHV0%2F3mgASU54Sexxti%2FARjdUyGUghhQs2DjqgEA%3D%3D&union_lens=lensId%3AMAPI%401796240242%4021364bf3_0d90_1a23842f908_4094%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
     "onSale": "confirmed",
     "chipset": "Intel Z790",
     "memType": "4×DDR5 DIMM",
-    "priceSource": "估算",
-    "priceSuspect": "淘宝¥2499 偏离参考0.2倍",
-    "priceRaw": 9999.0
+    "priceSource": "人工核对",
+    "priceRaw": 9999.0,
+    "priceOld": 8000.0
    },
    {
     "name": "华硕PRIME H510M-K",
@@ -2765,7 +2844,7 @@
     "priceRaw": 929.0
    },
    {
-    "name": "华硕SABERTOOTH X99",
+    "name": "华硕X99-E WS/USB3.1 工作站主板（支持E5 V4）",
     "price": 5998.0,
     "url": "https://detail.zol.com.cn/motherboard/index398194.shtml",
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DFJOVtIMCaYhw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0HSgNUT%2Bi2wV4Aad2wG5tPu3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOkiTUkKqZiq8KVOig5Fjbt48eqeyvO4%2FKQ7wQIN%2FWk2965JJkAKrL%2FYiN1iHNNMIlVEa23BiJn9rrTKET04rKeqN7FzLxu%2FKc0v3QDGJFCqZGITF0g23SGVxKmPmpIKZsA%3D%3D&union_lens=lensId%3AMAPI%401796240433%400b0b3226_0d9c_1a23845e26a_2dd8%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
@@ -2773,9 +2852,11 @@
     "onSale": "confirmed",
     "chipset": "Intel X99",
     "memType": "8×DDR4 DIMM",
-    "priceSource": "淘宝",
+    "priceSource": "人工核对",
     "priceOld": 3699.0,
-    "priceRaw": 3699.0
+    "priceRaw": 3699.0,
+    "priceSuspect": "停产老平台，实际成交价差异大",
+    "nameFixed": "按商品标题修正（原：华硕SABERTOOTH X99）"
    },
    {
     "name": "微星MAG B850M MORTAR MAX WIFI",
@@ -2792,15 +2873,16 @@
    },
    {
     "name": "华硕ROG MAXIMUS Z890 HERO",
-    "price": 800.0,
+    "price": 1887.0,
     "url": "https://detail.zol.com.cn/motherboard/index2109726.shtml",
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DqSkrAuckRHZw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0PBSYqJsfVWn8dCVVHEn%2B9G3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOuZ8ORYUOdpXftqXnndfU0nx3RT9PHz9sUB9utOgei87azjTKPwnw2S4RNMoDv2iTGN6hkMvDMyP4PdrL9r02xhrnkm0Keht95BdSDSSQHhpfp7YCGdRykHPZMUUR31Kpg%3D%3D&union_lens=lensId%3AMAPI%401796322352%40212b8108_0e71_1a23d27dc8b_7f7f%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
     "onSale": "confirmed",
     "chipset": "Intel Z890",
     "memType": "4×DDR5 DIMM",
-    "priceSource": "估算",
-    "priceRaw": 999.0
+    "priceSource": "人工核对",
+    "priceRaw": 999.0,
+    "priceOld": 800.0
    },
    {
     "name": "华硕TUF GAMING B850M-PLUS",
@@ -3403,7 +3485,7 @@
    },
    {
     "name": "海韵SPX750",
-    "price": 120.0,
+    "price": 1099.0,
     "url": "https://detail.zol.com.cn/power/index1907458.shtml",
     "watt": 650,
     "cert": "金牌",
@@ -3416,9 +3498,9 @@
     "buyUrl": "https://item.jd.com/100013494019.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceSuspect": "SFX 750W 金牌实价通常 ¥600-900，页面参考价 ¥149 明显偏低",
-    "priceRaw": 149.0
+    "priceSource": "人工核对",
+    "priceRaw": 149.0,
+    "priceOld": 120.0
    },
    {
     "name": "航嘉WD750EVO",
@@ -4153,7 +4235,7 @@
     "priceRaw": 1099.0
    },
    {
-    "name": "华硕ROG GR801幻世神 曲面豪华版强",
+    "name": "华硕ROG GR801 幻世神 曲面豪华版 黑（含灯板）",
     "price": 2349.0,
     "url": "https://detail.zol.com.cn/case/index2170761.shtml",
     "caseType": "台式机箱（中塔）",
@@ -4162,12 +4244,13 @@
     "buyUrl": "https://item.jd.com/10214676873260.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "京东",
-    "priceRaw": 2349.0
+    "priceSource": "人工核对",
+    "priceRaw": 2349.0,
+    "nameFixed": "按商品页修正（原：华硕ROG GR801幻世神 曲面豪华版强）"
    },
    {
-    "name": "华硕ROG GR701 创世神",
-    "price": 3011.25,
+    "name": "华硕 ROG GR701 创世神 黑 + EPC刃界1200W 套装",
+    "price": 5011.25,
     "url": "https://detail.zol.com.cn/case/index1466473.shtml",
     "caseType": "玻璃侧透机箱",
     "onSale": "confirmed",
@@ -4175,8 +4258,11 @@
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DnCNEtw4isLJw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0PBSYqJsfVWn7WwzhSJcnrK3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOm7wMz28u7hITZqTv%2BCDh9xFdMG3X%2Bg2S1eA%2BwfbR8UnpAZB6TO%2B2Kwm8o0DP3AHeiuP3WiJbhEXz5eY3iEI1Nvef749YzFxwTQHcHCG1j4AZyX4%2FM8gcEzH2sIRVCbBYw%3D%3D&union_lens=lensId%3AMAPI%401796322498%4021677e78_0e9f_1a23d2a1969_cb28%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
     "priceUpdated": true,
-    "priceSource": "天猫",
-    "priceRaw": 3011.0
+    "priceSource": "人工核对",
+    "priceRaw": 3011.0,
+    "priceOld": 3011.25,
+    "priceNote": "机箱+1200W电源套装价",
+    "nameFixed": "按商品标题修正（原：华硕ROG GR701 创世神）"
    },
    {
     "name": "微星PAG PANO M110L 水晶塔侧透机",
@@ -4412,20 +4498,6 @@
   "fetchedAt": "2026-11-26 18:53",
   "items": [
    {
-    "name": "致态TiPlus7100（512GB）",
-    "price": 499.0,
-    "url": "https://detail.zol.com.cn/solid_state_drive/index1432186.shtml",
-    "capGB": 512,
-    "form": "M.2 PCIe接口",
-    "onSale": "confirmed",
-    "onSaleNote": "2家经销商",
-    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DzUnMQ93joqNw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVq%2F8BuP6M3awu3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOqRFS%2B36gLvqe8ot76xOX4LZ6uPdo4DdCB5vYA1G2ZereSLjDuWGzFOmvOn45MdwJdc9MiFsVf4CMHrri%2Bx6XGYTZZZOzrYJfob5EIatR4rwh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796250790%402132db66_0e34_1a238e3e9e0_d14d%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
-    "buyUrlKind": "taobao",
-    "priceSource": "淘宝",
-    "priceOld": 359.0,
-    "priceRaw": 359.0
-   },
-   {
     "name": "金士顿NV3 （500GB）",
     "price": 799.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2104246.shtml",
@@ -4561,24 +4633,10 @@
     "priceRaw": 319.0
    },
    {
-    "name": "金士顿NV2 NVMe（250GB）",
-    "price": 460.0,
-    "url": "https://detail.zol.com.cn/solid_state_drive/index1432504.shtml",
-    "capGB": 250,
-    "form": "M.2 PCIe接口",
-    "onSale": "confirmed",
-    "onSaleNote": "6家经销商",
-    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3Dzb5COEGBrmBw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0IaVHTCxm8yF7WwzhSJcnrK3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOgq%2FlP1jZUiCu5Hb7gRmA0ibLLIGpaG7rHQM9%2F8Uc5znlFJcr2EAZAWwEDMtKjblohU2i90%2BeioRh8ELe6alktf%2FqdLfBl8YMGFJguW6aydRhm7pd6YFL1qf389GtiWo0aJn5AyUbPoV&union_lens=lensId%3AMAPI%401796323498%400b52218b_0e96_1a23d395a5a_1e6b%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
-    "buyUrlKind": "taobao",
-    "priceSource": "估算",
-    "priceSuspect": "天猫¥1299 偏离参考6.9倍",
-    "priceRaw": 189.0
-   },
-   {
-    "name": "Colorful CF500 镭风（2TB）",
-    "price": 829.0,
+    "name": "Colorful CF500 镭风（960GB）",
+    "price": 629.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1466050.shtml",
-    "capGB": 2048,
+    "capGB": 960,
     "form": "M.2 PCIe接口",
     "onSale": "confirmed",
     "onSaleNote": "2家经销商",
@@ -4586,25 +4644,27 @@
     "buyUrl": "https://item.jd.com/10066591900553.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "京东",
-    "priceOld": 649.0,
-    "priceSuspect": "单价¥0.40/GB 偏离中位0.4倍",
-    "priceRaw": 649.0
+    "priceSource": "人工核对",
+    "priceOld": 829.0,
+    "priceRaw": 649.0,
+    "capFixed": "按商品标题修正（原 2048G）"
    },
    {
-    "name": "Acer宏碁 掠夺者 GM7 4TB",
-    "price": 3400.0,
+    "name": "Acer宏碁 掠夺者 GM7 1024GB",
+    "price": 2870.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1977301.shtml",
-    "capGB": 4096,
+    "capGB": 1024,
     "form": "M.2 PCIe接口",
     "onSale": "confirmed",
     "onSaleNote": "1家经销商",
     "capSrc": "title",
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D%2Fhjmha%2FO8iNw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVq8nGtf4wca023X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOtaV%2FTi6UHwExl%2F2KkWSXBvi0DEZ2DC2q7S0FolKMx1zxKnaJLQGEwMAUKToCRAzKsKlgMaA0reFB1i8dXovNPZXgpN6GvdzJli3O7YSoqOrUhqz6R9jZbhnJfj8zyBwTMfawhFUJsFj&union_lens=lensId%3AMAPI%401796250849%400b0fd71d_0d6f_1a238e4cfd8_1350%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
-    "priceSource": "估算",
-    "priceSuspect": "单价¥0.34/GB 偏离中位0.3倍",
-    "priceRaw": 1399.0
+    "priceSource": "人工核对",
+    "priceRaw": 1399.0,
+    "priceOld": 3400.0,
+    "capFixed": "按商品标题修正（原 4096G）",
+    "priceNote": "用户核对：Acer二手M.2固态 1TB掠夺者 GM7 ￥2870（疑似多件/二手）"
    },
    {
     "name": "Acer宏碁 掠夺者 GM7 512GB",
@@ -4759,20 +4819,20 @@
     "priceRaw": 199.0
    },
    {
-    "name": "铠侠VE10（4TB）",
+    "name": "铠侠VE10（1024GB）",
     "price": 1369.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2152431.shtml",
-    "capGB": 4096,
+    "capGB": 1024,
     "form": "m.2接口(nvme协议)",
     "onSale": "confirmed",
     "onSaleNote": "1家经销商",
     "capSrc": "title",
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DZBFKkiB%2FUGBw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0PeQ4hyrUvVqWYiHaNonGrW3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOgYs5RRFgtRYm40tSYrkbaZVaxZiQvSXj7QkI4KJuW4wb51h13H4KkpF46wTOugq5KOfHi59dgoeuGmlD%2B2hWVE6NVv6UgHMp1VXOZmGSAK7hm7pd6YFL1qf389GtiWo0aJn5AyUbPoV&union_lens=lensId%3AMAPI%401796250906%400b0fd71d_0d6f_1a238e5b049_3f8e%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
-    "priceSource": "天猫",
+    "priceSource": "人工核对",
     "priceOld": 3299.0,
-    "priceSuspect": "单价¥0.33/GB 偏离中位0.3倍",
-    "priceRaw": 3299.0
+    "priceRaw": 3299.0,
+    "capFixed": "按商品标题修正（原 4096G）"
    },
    {
     "name": "长城GW3500（512GB）",
@@ -4820,7 +4880,7 @@
    },
    {
     "name": "希捷酷玩520（1TB）",
-    "price": 499.0,
+    "price": 999.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2104253.shtml",
     "capGB": 1024,
     "form": "M.2 PCIe接口",
@@ -4829,9 +4889,9 @@
     "capSrc": "title",
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DT1zVP%2F%2B%2B5gpw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0PeQ4hyrUvVqSMYXlHgnavK3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOn2fljB49TxGfxtUeIK%2FYRAy%2B09oo%2BlC8cic4QYlwbg%2FBATGQfWAFkdjAYSIYWX05aP0lAcaLG0Fy4FxC9td5cvAuzyMbfmbXLph87w45wBIfp7YCGdRykHPZMUUR31Kpg%3D%3D&union_lens=lensId%3AMAPI%401796250877%400b51a47a_0e00_1a238e53d9a_b436%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
-    "priceSource": "天猫",
-    "priceSuspect": "单价¥0.49/GB 偏离中位0.4倍",
-    "priceRaw": 499.0
+    "priceSource": "人工核对",
+    "priceRaw": 499.0,
+    "priceOld": 499.0
    },
    {
     "name": "闪迪X400（128GB）",
@@ -4848,7 +4908,7 @@
     "priceRaw": 499.0
    },
    {
-    "name": "希捷酷鱼 SATA SSD（256MB）",
+    "name": "希捷酷鱼 SATA3 SSD 256GB",
     "price": 699.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2129299.shtml",
     "capGB": 256,
@@ -4858,9 +4918,10 @@
     "buyUrl": "https://item.jd.com/10128434353346.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "京东",
+    "priceSource": "人工核对",
     "priceOld": 229.0,
-    "priceRaw": 229.0
+    "priceRaw": 229.0,
+    "nameFixed": "按商品页修正（原：希捷酷鱼 SATA SSD（256MB））"
    },
    {
     "name": "长城GW7000 1TB",
@@ -4894,7 +4955,7 @@
     "priceRaw": 699.0
    },
    {
-    "name": "三星PM983a（7.68TB）",
+    "name": "三星PM983a 7.68TB 企业级固态（U.2 NVMe）",
     "price": 11799.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2171137.shtml",
     "capGB": 7864,
@@ -4905,9 +4966,11 @@
     "buyUrl": "https://item.jd.com/100332005814.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "京东",
+    "priceSource": "人工核对",
     "priceOld": 10699.0,
-    "priceRaw": 10699.0
+    "priceRaw": 10699.0,
+    "priceNote": "企业级服务器盘，全新零通电",
+    "nameFixed": "按商品标题修正（原：三星PM983a（7.68TB））"
    },
    {
     "name": "三星PM983a（960GB）",
@@ -4969,20 +5032,20 @@
     "priceRaw": 649.0
    },
    {
-    "name": "佰维NV7200（4TB）",
-    "price": 929.0,
+    "name": "佰维NV7200（1024GB）",
+    "price": 1399.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1994785.shtml",
-    "capGB": 4096,
+    "capGB": 1024,
     "form": "M.2 PCIe接口",
     "onSale": "confirmed",
     "onSaleNote": "1家经销商",
     "capSrc": "title",
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DZzWNd6MrfMtw4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0JNFgQry3Ub2L1hQlfAznyG3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOke7QJFbQTu%2BE6Zc6ovZRZdmCMYFTPjtL5ckeSlS2BaEOq4fXp258bnp3z1Hvleuf8paxrMbaclaNNBlGOUL5oY9aBRM7rPrpViVPHXme3Gsh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796251116%402132da66_0d9e_1a238e8e4ee_1e68%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
-    "priceSource": "天猫",
-    "priceOld": 1559.0,
-    "priceSuspect": "单价¥0.23/GB 偏离中位0.2倍",
-    "priceRaw": 1559.0
+    "priceSource": "人工核对",
+    "priceOld": 929.0,
+    "priceRaw": 1559.0,
+    "capFixed": "按商品标题修正（原 4096G）"
    },
    {
     "name": "佰维NV7200（500GB）",
@@ -5042,35 +5105,35 @@
     "priceRaw": 359.0
    },
    {
-    "name": "Lexar（雷克沙）NM710 500GB",
-    "price": 269.0,
+    "name": "Lexar（雷克沙）NM710 512GB",
+    "price": 539.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1450528.shtml",
-    "capGB": 500,
+    "capGB": 512,
     "form": "M.2 PCIe接口",
     "onSale": "confirmed",
     "onSaleNote": "1家经销商",
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D6KmWUOo%2FpyZw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVqBj2BsLX67aW3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOp2%2BcGudr2Z5ftqXnndfU0nLRznNRp2X4vvhx59tmITYzkbj%2FCvR%2FoD%2BogIjcCi7%2FVsgb%2BJBNSJSnNs5xz2WpweMOOuSmoIju21lW4NWNXggwmGyhPCFe2TGDF1NzTQoPw%3D%3D&union_lens=lensId%3AMAPI%401796250935%402150281d_0d9b_1a238e62102_7fb7%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
-    "priceSource": "淘宝",
-    "priceOld": 299.0,
-    "priceSuspect": "单价¥0.54/GB 偏离中位0.4倍",
-    "priceRaw": 299.0
+    "priceSource": "人工核对",
+    "priceOld": 269.0,
+    "priceRaw": 299.0,
+    "capFixed": "按商品标题修正（原 500G）"
    },
    {
-    "name": "长城GW600S（1TB）",
+    "name": "长城GW600S（512GB）",
     "price": 468.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2123673.shtml",
-    "capGB": 1024,
+    "capGB": 512,
     "form": "SATA3（6Gbps）",
     "onSale": "confirmed",
     "onSaleNote": "有电商链接",
     "capSrc": "title",
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DG5%2BTMynvL3tw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVqrAI%2Fv%2Fq1MUW3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOhT%2BDnd%2BsPatr%2BRtEVZG73u2t8bCnCyb11j7nS9NeoWsEtnKCBvlbeU2QbYkVVCG%2Bx%2FVZvcWujJ7XiH4m2ImyAV9hfuq2mDtL2exAZfmv7L%2FZyX4%2FM8gcEzH2sIRVCbBYw%3D%3D&union_lens=lensId%3AMAPI%401796250932%40213f048b_0f7b_1a238e614b9_b26c%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
-    "priceSource": "淘宝",
+    "priceSource": "人工核对",
     "priceOld": 399.0,
-    "priceSuspect": "单价¥0.46/GB 偏离中位0.4倍",
-    "priceRaw": 399.0
+    "priceRaw": 399.0,
+    "capFixed": "按商品标题修正（原 1024G）"
    },
    {
     "name": "Acer RE100（1TB）",
@@ -5089,18 +5152,18 @@
     "priceRaw": 359.0
    },
    {
-    "name": "致态TiPlus7100 2TB",
+    "name": "致态TiPlus7100 512GB",
     "price": 499.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index1432188.shtml",
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DzUnMQ93joqNw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0PeQ4hyrUvVq%2F8BuP6M3awu3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOqRFS%2B36gLvqe8ot76xOX4LZ6uPdo4DdCB5vYA1G2ZereSLjDuWGzFOmvOn45MdwJdc9MiFsVf4CMHrri%2Bx6XGYTZZZOzrYJfob5EIatR4rwh3%2FC0mPmfShBJHfTTaxjScYl7w3%2FA2kb&union_lens=lensId%3AMAPI%401796250790%402132db66_0e34_1a238e3e9e0_d14d%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
     "onSale": "confirmed",
-    "capGB": 2048,
+    "capGB": 512,
     "form": "M.2 PCIe接口",
-    "priceSource": "淘宝",
+    "priceSource": "人工核对",
     "priceOld": 899.0,
-    "priceSuspect": "单价¥0.24/GB 偏离中位0.2倍",
-    "priceRaw": 899.0
+    "priceRaw": 899.0,
+    "nameFixed": "按淘宝标题修正（原 2TB 实为 512G）"
    },
    {
     "name": "梵想S500 PRO 256GB",
@@ -5252,19 +5315,6 @@
     "priceRaw": 199.0
    },
    {
-    "name": "致态TiPlus7100 1TB",
-    "price": 499.0,
-    "url": "https://detail.zol.com.cn/solid_state_drive/index1432187.shtml",
-    "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3D2ULAPYnPDIdw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0IaVHTCxm8yF5ZgrgZz4iQK3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOqRFS%2B36gLvqe8ot76xOX4JgP1hempHNKE8e5uOb6UteuUXxmPbKiQhECsyZOeqz0vkK4qhXd9w%2BCs9yM2fCdaBduA9%2FEncClvApKXKeKxfGCn0WEYI%2BAl6w56xOKfL1JsYOae24fhW0&union_lens=lensId%3AMAPI%401796323459%40213116c7_0e35_1a23d38c050_5c58%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
-    "buyUrlKind": "taobao",
-    "onSale": "confirmed",
-    "capGB": 1024,
-    "form": "M.2 PCIe接口",
-    "priceSource": "淘宝",
-    "priceSuspect": "单价¥0.49/GB 偏离中位0.4倍",
-    "priceRaw": 499.0
-   },
-   {
     "name": "金士顿NV3 1TB",
     "price": 1299.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2104247.shtml",
@@ -5356,7 +5406,7 @@
     "priceRaw": 1399.0
    },
    {
-    "name": "朗科G901 1TB",
+    "name": "朗科G901 SATA 固态硬盘 1TB",
     "price": 2100.0,
     "url": "https://detail.zol.com.cn/solid_state_drive/index2183645.shtml",
     "buyUrl": "https://item.jd.com/10229375975029.html",
@@ -5364,8 +5414,9 @@
     "onSale": "confirmed",
     "capGB": 1024,
     "form": "M.2 SATA接口",
-    "priceSource": "京东",
-    "priceRaw": 2100.0
+    "priceSource": "人工核对",
+    "priceRaw": 2100.0,
+    "nameFixed": "按商品页修正（原：朗科G901 1TB）"
    },
    {
     "name": "朗科N6S 4TB",
@@ -5432,7 +5483,7 @@
    },
    {
     "name": "酷冷至尊Hyper 612 APEX双莫比乌斯风",
-    "price": 290.0,
+    "price": 324.57,
     "url": "https://detail.zol.com.cn/cooling_product/index2129894.shtml",
     "coolType": "风冷，热管，散热片",
     "onSale": "confirmed",
@@ -5440,8 +5491,9 @@
     "buyUrl": "https://item.jd.com/100189040564.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceRaw": 364.0
+    "priceSource": "人工核对",
+    "priceRaw": 364.0,
+    "priceOld": 290.0
    },
    {
     "name": "雅浚E3",
@@ -5769,30 +5821,32 @@
    },
    {
     "name": "超频三红海至尊版多平台CPU散热器",
-    "price": 100.0,
+    "price": 29.9,
     "url": "https://detail.zol.com.cn/cooling_product/index189906.shtml",
     "coolType": "风冷，散热片",
     "onSale": "confirmed",
     "onSaleNote": "2家经销商",
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DQm%2BWlj0matZw4vFB6t2Z2ueEDrYVVa64juWlisr3dOdyINtkUhsv0JehkWBjUiHvmLZdsaM3UA%2B3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOgjE6nG6b5TGMOGA%2BcQQI0Cy7xohoaLiRLEGNyoBtfYuhz5OYXPV8ma97lTNNLHJ0BXenf29X0M61WzjFhOtDrIh5aMaICTGjsU3iSbeMFn2fp7YCGdRykHPZMUUR31Kpg%3D%3D&union_lens=lensId%3AMAPI%401796252593%40213f0b36_0e0a_1a238ff6c5f_4cc0%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
-    "priceSource": "估算",
-    "priceRaw": 119.0
+    "priceSource": "人工核对",
+    "priceRaw": 119.0,
+    "priceOld": 100.0
    },
    {
     "name": "利民AQUA ELITE 240 BLACK V3双平台兼容",
-    "price": 210.0,
+    "price": 269.41,
     "url": "https://detail.zol.com.cn/cooling_product/index2004653.shtml",
     "coolType": "水冷",
     "onSale": "confirmed",
     "onSaleNote": "1家经销商",
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DOxrtu4Z5t%2F1w4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0JehkWBjUiHvVSG%2Bc1h4z9i3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOrK6n%2BYql3b%2FibBcB0sJasVxt5AvNDWkEGqrYK6SEjeV45JfS0QD1oIj9SwRaePWEcOw0vyFo8ouDVqoisq2s%2F7Wb%2BQaAQ6cxcRIWXVHptZmOQ001NTFeHmw56xOKfL1JsYOae24fhW0&union_lens=lensId%3AMAPI%401796252630%400bbb3184_0e05_1a238fffee4_757a%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
-    "priceSource": "估算",
-    "priceRaw": 259.0
+    "priceSource": "人工核对",
+    "priceRaw": 259.0,
+    "priceOld": 210.0
    },
    {
-    "name": "华硕ROG龙王4 360 AMD联名版支持水",
+    "name": "华硕 ROG 龙王四代 360 水冷 AMD联名版",
     "price": 2649.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2179071.shtml",
     "coolType": "水冷",
@@ -5801,12 +5855,14 @@
     "buyUrl": "https://item.jd.com/10229491453474.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "京东",
-    "priceRaw": 2649.0
+    "priceSource": "人工核对",
+    "priceRaw": 2649.0,
+    "nameFixed": "按商品标题修正（原：华硕ROG龙王4 360 AMD联名版支持水）",
+    "priceConfirmed": "用户核对：龙王四代360水冷AMD联名版 ¥2649"
    },
    {
     "name": "酷冷至尊挑战者SE ARGB 3DHP两热管散热器金属顶盖",
-    "price": 80.0,
+    "price": 79.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2152201.shtml",
     "coolType": "风冷",
     "onSale": "confirmed",
@@ -5814,7 +5870,7 @@
     "buyUrl": "https://item.jd.com/10186712649253.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "估算",
+    "priceSource": "人工核对",
     "priceRaw": 99.0
    },
    {
@@ -5833,7 +5889,7 @@
    },
    {
     "name": "利民FROZEN WARFRAME 360 BLACK ARGB模块化可拆液",
-    "price": 370.0,
+    "price": 478.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2111863.shtml",
     "coolType": "水冷",
     "onSale": "confirmed",
@@ -5841,12 +5897,13 @@
     "buyUrl": "https://item.jd.com/100078463792.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceRaw": 459.0
+    "priceSource": "人工核对",
+    "priceRaw": 459.0,
+    "priceOld": 370.0
    },
    {
     "name": "瓦尔基里CQ125 ARGB BLACK6根6mm高性能热管",
-    "price": 100.0,
+    "price": 110.67,
     "url": "https://detail.zol.com.cn/cooling_product/index2153721.shtml",
     "coolType": "风冷，热管，散热片",
     "onSale": "confirmed",
@@ -5854,8 +5911,9 @@
     "buyUrl": "https://item.jd.com/100295797218.html",
     "buyUrlKind": "jd",
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceRaw": 129.0
+    "priceSource": "人工核对",
+    "priceRaw": 129.0,
+    "priceOld": 100.0
    },
    {
     "name": "利民FS140 霜灵AGHP热管",
@@ -5900,7 +5958,7 @@
    },
    {
     "name": "利民AQUA ELITE 240 WHITE V2 ARGB双平台兼容",
-    "price": 200.0,
+    "price": 259.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2004652.shtml",
     "coolType": "水冷",
     "onSale": "confirmed",
@@ -5909,8 +5967,9 @@
     "buyUrlKind": "jd",
     "priceUpdated": true,
     "jdStatus": "unverified",
-    "priceSource": "估算",
-    "priceRaw": 255.0
+    "priceSource": "人工核对",
+    "priceRaw": 255.0,
+    "priceOld": 200.0
    },
    {
     "name": "VALKYRIE（瓦尔基里）SL125 VALKYRIE",
@@ -6051,14 +6110,15 @@
    },
    {
     "name": "利民FROZEN WARFRAME 360 BLACK",
-    "price": 360.0,
+    "price": 419.0,
     "url": "https://detail.zol.com.cn/cooling_product/index2111867.shtml",
     "buyUrl": "https://s.click.taobao.com/t?e=m%3D2%26s%3DwsxaW26HtH5w4vFB6t2Z2ueEDrYVVa64Dne87AjQPk9yINtkUhsv0JehkWBjUiHv6gUq%2Fu52mlu3X1ppMM1K6W43HgsOowWtE8vsFAIYQZxrXvJ6%2BqFxFKAWqcsq3MkwFBoMXOGuG5DkaqczTKGnOrK6n%2BYql3b%2FibBcB0sJasXrOpQRkdyRw%2BDj0ZAbfUePfH4oWpe3TlrBER6rKuRk3SOssIU2DeI%2F8QhMVASdXuY%2BAWgGjH60eB2WbQNXH7TYxwIZ5nwpz7ew56xOKfL1JsYOae24fhW0&union_lens=lensId%3AMAPI%401796252616%400bbb3184_0e05_1a238ffc6ca_6b5b%4001%40eyJmbG9vcklkIjo4MDMwOX0ie",
     "buyUrlKind": "taobao",
     "onSale": "confirmed",
     "coolType": "水冷",
-    "priceSource": "估算",
-    "priceRaw": 449.0
+    "priceSource": "人工核对",
+    "priceRaw": 449.0,
+    "priceOld": 360.0
    },
    {
     "name": "利民AQUA ELITE 360 ARGB M12Q",

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>缺链接机型 · 18 台</title>
+<style>
+*{box-sizing:border-box}
+body{font:13.5px/1.6 -apple-system,"Microsoft YaHei",sans-serif;margin:0;padding:18px;background:#f4f6f9;color:#1f2937}
+h1{font-size:19px;margin:0 0 5px}
+.sub{color:#64748b;font-size:12.5px;line-height:1.85;margin-bottom:12px}
+.sub b{color:#dc2626}
+.bar{position:sticky;top:0;z-index:20;background:#fff;padding:10px 14px;border-radius:9px;
+     box-shadow:0 2px 12px rgba(0,0,0,.1);margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:13px inherit;padding:8px 16px;border:0;border-radius:6px;cursor:pointer;font-weight:600}
+#gen{background:#2563eb;color:#fff} #gen:hover{background:#1d4ed8}
+#clr{background:#e8eaed;color:#374151}
+#cnt{color:#059669;font-weight:700}
+#saved{color:#9ca3af;font-size:11px}
+table{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border-radius:9px;overflow:hidden;
+      box-shadow:0 1px 4px rgba(0,0,0,.07)}
+th{background:#eaeff6;text-align:left;padding:10px 7px;font-size:11px;font-weight:700;color:#3d4b60;
+   border-bottom:2px solid #d6dde8;white-space:nowrap}
+td{padding:8px 7px;border-bottom:1px solid #f0f2f5;vertical-align:middle}
+tr:hover td{background:#fafcff}
+tr.done td{background:#f0fdf4}
+.sid{font-family:ui-monospace,Consolas,monospace;color:#2563eb;font-weight:700;font-size:12px;white-space:nowrap}
+.cat{color:#7b8794;font-size:11px;white-space:nowrap}
+.nm{max-width:215px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.spec{color:#64748b;font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{color:#7b8794;font-size:11px;white-space:nowrap;max-width:90px;overflow:hidden;text-overflow:ellipsis}
+.inp{padding:5px 7px;border:1px solid #d5dce6;border-radius:5px;font:12.5px inherit;width:100%}
+.inp:focus{outline:2px solid #93c5fd;border-color:#3b82f6;background:#f0f9ff}
+.f-url{min-width:220px;color:#475569;font-size:11.5px}
+.f-note{min-width:100px;color:#475569}
+#out{width:100%;height:140px;margin-top:14px;padding:11px;border:1px solid #d5dce6;border-radius:7px;
+     font:12.5px/1.65 ui-monospace,Consolas,monospace;display:none;background:#fbfcfd}
+</style></head><body>
+
+<h1>缺链接机型</h1>
+<div class="sub">
+这 <b>18</b> 台笔记本没有京东商品链接（其余 181 台有）。<br>
+<b>把京东商品链接粘到「链接」列</b>就行。找不到的就填「停产」「买不到」或「不确定」。<br>
+每次输入自动保存，填完点「生成文本」发我。
+</div>
+
+<div class="bar">
+  <button id="gen">生成文本</button>
+  <button id="clr">清空</button>
+  <span id="cnt">已填 0</span>
+  <span id="saved"></span>
+</div>
+
+<table>
+<thead><tr>
+  <th>序号</th><th>品类</th><th>名称</th><th>价格</th><th>规格</th><th>芯片</th>
+  <th>京东商品链接</th><th>备注</th>
+</tr></thead>
+<tbody>
+<tr data-id="K01">
+  <td class="sid">K01</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="机械革命 无界 14X">机械革命 无界 14X</td>
+  <td class="num">3000</td>
+  <td class="spec" title="R7 H255 · 16G + 512G">R7 H255 · 16G + 512G</td>
+  <td class="chip">R7 H255</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K02">
+  <td class="sid">K02</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新 Air15 2026">联想小新 Air15 2026</td>
+  <td class="num">3786</td>
+  <td class="spec" title="酷睿5 320 · 16G + 512G">酷睿5 320 · 16G + 512G</td>
+  <td class="chip">酷睿5 320</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K03">
+  <td class="sid">K03</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="戴尔灵越 15 2026">戴尔灵越 15 2026</td>
+  <td class="num">4164</td>
+  <td class="spec" title="Ultra 5-225H · 16G">Ultra 5-225H · 16G</td>
+  <td class="chip">Ultra 5 225H</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K04">
+  <td class="sid">K04</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华硕无畏 16SE 2026">华硕无畏 16SE 2026</td>
+  <td class="num">4249</td>
+  <td class="spec" title="酷睿5 320 · 16G + 512G">酷睿5 320 · 16G + 512G</td>
+  <td class="chip">酷睿5 320</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K05">
+  <td class="sid">K05</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华为 MateBook D16">华为 MateBook D16</td>
+  <td class="num">4589</td>
+  <td class="spec" title="i5-13420H · 16G + 1TB">i5-13420H · 16G + 1TB</td>
+  <td class="chip">i5-13420H</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K06">
+  <td class="sid">K06</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="荣耀 X14 战斗版 2026">荣耀 X14 战斗版 2026</td>
+  <td class="num">4607</td>
+  <td class="spec" title="酷睿5 320 · 16G + 512G">酷睿5 320 · 16G + 512G</td>
+  <td class="chip">酷睿5 320</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K07">
+  <td class="sid">K07</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="惠普战 66 八代锐龙版">惠普战 66 八代锐龙版</td>
+  <td class="num">5009</td>
+  <td class="spec" title="R7 H255 · 16G + 512G">R7 H255 · 16G + 512G</td>
+  <td class="chip">R7 H255</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K08">
+  <td class="sid">K08</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新 Air14 柔光版">联想小新 Air14 柔光版</td>
+  <td class="num">5100</td>
+  <td class="spec" title="Ultra 5 226V · 16G + 512G（原价 6799）">Ultra 5 226V · 16G + 512G（原价 6799）</td>
+  <td class="chip">Ultra 5 226V</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K09">
+  <td class="sid">K09</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新 16">联想小新 16</td>
+  <td class="num">5192</td>
+  <td class="spec" title="R7 H255 · 16G + 512G（页面 6689）">R7 H255 · 16G + 512G（页面 6689）</td>
+  <td class="chip">R7 H255</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K10">
+  <td class="sid">K10</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="Redmi Book Pro 14">Redmi Book Pro 14</td>
+  <td class="num">6799</td>
+  <td class="spec" title="U5-338H · 32G + 1TB（首销 7999）">U5-338H · 32G + 1TB（首销 7999）</td>
+  <td class="chip">Ultra 5 338H</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K11">
+  <td class="sid">K11</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="华硕天选 7">华硕天选 7</td>
+  <td class="num">6799</td>
+  <td class="spec" title="R7 H260 · 16G + 512G · RTX 5050 · 2.5K 165Hz OLED">R7 H260 · 16G + 512G · RTX 5050 · 2.5K 165Hz OLED</td>
+  <td class="chip">R7 H260</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K12">
+  <td class="sid">K12</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="隐星 P16 Pro">隐星 P16 Pro</td>
+  <td class="num">8237</td>
+  <td class="spec" title="Ultra 7 251HX · 16G + 1TB · RTX 5060 · 2.5K 180Hz">Ultra 7 251HX · 16G + 1TB · RTX 5060 · 2.5K 180Hz</td>
+  <td class="chip">Ultra 7 251HX</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K13">
+  <td class="sid">K13</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="暗影精灵 Pro 15">暗影精灵 Pro 15</td>
+  <td class="num">8698</td>
+  <td class="spec" title="Ultra 7 255HX · 16G + 512G · RTX 5060 · 15.3 寸 180Hz">Ultra 7 255HX · 16G + 512G · RTX 5060 · 15.3 寸 180Hz</td>
+  <td class="chip">Ultra 7 255HX</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K14">
+  <td class="sid">K14</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命 极光 X">机械革命 极光 X</td>
+  <td class="num">9287</td>
+  <td class="spec" title="U7-251HX · 16G + 1TB · RTX 5060 · 300Hz">U7-251HX · 16G + 1TB · RTX 5060 · 300Hz</td>
+  <td class="chip">Ultra 7 251HX</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K15">
+  <td class="sid">K15</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命 耀世 18 Pro">机械革命 耀世 18 Pro</td>
+  <td class="num">10299</td>
+  <td class="spec" title="Ultra 7 251HX · 16G + 1TB · RTX 5060 · 18 寸 180Hz">Ultra 7 251HX · 16G + 1TB · RTX 5060 · 18 寸 180Hz</td>
+  <td class="chip">Ultra 7 251HX</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K16">
+  <td class="sid">K16</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="机械革命 苍龙 18 Pro">机械革命 苍龙 18 Pro</td>
+  <td class="num">12124</td>
+  <td class="spec" title="R9-9955HX · 16G + 1TB · RTX 5070 12G · 2.5K 180Hz">R9-9955HX · 16G + 1TB · RTX 5070 12G · 2.5K 180Hz</td>
+  <td class="chip">R9-9955HX</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K17">
+  <td class="sid">K17</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="蛟龙16 Pro 2026 新模具（R9-8945HX/16G/1T/RTX5070/2.5K 300Hz 白）">蛟龙16 Pro 2026 新模具（R9-8945HX/16G/1T/RTX5070/2.5K 300Hz 白）</td>
+  <td class="num">12999</td>
+  <td class="spec" title="R9-8945HX · 16G + 1T · RTX 5070 16 寸 2560×1600 IPS 300Hz 100% DCI-P3">R9-8945HX · 16G + 1T · RTX 5070 16 寸 2560×1600 IPS 300Hz 100% DCI-P3</td>
+  <td class="chip">R9-8945HX</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="K18">
+  <td class="sid">K18</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="宏碁 暗影骑士·擎8 2026（i7-14650HX/16G/1T/RTX5060/2.5K 180Hz）">宏碁 暗影骑士·擎8 2026（i7-14650HX/16G/1T/RTX5060/2.5K 180Hz）</td>
+  <td class="num">11999</td>
+  <td class="spec" title="i7-14650HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 180Hz">i7-14650HX · 16G + 1T · RTX 5060 16 寸 2560×1600 IPS 180Hz</td>
+  <td class="chip">i7-14650HX</td>
+  <td><input type="text" class="inp f-url" placeholder="粘贴京东商品链接"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr>
+</tbody></table>
+
+<textarea id="out" readonly placeholder="点「生成文本」后显示并自动复制"></textarea>
+
+<script>
+const KEY = 'nolink_laptop_v1';
+const out = document.getElementById('out');
+const cntEl = document.getElementById('cnt');
+const savedEl = document.getElementById('saved');
+function rowData(tr) {
+  const o = {};
+  const u = tr.querySelector('.f-url'), m = tr.querySelector('.f-note');
+  if (u && u.value.trim()) o.u = u.value.trim();
+  if (m && m.value.trim()) o.m = m.value.trim();
+  return Object.keys(o).length ? o : null;
+}
+let t = null;
+function save() {
+  const data = {}; let n = 0;
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    const o = rowData(tr);
+    if (o) { data[tr.dataset.id] = o; n++; tr.classList.add('done'); }
+    else tr.classList.remove('done');
+  });
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e) {}
+  cntEl.textContent = '已填 ' + n;
+  savedEl.textContent = '✓ 已保存'; savedEl.style.color = '#059669';
+  clearTimeout(t); t = setTimeout(() => savedEl.style.color = '#9ca3af', 1500);
+}
+function restore() {
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) {}
+  if (!data) return;
+  let n = 0;
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    const o = data[tr.dataset.id]; if (!o) return;
+    if (o.u) tr.querySelector('.f-url').value = o.u;
+    if (o.m) tr.querySelector('.f-note').value = o.m;
+    tr.classList.add('done'); n++;
+  });
+  if (n) { cntEl.textContent = '已填 ' + n; savedEl.textContent = '✓ 已恢复'; }
+}
+document.querySelectorAll('.inp').forEach(el => {
+  ['input','change','blur','keyup'].forEach(ev => el.addEventListener(ev, save));
+  el.addEventListener('paste', () => setTimeout(save, 40));
+});
+document.getElementById('gen').onclick = () => {
+  const lines = [];
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    const o = rowData(tr); if (!o) return;
+    const parts = [tr.dataset.id];
+    if (o.u) parts.push('链接=' + o.u);
+    if (o.m) parts.push('备注=' + o.m);
+    lines.push(parts.join(' | '));
+  });
+  if (!lines.length) { alert('还没填'); return; }
+  out.style.display = 'block'; out.value = lines.join('\n');
+  out.select(); try { document.execCommand('copy'); } catch(e) {}
+  alert('已复制 ' + lines.length + ' 条');
+};
+document.getElementById('clr').onclick = () => {
+  if (!confirm('清空？')) return;
+  document.querySelectorAll('.inp').forEach(el => el.value = '');
+  try { localStorage.removeItem(KEY); } catch(e) {}
+  out.style.display = 'none'; out.value = ''; save();
+};
+restore();
+window.addEventListener('beforeunload', save);
+</script>
+</body></html>

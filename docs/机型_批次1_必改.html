@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>机型核对 · 第1批（必改 4 台）</title>
+<style>
+*{box-sizing:border-box}
+body{font:13.5px/1.6 -apple-system,"Microsoft YaHei",sans-serif;margin:0;padding:18px;background:#f4f6f9;color:#1f2937}
+h1{font-size:19px;margin:0 0 5px}
+.sub{color:#64748b;font-size:12.5px;line-height:1.85;margin-bottom:12px}
+.bar{position:sticky;top:0;z-index:20;background:#fff;padding:10px 14px;border-radius:9px;
+     box-shadow:0 2px 12px rgba(0,0,0,.1);margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:13px inherit;padding:8px 16px;border:0;border-radius:6px;cursor:pointer;font-weight:600}
+#gen{background:#2563eb;color:#fff} #gen:hover{background:#1d4ed8}
+#clr{background:#e8eaed;color:#374151}
+#cnt{color:#059669;font-weight:700}
+#saved{color:#9ca3af;font-size:11px}
+table{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border-radius:9px;overflow:hidden;
+      box-shadow:0 1px 4px rgba(0,0,0,.07)}
+th{background:#eaeff6;text-align:left;padding:10px 7px;font-size:11px;font-weight:700;color:#3d4b60;
+   border-bottom:2px solid #d6dde8;white-space:nowrap}
+td{padding:8px 7px;border-bottom:1px solid #f0f2f5;vertical-align:middle}
+tr:hover td{background:#fafcff}
+tr.done td{background:#f0fdf4}
+.sid{font-family:ui-monospace,Consolas,monospace;color:#2563eb;font-weight:700;font-size:12px;white-space:nowrap}
+.cat{color:#7b8794;font-size:11px;white-space:nowrap}
+.nm{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.spec{color:#64748b;font-size:11px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{color:#7b8794;font-size:11px;white-space:nowrap;max-width:95px;overflow:hidden;text-overflow:ellipsis}
+.why{color:#b91c1c;font-size:11.5px;max-width:220px;line-height:1.45;font-weight:500}
+.lk a{display:inline-block;padding:3px 9px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:600}
+.lk .jd{background:#e4393c;color:#fff}
+.lk .none{color:#cbd5e1}
+.inp{padding:5px 7px;border:1px solid #d5dce6;border-radius:5px;font:12.5px inherit;width:100%}
+.inp:focus{outline:2px solid #93c5fd;border-color:#3b82f6;background:#f0f9ff}
+.f-name{min-width:118px}
+.f-price{min-width:60px;text-align:right}
+.f-spec{min-width:108px}
+.f-note{min-width:90px;color:#475569}
+#out{width:100%;height:150px;margin-top:14px;padding:11px;border:1px solid #d5dce6;border-radius:7px;
+     font:12.5px/1.65 ui-monospace,Consolas,monospace;display:none;background:#fbfcfd}
+</style></head><body>
+
+<h1>机型核对 · 第1批（必改 4 台）</h1>
+<div class="sub"><b>第 1 批：必改项（P0）</b>　共 <b>4</b> 台<br>
+这些都是「不补就没法用」的问题：名称缺型号、缺芯片、缺价格。<br>
+点 <span style="background:#e4393c;color:#fff;padding:1px 6px;border-radius:3px;font-size:11px;font-weight:600">京东↗</span> 看商品页，填四列，留空即保持原样。</div>
+
+<div class="bar">
+  <button id="gen">生成文本</button>
+  <button id="clr">清空</button>
+  <span id="cnt">已填 0</span>
+  <span id="saved"></span>
+</div>
+
+<table>
+<thead><tr>
+  <th>序号</th><th>品类</th><th>名称（当前）</th><th>价格</th><th>规格</th><th>芯片</th>
+  <th>问题</th><th>链接</th><th>正确名称</th><th>实价</th><th>规格</th><th>备注</th>
+</tr></thead>
+<tbody>
+<tr data-id="M01">
+  <td class="sid">M01</td>
+  <td class="cat">游戏本</td>
+  <td class="nm" title="雷神 猎刃S">雷神 猎刃S</td>
+  <td class="num">12599</td>
+  <td class="spec" title="R7-7745HX · 32G + 1T · RTX 5070 16 寸 2560×1600 IPS 240Hz 100% DCI-P3">R7-7745HX · 32G + 1T · RTX 5070 16 寸 2560×1600 IPS 240Hz 100% DCI-P3</td>
+  <td class="chip">R7-7745HX</td>
+  <td class="why">名称只有「雷神 猎刃S」，缺具体型号</td>
+  <td class="lk"><a href="https://item.m.jd.com/product/10172531993595.html" target="_blank" rel="noopener" class="jd">京东↗</a></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="M02">
+  <td class="sid">M02</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="华为MateBook Fold 非凡大师（32G）">华为MateBook Fold 非凡大师（32G）</td>
+  <td class="num">23999</td>
+  <td class="spec" title="32G + 1T · 3296×2472 双层 OLED（柔性显示屏） 100% DCI-P3">32G + 1T · 3296×2472 双层 OLED（柔性显示屏） 100% DCI-P3</td>
+  <td class="chip">—</td>
+  <td class="why">缺芯片型号，无法判断性能</td>
+  <td class="lk"><span class="none">无链接</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="M03">
+  <td class="sid">M03</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="荣耀笔记本">荣耀笔记本</td>
+  <td class="num">4849</td>
+  <td class="spec" title="酷睿5 320 · 16G + 512G · 14 寸 1920×1200 LCD 60Hz">酷睿5 320 · 16G + 512G · 14 寸 1920×1200 LCD 60Hz</td>
+  <td class="chip">酷睿5 320</td>
+  <td class="why">名称只有「荣耀笔记本」，缺具体型号</td>
+  <td class="lk"><span class="none">无链接</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr><tr data-id="M04">
+  <td class="sid">M04</td>
+  <td class="cat">轻薄本</td>
+  <td class="nm" title="联想小新">联想小新</td>
+  <td class="num">4399</td>
+  <td class="spec" title="i5 1340P · 16G + 512G · 16 寸 1920×1200 IPS 60Hz">i5 1340P · 16G + 512G · 16 寸 1920×1200 IPS 60Hz</td>
+  <td class="chip">i5 1340P</td>
+  <td class="why">名称只有「联想小新」，缺具体型号</td>
+  <td class="lk"><span class="none">无链接</span></td>
+  <td><input type="text" class="inp f-name" placeholder="正确名称"></td>
+  <td><input type="text" class="inp f-price" placeholder="实价"></td>
+  <td><input type="text" class="inp f-spec" placeholder="规格"></td>
+  <td><input type="text" class="inp f-note" placeholder="备注"></td>
+</tr>
+</tbody></table>
+
+<textarea id="out" readonly placeholder="点「生成文本」后显示并自动复制"></textarea>
+
+<script>
+const KEY = '机型_批次1_必改_v1';
+const out = document.getElementById('out');
+const cntEl = document.getElementById('cnt');
+const savedEl = document.getElementById('saved');
+function rowData(tr) {
+  const o = {};
+  ['f-name','f-price','f-spec','f-note'].forEach((c,i) => {
+    const el = tr.querySelector('.' + c);
+    if (el && el.value.trim()) o[['n','p','s','m'][i]] = el.value.trim();
+  });
+  return Object.keys(o).length ? o : null;
+}
+let t = null;
+function save() {
+  const data = {}; let n = 0;
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    const o = rowData(tr);
+    if (o) { data[tr.dataset.id] = o; n++; tr.classList.add('done'); }
+    else tr.classList.remove('done');
+  });
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e) {}
+  cntEl.textContent = '已填 ' + n;
+  savedEl.textContent = '✓ 已保存 ' + new Date().toLocaleTimeString('zh-CN',{hour12:false});
+  savedEl.style.color = '#059669';
+  clearTimeout(t); t = setTimeout(() => savedEl.style.color = '#9ca3af', 1600);
+}
+function restore() {
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) {}
+  if (!data) return;
+  let n = 0;
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    const o = data[tr.dataset.id]; if (!o) return;
+    if (o.n) tr.querySelector('.f-name').value = o.n;
+    if (o.p) tr.querySelector('.f-price').value = o.p;
+    if (o.s) tr.querySelector('.f-spec').value = o.s;
+    if (o.m) tr.querySelector('.f-note').value = o.m;
+    tr.classList.add('done'); n++;
+  });
+  if (n) { cntEl.textContent = '已填 ' + n; savedEl.textContent = '✓ 已恢复'; }
+}
+document.querySelectorAll('.inp').forEach(el => {
+  ['input','change','blur','keyup'].forEach(ev => el.addEventListener(ev, save));
+  el.addEventListener('paste', () => setTimeout(save, 40));
+});
+document.getElementById('gen').onclick = () => {
+  const lines = [];
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    const o = rowData(tr); if (!o) return;
+    const parts = [tr.dataset.id];
+    if (o.n) parts.push('名称=' + o.n);
+    if (o.p) parts.push('价=' + o.p);
+    if (o.s) parts.push('规格=' + o.s);
+    if (o.m) parts.push('备注=' + o.m);
+    lines.push(parts.join(' | '));
+  });
+  if (!lines.length) { alert('还没填'); return; }
+  out.style.display = 'block'; out.value = lines.join('\n');
+  out.select(); try { document.execCommand('copy'); } catch(e) {}
+  alert('已复制 ' + lines.length + ' 条');
+};
+document.getElementById('clr').onclick = () => {
+  if (!confirm('清空？')) return;
+  document.querySelectorAll('.inp').forEach(el => el.value = '');
+  try { localStorage.removeItem(KEY); } catch(e) {}
+  out.style.display = 'none'; out.value = ''; save();
+};
+restore();
+window.addEventListener('beforeunload', save);
+</script>
+</body></html>
