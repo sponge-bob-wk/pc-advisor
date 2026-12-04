@@ -555,6 +555,15 @@ kbd{
   text-decoration:none;
 }
 a.mc-name:hover{text-decoration:underline}
+/* 2026-12-04：链接类型标记 —— 告诉用户点开是商品页还是参考页 */
+.lk-badge{
+  display:inline-block; margin-left:5px; padding:0 5px;
+  border-radius:3px; font-size:10px; font-weight:600;
+  vertical-align:1px; line-height:15px;
+}
+.lk-badge.lk-jd{background:#fdeaea; color:#c62828}
+.lk-badge.lk-zol{background:#eef2f7; color:#7b8794}
+
 .mc-cat{
   flex:0 0 auto;
   font-size:11px;

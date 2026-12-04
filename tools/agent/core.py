@@ -2320,6 +2320,7 @@ def build_recommendation(slots, data=None, exclude=None):
             #    「凡是上游加了标记、下游要用的字段，都得在这里加一行」。
             #    今天补了 pool_offers 的 url，忘了这层，所以前端一直拿不到。
             "url": o.get("url"),
+            "linkKind": ("jd" if "jd.com" in str(o.get("url") or "") else ("zol" if "zol.com.cn" in str(o.get("url") or "") else "")),
             "spec": o.get("spec"), "perf": o.get("perf"),
             "upgrade": o.get("upgrade"), "portable": o.get("portable"),
             "tag": o.get("tag"),

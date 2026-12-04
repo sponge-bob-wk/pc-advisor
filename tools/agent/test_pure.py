@@ -742,7 +742,7 @@ print("=" * 80)
 #    那个 url 确实在库里，所以"白名单校验"放它过去了，
 #    但用户点 MagicBook 的链接会打开 MateBook，比没链接更糟。
 _MB = "https://item.jd.com/100377405028.html"   # 拯救者 Y9000P 2026
-_MG = "https://detail.zol.com.cn/2168/2168160/param.shtml"  # MagicBook Pro
+_MG = "https://detail.zol.com.cn/notebook/index2168160.shtml"  # MagicBook Pro（2026-12-04 参数页→详情页）
 # 🔴 2026-12-03：原来用长名字「（i5-13420H/16G/1T，店铺预装 Win 未激活）」，
 #    池子扩到 208 台后这个写法精确匹配不到，改用库里真实存在的名字。
 _ok = AP._clean_urls("[拯救者 Y9000P 2026](%s)" % _MB)
@@ -758,7 +758,7 @@ print("=" * 80)
 print("五、链接加工：只修形态，不改模型的话")
 print("=" * 80)
 
-_U = "https://detail.zol.com.cn/2175/2175978/param.shtml"
+_U = "https://detail.zol.com.cn/notebook/index2175978.shtml"
 _d = AP.linkify("1. [小新Pro14](%s) ¥7999 [%s](%s)" % (_U, _U, _U))
 ck("重复的同名链接被去掉", _d.count(_U) == 1, "出现 %d 次" % _d.count(_U))
 ck("残链被剪掉", AP.linkify("清单 [名字](https://item.jd.com/100") == "清单")

@@ -8828,7 +8828,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:27",
-   "url": "https://detail.zol.com.cn/2164/2164759/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2164759.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -8991,7 +8991,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 5060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2128664",
@@ -9059,7 +9061,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:27",
-   "url": "https://detail.zol.com.cn/2128/2128664/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2128664.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -9203,7 +9205,9 @@
    "bodyLengthMm": 357.5,
    "bodyWidthMm": 269.0,
    "brightness": 500,
-   "dGPU": "支持"
+   "dGPU": "支持",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2139965",
@@ -9268,7 +9272,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:27",
-   "url": "https://detail.zol.com.cn/2139/2139965/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2139965.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -9403,7 +9407,9 @@
    "bodyLengthMm": 269.0,
    "bodyWidthMm": 354.0,
    "brightness": 400,
-   "dGPU": "支持"
+   "dGPU": "支持",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2181914",
@@ -9457,7 +9463,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:27",
-   "url": "https://detail.zol.com.cn/2181/2181914/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2181914.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -9575,7 +9581,9 @@
    "touchpad": "力度触控板",
    "bodyLengthMm": 355.5,
    "bodyWidthMm": 244.2,
-   "brightness": 1000
+   "brightness": 1000,
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2165921",
@@ -9639,7 +9647,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:27",
-   "url": "https://detail.zol.com.cn/2165/2165921/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2165921.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -9776,7 +9784,9 @@
    "touchpad": "HP Imagepad 支持多点触控手势",
    "bodyLengthMm": 313.5,
    "bodyWidthMm": 221.4,
-   "brightness": 500
+   "brightness": 500,
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2164280",
@@ -9844,7 +9854,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:27",
-   "url": "https://detail.zol.com.cn/2164/2164280/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2164280.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -9984,7 +9994,9 @@
    "brightness": 400,
    "dGPU": "支持",
    "priceSuspect": true,
-   "priceSuspectWhy": "同型号同CPU，存储更大反而更便宜（512G ¥11799 vs 1024G ¥8900）；两条价格来源可能不同，建议核实"
+   "priceSuspectWhy": "同型号同CPU，存储更大反而更便宜（512G ¥11799 vs 1024G ¥8900）；两条价格来源可能不同，建议核实",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2164279",
@@ -10052,7 +10064,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:27",
-   "url": "https://detail.zol.com.cn/2164/2164279/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2164279.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -10197,7 +10209,9 @@
    "brightness": 400,
    "dGPU": "支持",
    "priceSuspect": true,
-   "priceSuspectWhy": "同型号同CPU，存储更大反而更便宜（512G ¥11799 vs 1024G ¥8900）；两条价格来源可能不同，建议核实"
+   "priceSuspectWhy": "同型号同CPU，存储更大反而更便宜（512G ¥11799 vs 1024G ¥8900）；两条价格来源可能不同，建议核实",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2127515",
@@ -10266,7 +10280,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:27",
-   "url": "https://detail.zol.com.cn/2127/2127515/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2127515.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -10420,7 +10434,9 @@
    "refreshHz": "240Hz",
    "gpuModel": "NVIDIA GeForce RTX5070",
    "vramGB": "8GB显示流畅",
-   "ramGB": "32GB（16GB×2）极速运行"
+   "ramGB": "32GB（16GB×2）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2137389",
@@ -10484,7 +10500,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:27",
-   "url": "https://detail.zol.com.cn/2137/2137389/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2137389.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -10615,7 +10631,9 @@
    "refreshHz": "180Hz",
    "gpuModel": "NVIDIA GeForce RTX5050",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2159315",
@@ -10669,7 +10687,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:27",
-   "url": "https://detail.zol.com.cn/2159/2159315/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2159315.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -10816,7 +10834,9 @@
    "panel": "Liquid视网膜显示屏",
    "gpuModel": "5核图形处理器",
    "vramGB": "共享内存容量 略显吃力",
-   "ramGB": "8GB"
+   "ramGB": "8GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2168160",
@@ -10880,7 +10900,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2168/2168160/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2168160.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -11052,7 +11072,9 @@
    "panel": "OLED",
    "gpuModel": "Intel Arc 130T GPU",
    "vramGB": "共享内存容量 略显吃力",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2121879",
@@ -11116,7 +11138,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2121/2121879/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2121879.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -11286,7 +11308,9 @@
    "panel": "OLED",
    "gpuModel": "Intel Arc 130T GPU",
    "vramGB": "共享内存容量 略显吃力",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2173486",
@@ -11349,7 +11373,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2173/2173486/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2173486.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -11502,7 +11526,9 @@
    "bodyLengthMm": 200.7,
    "bodyWidthMm": 296.9,
    "brightness": 500,
-   "cooling": "双风扇设计"
+   "cooling": "双风扇设计",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2165374",
@@ -11565,7 +11591,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2165/2165374/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2165374.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -11708,7 +11734,9 @@
    "touchpad": "120mm加大触控板",
    "bodyLengthMm": 312.5,
    "bodyWidthMm": 215.8,
-   "brightness": 500
+   "brightness": 500,
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2165373",
@@ -11771,7 +11799,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2165/2165373/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2165373.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -11913,7 +11941,9 @@
    "touchpad": "120mm加大触控板",
    "bodyLengthMm": 312.5,
    "bodyWidthMm": 215.8,
-   "brightness": 500
+   "brightness": 500,
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2165372",
@@ -11976,7 +12006,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2165/2165372/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2165372.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -12118,7 +12148,9 @@
    "touchpad": "120mm加大触控板",
    "bodyLengthMm": 312.5,
    "bodyWidthMm": 215.8,
-   "brightness": 500
+   "brightness": 500,
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2137401",
@@ -12186,7 +12218,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2137/2137401/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2137401.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -12330,7 +12362,9 @@
    "panel": "猎光电竞屏",
    "gpuModel": "NVIDIA GeForce RTX5060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2128706",
@@ -12394,7 +12428,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2128/2128706/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2128706.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -12523,7 +12557,9 @@
    "refreshHz": "240Hz",
    "gpuModel": "NVIDIA GeForce RTX5060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB（16GB×1）极速运行"
+   "ramGB": "16GB（16GB×1）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1370180",
@@ -12592,7 +12628,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/1370/1370180/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1370180.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": null,
@@ -12771,7 +12807,9 @@
    "panel": "IPS屏",
    "gpuModel": "NVIDIA GeForce RTX 3060",
    "vramGB": "6GB显示流畅",
-   "ramGB": "16GB（8GB×2）极速运行"
+   "ramGB": "16GB（8GB×2）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2168787",
@@ -12833,7 +12871,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2168/2168787/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2168787.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -12970,7 +13008,9 @@
    "bodyLengthMm": 236.0,
    "bodyWidthMm": 339.3,
    "brightness": 400,
-   "catBackfilled": "2026-11-29 体检补"
+   "catBackfilled": "2026-11-29 体检补",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2165482",
@@ -13038,7 +13078,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2165/2165482/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2165482.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -13179,7 +13219,9 @@
    "bodyLengthMm": 357.5,
    "bodyWidthMm": 269.0,
    "brightness": 500,
-   "dGPU": "支持"
+   "dGPU": "支持",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2165481",
@@ -13245,7 +13287,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2165/2165481/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2165481.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -13388,7 +13430,9 @@
    "bodyLengthMm": 357.5,
    "bodyWidthMm": 269.0,
    "brightness": 500,
-   "dGPU": "支持"
+   "dGPU": "支持",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2165480",
@@ -13456,7 +13500,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2165/2165480/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2165480.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -13601,7 +13645,9 @@
    "bodyWidthMm": 269.0,
    "brightness": 500,
    "cooling": "酷凉风暴Pro散热技术",
-   "dGPU": "支持"
+   "dGPU": "支持",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2165479",
@@ -13669,7 +13715,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2165/2165479/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2165479.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -13811,7 +13857,9 @@
    "bodyLengthMm": 357.5,
    "bodyWidthMm": 269.0,
    "brightness": 500,
-   "dGPU": "支持"
+   "dGPU": "支持",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2173891",
@@ -13860,7 +13908,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2173/2173891/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2173891.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -13992,7 +14040,9 @@
    "touchpad": "HUAWEI Free Touch触控板，支持5点触控，支持触控板手写笔手写",
    "bodyLengthMm": 310.8,
    "bodyWidthMm": 220.8,
-   "brightness": 600
+   "brightness": 600,
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2167818",
@@ -14059,7 +14109,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2167/2167818/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2167818.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -14203,7 +14253,9 @@
    "bodyWidthMm": 275.9,
    "brightness": 500,
    "cooling": "第二代乾坤Pro散热系统",
-   "dGPU": "支持"
+   "dGPU": "支持",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2138630",
@@ -14271,7 +14323,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2138/2138630/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2138630.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -14415,7 +14467,9 @@
    "refreshHz": "120Hz",
    "gpuModel": "AMD Radeon 780M",
    "vramGB": "共享内存容量 略显吃力",
-   "ramGB": "32GB（16GB×2）极速运行"
+   "ramGB": "32GB（16GB×2）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2137419",
@@ -14484,7 +14538,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2137/2137419/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2137419.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -14643,7 +14697,9 @@
    "panel": "专业超竞屏",
    "gpuModel": "NVIDIA GeForce RTX5070",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB（16GB×1）极速运行"
+   "ramGB": "16GB（16GB×1）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2137418",
@@ -14712,7 +14768,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2137/2137418/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2137418.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -14871,7 +14927,9 @@
    "panel": "专业超竞屏",
    "gpuModel": "NVIDIA GeForce RTX5060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB（16GB×1）极速运行"
+   "ramGB": "16GB（16GB×1）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2137417",
@@ -14940,7 +14998,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2137/2137417/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2137417.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -15101,7 +15159,9 @@
    "panel": "专业超竞屏",
    "gpuModel": "NVIDIA GeForce RTX5050",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB（16GB×1）极速运行"
+   "ramGB": "16GB（16GB×1）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2137416",
@@ -15170,7 +15230,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2137/2137416/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2137416.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -15329,7 +15389,9 @@
    "panel": "专业超竞屏",
    "gpuModel": "NVIDIA GeForce RTX5060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB（16GB×1）极速运行"
+   "ramGB": "16GB（16GB×1）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1295682",
@@ -15396,7 +15458,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/1295/1295682/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1295682.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -15554,7 +15616,9 @@
    "resolution": "1920x1080全高清屏",
    "gpuModel": "AMD Radeon RX 640",
    "vramGB": "2GB略显吃力",
-   "ramGB": "8GB（8GB×1）"
+   "ramGB": "8GB（8GB×1）",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1289748",
@@ -15621,7 +15685,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/1289/1289748/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1289748.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": null,
@@ -15751,7 +15815,9 @@
    "shellMaterial": "金属材质",
    "shellColor": "颜色：灰色",
    "brightness": 300,
-   "cooling": "双风扇散热，牛角式热管"
+   "cooling": "双风扇散热，牛角式热管",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2127545",
@@ -15819,7 +15885,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2127/2127545/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2127545.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -15979,7 +16045,9 @@
    "bodyWidthMm": 364.4,
    "brightness": 1100,
    "cooling": "乾坤 Ultra 散热系统 2.0，全区 Vapor Chamber 真空液冷导热，搭配2颗猎鹰风扇+1颗内吹风扇",
-   "dGPU": "支持"
+   "dGPU": "支持",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2125908",
@@ -16047,7 +16115,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2125/2125908/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2125908.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -16208,7 +16276,9 @@
    "bodyWidthMm": 364.4,
    "brightness": 1100,
    "cooling": "乾坤 Ultra 散热系统 2.0，全区 Vapor Chamber 真空液冷导热，搭配2颗猎鹰风扇+1颗内吹风扇",
-   "dGPU": "支持"
+   "dGPU": "支持",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2167081",
@@ -16272,7 +16342,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2167/2167081/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2167081.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -16406,7 +16476,9 @@
    "bodyLengthMm": 269.0,
    "bodyWidthMm": 354.0,
    "brightness": 400,
-   "dGPU": "支持"
+   "dGPU": "支持",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2120369",
@@ -16467,7 +16539,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2120/2120369/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2120369.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -16591,7 +16663,9 @@
    "sizeInch": "14英寸14游戏、便捷",
    "resolution": "2880x1800",
    "refreshHz": "120Hz",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2175978",
@@ -16658,7 +16732,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2175/2175978/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2175978.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -16831,7 +16905,9 @@
    "panel": "OLED",
    "gpuModel": "AMD Radeon 780M",
    "vramGB": "共享内存容量 略显吃力",
-   "ramGB": "24GB"
+   "ramGB": "24GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2175977",
@@ -16898,7 +16974,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2175/2175977/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2175977.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -17071,7 +17147,9 @@
    "panel": "OLED",
    "gpuModel": "AMD Radeon 780M",
    "vramGB": "共享内存容量 略显吃力",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2154434",
@@ -17133,7 +17211,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2154/2154434/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2154434.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -17265,7 +17343,9 @@
    "bodyLengthMm": 354.2,
    "bodyWidthMm": 250.2,
    "brightness": 1100,
-   "cooling": "双风扇+双热管"
+   "cooling": "双风扇+双热管",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2130961",
@@ -17327,7 +17407,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:28",
-   "url": "https://detail.zol.com.cn/2130/2130961/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2130961.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -17437,7 +17517,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX5070Ti",
    "vramGB": "12GB显示流畅",
-   "ramGB": "32GB极速运行"
+   "ramGB": "32GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2167677",
@@ -17507,7 +17589,7 @@
     "note": "ZOL 平台标价快照，不含国补/券，**不等于到手价**；net/final 仍缺"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2167/2167677/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2167677.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": null,
@@ -17683,7 +17765,9 @@
    "panel": "超竞屏3D",
    "gpuModel": "NVIDIA GeForce RTX5090",
    "vramGB": "24GB显示流畅",
-   "ramGB": "192GB（48GB×4）极速运行"
+   "ramGB": "192GB（48GB×4）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2167676",
@@ -17752,7 +17836,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2167/2167676/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2167676.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -17929,7 +18013,9 @@
    "panel": "超竞屏3D",
    "gpuModel": "NVIDIA GeForce RTX5090",
    "vramGB": "24GB显示流畅",
-   "ramGB": "64GB（32GB×2）极速运行"
+   "ramGB": "64GB（32GB×2）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1577878",
@@ -17989,7 +18075,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/1577/1577878/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1577878.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -18134,7 +18220,9 @@
    "bodyLengthMm": 295.3,
    "bodyWidthMm": 199.0,
    "brightness": 400,
-   "cooling": "双风扇，双侧进风"
+   "cooling": "双风扇，双侧进风",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2161082",
@@ -18200,7 +18288,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2161/2161082/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2161082.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -18340,7 +18428,9 @@
    "panel": "OLED",
    "gpuModel": "Intel Arc B370 Graphics",
    "vramGB": "共享内存容量 略显吃力",
-   "ramGB": "32GB（16GB×2）"
+   "ramGB": "32GB（16GB×2）",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2164161",
@@ -18410,7 +18500,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2164/2164161/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2164161.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -18564,7 +18654,9 @@
    "panel": "IPS-Level窄边框电竞屏",
    "gpuModel": "NVIDIA GeForce RTX 5080",
    "vramGB": "16GB显示流畅",
-   "ramGB": "32GB（16GB×2）极速运行"
+   "ramGB": "32GB（16GB×2）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2171911",
@@ -18623,7 +18715,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2171/2171911/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2171911.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -18756,7 +18848,9 @@
    "gpuModel": "Qualcomm Adreno GPU",
    "vramGB": "共享内存容量 略显吃力",
    "ramGB": "16GB（16GB×1）",
-   "catBackfilled": "2026-11-29 体检补"
+   "catBackfilled": "2026-11-29 体检补",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2161087",
@@ -18825,7 +18919,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2161/2161087/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2161087.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": null,
@@ -18953,7 +19047,9 @@
    "refreshHz": "165Hz",
    "gpuModel": "NVIDIA GeForce RTX 5060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "32GB（16GB×2）"
+   "ramGB": "32GB（16GB×2）",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1284609",
@@ -19020,7 +19116,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/1284/1284609/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1284609.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": null,
@@ -19183,7 +19279,9 @@
    "resolution": "1920x1080全高清屏",
    "gpuModel": "AMD Radeon RX 550X",
    "vramGB": "2GB略显吃力",
-   "ramGB": "16GB"
+   "ramGB": "16GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2183328",
@@ -19243,7 +19341,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2183/2183328/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2183328.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -19381,7 +19479,9 @@
    "resolution": "2880x1800?",
    "panel": "LED",
    "vramGB": "共享内存容量略显吃力",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2183327",
@@ -19441,7 +19541,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2183/2183327/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2183327.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -19579,7 +19679,9 @@
    "resolution": "2880x1800?",
    "panel": "LED",
    "vramGB": "共享内存容量略显吃力",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2183326",
@@ -19639,7 +19741,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2183/2183326/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2183326.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -19777,7 +19879,9 @@
    "resolution": "2880x1800?",
    "panel": "LED",
    "vramGB": "共享内存容量略显吃力",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2183325",
@@ -19837,7 +19941,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2183/2183325/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2183325.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -19975,7 +20079,9 @@
    "resolution": "2880x1800?",
    "panel": "LED",
    "vramGB": "共享内存容量略显吃力",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2183324",
@@ -20035,7 +20141,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2183/2183324/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2183324.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -20173,7 +20279,9 @@
    "resolution": "2880x1800?",
    "panel": "LED",
    "vramGB": "共享内存容量略显吃力",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2183323",
@@ -20233,7 +20341,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2183/2183323/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2183323.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -20371,7 +20479,9 @@
    "resolution": "2880x1800?",
    "panel": "LED",
    "vramGB": "共享内存容量略显吃力",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2183322",
@@ -20431,7 +20541,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2183/2183322/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2183322.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -20569,7 +20679,9 @@
    "resolution": "2880x1800?",
    "panel": "LED",
    "vramGB": "共享内存容量略显吃力",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2183321",
@@ -20629,7 +20741,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2183/2183321/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2183321.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -20767,7 +20879,9 @@
    "resolution": "2880x1800?",
    "panel": "LED",
    "vramGB": "共享内存容量略显吃力",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2183320",
@@ -20827,7 +20941,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2183/2183320/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2183320.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -20965,7 +21079,9 @@
    "resolution": "2880x1800?",
    "panel": "LED",
    "vramGB": "共享内存容量略显吃力",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2183319",
@@ -21025,7 +21141,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2183/2183319/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2183319.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -21163,7 +21279,9 @@
    "resolution": "2880x1800?",
    "panel": "LED",
    "vramGB": "共享内存容量略显吃力",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1974280",
@@ -21222,7 +21340,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/1974/1974280/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1974280.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -21334,7 +21452,9 @@
    "screenTech": "莱茵TUV硬件级防蓝光认证，DC调光",
    "touchpad": "触摸板",
    "brightness": 350,
-   "cooling": "双风扇，双热管"
+   "cooling": "双风扇，双热管",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2129143",
@@ -21399,7 +21519,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2129/2129143/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2129143.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -21522,7 +21642,9 @@
    "shellMaterial": "全镁合金，亲肤喷漆",
    "shellColor": "银色，进风口/C面转轴边缘一体化设计，金属+硅胶脚垫",
    "screenTech": "TUV莱茵硬件低蓝光认证",
-   "brightness": 500
+   "brightness": 500,
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2122122",
@@ -21589,7 +21711,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:29",
-   "url": "https://detail.zol.com.cn/2122/2122122/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2122122.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -21759,7 +21881,9 @@
    "panel": "Mini LED",
    "gpuModel": "NVIDIA GeForce RTX5080",
    "vramGB": "16GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2164772",
@@ -21828,7 +21952,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2164/2164772/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2164772.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -21994,7 +22118,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 5060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1412659",
@@ -22057,7 +22183,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/1412/1412659/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1412659.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -22188,7 +22314,9 @@
    "bodyLengthMm": 357.0,
    "bodyWidthMm": 252.0,
    "brightness": 400,
-   "cooling": "双风扇，双热管，双出风口"
+   "cooling": "双风扇，双热管，双出风口",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2122121",
@@ -22250,7 +22378,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2122/2122121/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2122121.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -22399,7 +22527,9 @@
    "bodyWidthMm": 204.0,
    "brightness": 500,
    "cooling": "冰川散热架构2.0增强版",
-   "catBackfilled": "2026-11-29 体检补"
+   "catBackfilled": "2026-11-29 体检补",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2122120",
@@ -22461,7 +22591,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2122/2122120/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2122120.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -22610,7 +22740,9 @@
    "bodyWidthMm": 204.0,
    "brightness": 500,
    "cooling": "冰川散热架构2.0增强版",
-   "catBackfilled": "2026-11-29 体检补"
+   "catBackfilled": "2026-11-29 体检补",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2122119",
@@ -22672,7 +22804,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2122/2122119/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2122119.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -22820,7 +22952,9 @@
    "bodyWidthMm": 204.0,
    "brightness": 500,
    "cooling": "冰川散热架构2.0增强版",
-   "catBackfilled": "2026-11-29 体检补"
+   "catBackfilled": "2026-11-29 体检补",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1313463",
@@ -22880,7 +23014,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/1313/1313463/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1313463.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -23020,7 +23154,9 @@
    "resolution": "1920x1080全高清屏",
    "panel": "IPS屏",
    "vramGB": "共享内存容量略显吃力",
-   "ramGB": "8GB"
+   "ramGB": "8GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1396293",
@@ -23087,7 +23223,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/1396/1396293/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1396293.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -23230,7 +23366,9 @@
    "bodyWidthMm": 262.4,
    "brightness": 300,
    "cooling": "双风扇，五热管，四出风口",
-   "dGPU": "支持"
+   "dGPU": "支持",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2122626",
@@ -23285,7 +23423,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2122/2122626/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2122626.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -23419,7 +23557,9 @@
    "panel": "Liquid视网膜显示屏",
    "gpuModel": "8核图形处理器",
    "vramGB": "共享内存容量 略显吃力",
-   "ramGB": "16GB"
+   "ramGB": "16GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1322032",
@@ -23486,7 +23626,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/1322/1322032/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1322032.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": null,
@@ -23646,7 +23786,9 @@
    "resolution": "1920x1080全高清屏",
    "gpuModel": "NVIDIA GeForce GTX 1650",
    "vramGB": "4GB正常",
-   "ramGB": "16GB（8GB×2）极速运行"
+   "ramGB": "16GB（8GB×2）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1313461",
@@ -23712,7 +23854,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/1313/1313461/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1313461.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -23848,7 +23990,9 @@
    "resolution": "3840x2160",
    "gpuModel": "NVIDIA GeForce MX330",
    "vramGB": "2GB略显吃力",
-   "ramGB": "8GB"
+   "ramGB": "8GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1357313",
@@ -23914,7 +24058,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/1357/1357313/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1357313.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -24067,7 +24211,9 @@
    "bodyLengthMm": 360.0,
    "bodyWidthMm": 264.0,
    "brightness": 500,
-   "cooling": "双风扇，10mm主热管，4出风口，多区进风，霜刃Pro散热系统3.0"
+   "cooling": "双风扇，10mm主热管，4出风口，多区进风，霜刃Pro散热系统3.0",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1339320",
@@ -24133,7 +24279,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/1339/1339320/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1339320.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -24301,7 +24447,9 @@
    "resolution": "1920x1080全高清屏",
    "gpuModel": "AMD Radeon RX625",
    "vramGB": "2GB略显吃力",
-   "ramGB": "8GB"
+   "ramGB": "8GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1982652",
@@ -24365,7 +24513,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/1982/1982652/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1982652.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -24496,7 +24644,9 @@
    "resolution": "2880*1800",
    "refreshHz": "120Hz",
    "gpuModel": "Xe Graphics eligible",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2128701",
@@ -24565,7 +24715,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2128/2128701/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2128701.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -24726,7 +24876,9 @@
    "panel": "OLED",
    "gpuModel": "NVIDIA GeForce RTX5060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "32GB（16GB×2）极速运行"
+   "ramGB": "32GB（16GB×2）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2127514",
@@ -24795,7 +24947,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2127/2127514/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2127514.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -24961,7 +25113,9 @@
    "panel": "OLED",
    "gpuModel": "NVIDIA GeForce RTX5070",
    "vramGB": "8GB显示流畅",
-   "ramGB": "32GB（16GB×2）极速运行"
+   "ramGB": "32GB（16GB×2）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2165377",
@@ -25024,7 +25178,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2165/2165377/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2165377.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -25169,7 +25323,9 @@
    "bodyLengthMm": 313.0,
    "bodyWidthMm": 217.3,
    "brightness": 500,
-   "cooling": "双风扇散热系统"
+   "cooling": "双风扇散热系统",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1371997",
@@ -25236,7 +25392,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/1371/1371997/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1371997.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": null,
@@ -25384,7 +25540,9 @@
    "bodyLengthMm": 360.0,
    "bodyWidthMm": 264.0,
    "brightness": 300,
-   "cooling": "双风扇，3热管（8mm），4出风口，多区进风，霜刃散热系统3.0"
+   "cooling": "双风扇，3热管（8mm），4出风口，多区进风，霜刃散热系统3.0",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2103849",
@@ -25441,7 +25599,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2103/2103849/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2103849.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -25570,7 +25728,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "32GB极速运行"
+   "ramGB": "32GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2103848",
@@ -25627,7 +25787,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2103/2103848/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2103848.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -25756,7 +25916,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "32GB极速运行"
+   "ramGB": "32GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2103847",
@@ -25813,7 +25975,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2103/2103847/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2103847.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -25942,7 +26104,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2103846",
@@ -25999,7 +26163,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2103/2103846/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2103846.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -26128,7 +26292,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "32GB极速运行"
+   "ramGB": "32GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2103845",
@@ -26185,7 +26351,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2103/2103845/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2103845.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -26314,7 +26480,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "32GB极速运行"
+   "ramGB": "32GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2103844",
@@ -26371,7 +26539,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2103/2103844/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2103844.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -26500,7 +26668,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2103843",
@@ -26557,7 +26727,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2103/2103843/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2103843.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -26686,7 +26856,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4050",
    "vramGB": "6GB显示流畅",
-   "ramGB": "32GB极速运行"
+   "ramGB": "32GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2103842",
@@ -26743,7 +26915,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2103/2103842/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2103842.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -26872,7 +27044,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4050",
    "vramGB": "6GB显示流畅",
-   "ramGB": "32GB极速运行"
+   "ramGB": "32GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2103841",
@@ -26929,7 +27103,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2103/2103841/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2103841.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -27058,7 +27232,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4050",
    "vramGB": "6GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1974296",
@@ -27115,7 +27291,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/1974/1974296/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1974296.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -27244,7 +27420,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4050",
    "vramGB": "6GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2167227",
@@ -27303,7 +27481,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2167/2167227/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2167227.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -27425,7 +27603,9 @@
    "refreshHz": "120Hz",
    "gpuModel": "Intel Arc 130V GPU",
    "vramGB": "共享内存容量 略显吃力",
-   "ramGB": "16GB"
+   "ramGB": "16GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2106505",
@@ -27491,7 +27671,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2106/2106505/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2106505.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -27602,7 +27782,9 @@
    "refreshHz": "165Hz",
    "gpuModel": "NVIDIA GeForce RTX 4070",
    "vramGB": "12GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2106504",
@@ -27668,7 +27850,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:30",
-   "url": "https://detail.zol.com.cn/2106/2106504/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2106504.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -27779,7 +27961,9 @@
    "refreshHz": "165Hz",
    "gpuModel": "NVIDIA GeForce RTX 4060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2106503",
@@ -27845,7 +28029,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2106/2106503/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2106503.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -27956,7 +28140,9 @@
    "refreshHz": "165Hz",
    "gpuModel": "NVIDIA GeForce RTX 4070",
    "vramGB": "12GB显示流畅",
-   "ramGB": "32GB极速运行"
+   "ramGB": "32GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2106502",
@@ -28022,7 +28208,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2106/2106502/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2106502.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -28133,7 +28319,9 @@
    "refreshHz": "165Hz",
    "gpuModel": "NVIDIA GeForce RTX 4060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "32GB极速运行"
+   "ramGB": "32GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2066357",
@@ -28199,7 +28387,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2066/2066357/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2066357.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -28310,7 +28498,9 @@
    "refreshHz": "165Hz",
    "gpuModel": "NVIDIA GeForce RTX 4060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1412507",
@@ -28373,7 +28563,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/1412/1412507/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1412507.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -28511,7 +28701,9 @@
    "bodyLengthMm": 313.0,
    "bodyWidthMm": 225.0,
    "brightness": 400,
-   "cooling": "双风扇，双热管，双出风口"
+   "cooling": "双风扇，双热管，双出风口",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2103827",
@@ -28577,7 +28769,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2103/2103827/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2103827.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -28721,7 +28913,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4050",
    "vramGB": "6GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2103826",
@@ -28787,7 +28981,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2103/2103826/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2103826.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -28934,7 +29128,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1990873",
@@ -28997,7 +29193,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/1990/1990873/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1990873.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -29139,7 +29335,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2160947",
@@ -29201,7 +29399,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2160/2160947/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2160947.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -29349,7 +29547,9 @@
    "touchpad": "触摸板，尺寸：139.65mm x 92.80mm",
    "bodyLengthMm": 316.8,
    "bodyWidthMm": 225.0,
-   "brightness": 500
+   "brightness": 500,
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2164168",
@@ -29415,7 +29615,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2164/2164168/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2164168.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -29562,7 +29762,9 @@
    "panel": "OLED",
    "gpuModel": "Intel Graphics",
    "vramGB": "共享内存容量 略显吃力",
-   "ramGB": "32GB"
+   "ramGB": "32GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1992889",
@@ -29619,7 +29821,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/1992/1992889/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1992889.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -29707,7 +29909,9 @@
    "resolution": "1920x1080全高清屏",
    "refreshHz": "120Hz",
    "vramGB": "共享内存容量 略显吃力",
-   "ramGB": "8GB"
+   "ramGB": "8GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2144203",
@@ -29772,7 +29976,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2144/2144203/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2144203.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -29918,7 +30122,9 @@
    "refreshHz": "60Hz",
    "gpuModel": "Intel UHD Graphics",
    "vramGB": "共享内存容量 略显吃力",
-   "ramGB": "24GB"
+   "ramGB": "24GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2164771",
@@ -29988,7 +30194,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2164/2164771/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2164771.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -30150,7 +30356,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 5060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2164770",
@@ -30220,7 +30428,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2164/2164770/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2164770.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -30382,7 +30590,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 5070",
    "vramGB": "12GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2164768",
@@ -30452,7 +30662,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2164/2164768/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2164768.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -30615,7 +30825,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 5050",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1473942",
@@ -30677,7 +30889,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/1473/1473942/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1473942.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -30819,7 +31031,9 @@
    "touchpad": "触摸板",
    "bodyLengthMm": 313.5,
    "bodyWidthMm": 224.2,
-   "brightness": 400
+   "brightness": 400,
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2175194",
@@ -30886,7 +31100,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2175/2175194/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2175194.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -31029,7 +31243,9 @@
    "panel": "IPS-Level窄边框电竞屏",
    "gpuModel": "NVIDIA GeForce RTX5060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2175193",
@@ -31096,7 +31312,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2175/2175193/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2175193.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -31242,7 +31458,9 @@
    "panel": "IPS-Level窄边框电竞屏",
    "gpuModel": "NVIDIA GeForce RTX5060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2165920",
@@ -31306,7 +31524,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2165/2165920/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2165920.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -31428,7 +31646,9 @@
    "touchpad": "大尺寸触控板",
    "bodyLengthMm": 357.8,
    "bodyWidthMm": 254.8,
-   "brightness": 500
+   "brightness": 500,
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2165919",
@@ -31492,7 +31712,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2165/2165919/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2165919.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -31612,7 +31832,9 @@
    "touchpad": "大尺寸触控板",
    "bodyLengthMm": 357.8,
    "bodyWidthMm": 254.8,
-   "brightness": 500
+   "brightness": 500,
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2165918",
@@ -31676,7 +31898,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2165/2165918/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2165918.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -31797,7 +32019,9 @@
    "touchpad": "大尺寸触控板",
    "bodyLengthMm": 357.8,
    "bodyWidthMm": 254.8,
-   "brightness": 500
+   "brightness": 500,
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1465620",
@@ -31863,7 +32087,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/1465/1465620/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1465620.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -32009,7 +32233,9 @@
    "bodyWidthMm": 251.9,
    "brightness": 250,
    "cooling": "双风扇（Arc Flow绝生风扇，84叶片），5热管，四出风口",
-   "dGPU": "支持"
+   "dGPU": "支持",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1842754",
@@ -32074,7 +32300,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/1842/1842754/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1842754.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -32231,7 +32457,9 @@
    "refreshHz": "240Hz",
    "gpuModel": "NVIDIA Geforce RTX4060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2167141",
@@ -32296,7 +32524,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:31",
-   "url": "https://detail.zol.com.cn/2167/2167141/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2167141.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -32443,7 +32671,9 @@
    "panel": "OLED",
    "gpuModel": "NVIDIA GeForce RTX5060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB（16GB×1）极速运行"
+   "ramGB": "16GB（16GB×1）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2142787",
@@ -32511,7 +32741,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/2142/2142787/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2142787.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -32680,7 +32910,9 @@
    "vramGB": "8GB显示流畅",
    "ramGB": "32GB（16GB×2）极速运行",
    "priceSuspect": true,
-   "priceSuspectWhy": "同型号同CPU，内存更大反而更便宜（16G ¥21999 vs 32G ¥14999）；两条价格来源可能不同，建议核实"
+   "priceSuspectWhy": "同型号同CPU，内存更大反而更便宜（16G ¥21999 vs 32G ¥14999）；两条价格来源可能不同，建议核实",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2142786",
@@ -32747,7 +32979,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/2142/2142786/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2142786.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -32913,7 +33145,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX5070",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2142785",
@@ -32980,7 +33214,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/2142/2142785/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2142785.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -33146,7 +33380,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX5060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2142784",
@@ -33213,7 +33449,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/2142/2142784/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2142784.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -33379,7 +33615,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX5070Ti",
    "vramGB": "12GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2122134",
@@ -33446,7 +33684,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/2122/2122134/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2122134.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -33618,7 +33856,9 @@
    "vramGB": "16GB显示流畅",
    "ramGB": "16GB极速运行",
    "priceSuspect": true,
-   "priceSuspectWhy": "同型号同CPU，内存更大反而更便宜（16G ¥21999 vs 32G ¥14999）；两条价格来源可能不同，建议核实"
+   "priceSuspectWhy": "同型号同CPU，内存更大反而更便宜（16G ¥21999 vs 32G ¥14999）；两条价格来源可能不同，建议核实",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2173892",
@@ -33900,7 +34140,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/1249/1249820/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1249820.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": null,
@@ -34060,7 +34300,9 @@
    "refreshHz": "144Hz",
    "gpuModel": "NVIDIA GeForce RTX 2070 Max-Q",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2103835",
@@ -34117,7 +34359,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/2103/2103835/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2103835.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -34254,7 +34496,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4090",
    "vramGB": "24GB显示流畅",
-   "ramGB": "32GB极速运行"
+   "ramGB": "32GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2103834",
@@ -34311,7 +34555,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/2103/2103834/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2103834.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -34448,7 +34692,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4070",
    "vramGB": "12GB显示流畅",
-   "ramGB": "32GB极速运行"
+   "ramGB": "32GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2103833",
@@ -34505,7 +34751,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/2103/2103833/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2103833.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -34642,7 +34888,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "32GB极速运行"
+   "ramGB": "32GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1974294",
@@ -34699,7 +34947,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/1974/1974294/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1974294.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -34836,7 +35084,9 @@
    "panel": "IPS",
    "gpuModel": "NVIDIA GeForce RTX 4060",
    "vramGB": "8GB显示流畅",
-   "ramGB": "16GB极速运行"
+   "ramGB": "16GB极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1334027",
@@ -34905,7 +35155,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/1334/1334027/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1334027.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": null,
@@ -35059,7 +35309,9 @@
    "bodyLengthMm": 369.7,
    "bodyWidthMm": 253.0,
    "brightness": 300,
-   "cooling": "双风扇，三热管，四出风口，风扇除尘通道，升降式风谷设计（升降式风谷散热系统）"
+   "cooling": "双风扇，三热管，四出风口，风扇除尘通道，升降式风谷设计（升降式风谷散热系统）",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1398668",
@@ -35122,7 +35374,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/1398/1398668/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1398668.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -35272,7 +35524,9 @@
    "bodyWidthMm": 272.1,
    "brightness": 300,
    "cooling": "双风扇（106片），四出风口",
-   "dGPU": "支持"
+   "dGPU": "支持",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1992944",
@@ -35337,7 +35591,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/1992/1992944/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1992944.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": null,
@@ -35482,7 +35736,9 @@
    "panel": "IPS",
    "gpuModel": "Intel Iris Xe Graphics",
    "vramGB": "共享内存容量略显吃力",
-   "ramGB": "16GB"
+   "ramGB": "16GB",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2167298",
@@ -35546,7 +35802,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/2167/2167298/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2167298.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -35682,7 +35938,9 @@
    "brightness": 400,
    "cooling": "华硕冰锋散热技术",
    "priceSuspect": true,
-   "priceSuspectWhy": "同型号同CPU，内存更大反而更便宜（16G ¥6999 vs 32G ¥6199）；两条价格来源可能不同，建议核实"
+   "priceSuspectWhy": "同型号同CPU，内存更大反而更便宜（16G ¥6999 vs 32G ¥6199）；两条价格来源可能不同，建议核实",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2167297",
@@ -35746,7 +36004,7 @@
     "note": "平台标价快照，不含国补/券，不等于到手价"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/2167/2167297/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2167297.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -35885,7 +36143,9 @@
    "brightness": 400,
    "cooling": "华硕冰锋散热技术",
    "priceSuspect": true,
-   "priceSuspectWhy": "同型号同CPU，内存更大反而更便宜（16G ¥6999 vs 32G ¥6199）；两条价格来源可能不同，建议核实"
+   "priceSuspectWhy": "同型号同CPU，内存更大反而更便宜（16G ¥6999 vs 32G ¥6199）；两条价格来源可能不同，建议核实",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1363649",
@@ -35951,7 +36211,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/1363/1363649/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1363649.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -36097,7 +36357,9 @@
    "bodyWidthMm": 226.3,
    "brightness": 600,
    "cooling": "双风扇，双热管",
-   "dGPU": "不支持"
+   "dGPU": "不支持",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1249925",
@@ -36159,7 +36421,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/1249/1249925/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1249925.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": null,
@@ -36301,7 +36563,9 @@
    "refreshHz": "144Hz",
    "gpuModel": "NVIDIA GeForce RTX 2080",
    "vramGB": "8GB显示流畅",
-   "ramGB": "32GB（16GB×2）极速运行"
+   "ramGB": "32GB（16GB×2）极速运行",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-2104505",
@@ -36362,7 +36626,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/2104/2104505/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index2104505.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -36492,7 +36756,9 @@
    "bodyLengthMm": 221.9,
    "bodyWidthMm": 310.5,
    "brightness": 600,
-   "cooling": "双风扇，双散热"
+   "cooling": "双风扇，双散热",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   },
   {
    "id": "zol-1982184",
@@ -36554,7 +36820,7 @@
     "note": "ZOL 参考报价，非到手价。net/final 需京东商品页直读，本轮未取得。平台快照见 priceSnapshots。"
    },
    "priceCapturedAt": "2026-11-16 08:32",
-   "url": "https://detail.zol.com.cn/1982/1982184/param.shtml",
+   "url": "https://detail.zol.com.cn/notebook/index1982184.shtml",
    "dataFrom": {
     "spec": "zol",
     "price": "zol",
@@ -36687,7 +36953,9 @@
    "bodyLengthMm": 221.9,
    "bodyWidthMm": 310.5,
    "brightness": 600,
-   "cooling": "双风扇，双散热"
+   "cooling": "双风扇，双散热",
+   "urlSource": "zol-detail",
+   "linkNote": "ZOL 详情页（含报价/评价），无京东购买链接"
   }
  ],
  "_archived": [
