@@ -105,12 +105,14 @@ def slim_result(r):
     #    cards 里每台都有 name/price/url/spec/pro/con，
     #    前端可以直接渲染成卡片、列表、移动端布局，不用管 markdown。
     #    这些字段**全部由代码填**（模型只负责挑第几台）。
-    if r.get("cards"):
-        out["cards"] = r["cards"]
+    # 🔴 2026-12-05：**cards / pcBuilds 永远返回数组，哪怕为空。**
+    #    原来只在有值时投影，空结果时字段直接不存在，
+    #    前端要写 `d.cards && d.cards.length` 才安全。
+    #    统一返回空数组，前端可以放心用 `d.cards.length`。
+    out["cards"] = r.get("cards") or []
     # 🔴 2026-12-03：台式机装机单（build_pc 生成）也投影出去。
     #    前端拿到 parts/total 就能渲染成表格 —— 不然只有一大段纯文字。
-    if r.get("pcBuilds"):
-        out["pcBuilds"] = r["pcBuilds"]
+    out["pcBuilds"] = r.get("pcBuilds") or []
     # 🔴🔴 2026-11-27 修：**known 必须投影出去**。
     #    没投影的话前端拿不到累积状态，下一轮 POST 回来 known=null，
     #    多轮上下文全丢。实测序列：
