@@ -1578,6 +1578,7 @@ def to_card(o):
         "buyUrlKind": o.get("buyUrlKind") or "",
         "spec": _short_spec(o.get("spec"), 60),
         # 2026-12-04：补硬参数，让模型能回答「续航怎么样」
+        "brand": o.get("brand") or "",
         "batteryWh": o.get("batteryWh"),
         "weightKg": core.effective_weight(o),
         "cat": CAT_CN.get(o.get("cat") or "", o.get("cat") or ""),

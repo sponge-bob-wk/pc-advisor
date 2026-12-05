@@ -15,6 +15,7 @@
 · 只打印失败项 + 汇总
 """
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -23,8 +24,9 @@ from collections import Counter
 sys.stdout.reconfigure(encoding="utf-8")
 
 B = "http://127.0.0.1:7860/api/chat"
-QS = json.load(open(r"E:\电脑涨价分析\data\real_questions.json",
-                    encoding="utf-8"))
+_SRC = os.environ.get(
+    "WB_QUESTIONS", r"E:\电脑涨价分析\data\real_questions.json")
+QS = json.load(open(_SRC, encoding="utf-8"))
 
 BAD_WORDS = ("调用失败", "模型失败", "Traceback", "None", "null",
              "undefined", "系统错误", "内部错误")
