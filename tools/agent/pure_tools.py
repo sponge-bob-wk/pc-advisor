@@ -877,8 +877,19 @@ def t_stats(field, keyword=None):
     if field == "gpu":
         c = Counter(AP.norm_gpu(o.get("gpuModel")) for o in pool)
         c.pop("", None)
-        return _tail("共 %d 台，显卡分布：%s" % (
-            len(pool), "、".join("%s %d 台" % (k, v) for k, v in c.most_common(15))))
+        # 🔴 2026-12-05：**必须先说清独显/核显各多少台。**
+        #    原来只写「共 204 台，显卡分布：...」，
+        #    用户问「几台独显」时模型会把 204 当成独显数（实际 99 台）。
+        _dg = sum(1 for o in pool if o.get("gpuKind") == "discrete")
+        _ig = sum(1 for o in pool if o.get("gpuKind") == "integrated")
+        _unk = len(pool) - _dg - _ig
+        _head = "共 %d 台，其中独显 %d 台、核显 %d 台" % (
+            len(pool), _dg, _ig)
+        if _unk:
+            _head += "、未标注 %d 台" % _unk
+        return _tail("%s；显卡型号分布：%s" % (
+            _head, "、".join("%s %d 台" % (k, v)
+                            for k, v in c.most_common(12))))
     if field == "cpu":
         c = Counter(str(o.get("chip") or "").strip() for o in pool)
         c.pop("", None)
