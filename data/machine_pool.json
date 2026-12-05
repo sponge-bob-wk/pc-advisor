@@ -7703,21 +7703,25 @@
    "brand": "雷神",
    "cat": "gaming",
    "cpu": {
-    "model": "R7-7745HX",
-    "vendor": null,
-    "cores": 8,
+    "model": "i9HX",
+    "vendor": "Intel",
+    "cores": 24,
     "threads": null,
     "baseW": null,
     "maxW": null,
-    "coreSrc": "商品页"
+    "coreSrc": "商品页",
+    "verifiedByUser": true,
+    "oldModel": "R7-7745HX"
    },
    "ram": {
-    "gb": 32,
+    "gb": 16,
     "type": "DDR5",
     "config": null,
     "form": "sodimm",
     "slots": 2,
-    "maxGB": 64
+    "maxGB": 64,
+    "verifiedByUser": true,
+    "oldGB": 32
    },
    "storageGB": 1024,
    "gpu": {
@@ -7772,24 +7776,10 @@
    "shopName": "京东",
    "dataGaps": [
     "throttle",
-    "价格 12599 高于所有已知报价，来源不明",
     "CPU/GPU/内存组合跨版本，见 conflict"
    ],
    "tgpBasis": "池内同型号众数（该卡 3/3 台为 115W）",
    "priceStatus": "pending_jd_verify",
-   "conflict": {
-    "type": "跨 SKU 混合配置",
-    "detail": "库内记 R7-7745HX + RTX5070 + 32G。但雷神官网 12 个版本里没有这个组合：R7-7745HX-RTX5070 只有 16G 版（¥8499），32G 只出现在 i9-13900HX-RTX5060 版（京东自营 pid 100253916480）。当前记录是 CPU+显卡取自 R7 版、内存取自 32G 版，物理上不存在。",
-    "impact": "ram.gb=32 是三维建筑工业组的硬门槛；若真实为 16G，该机在该组会从「够用」翻成「不够」",
-    "options": [
-     "A 改记为 i9-13900HX / RTX5060 / 32G（京东自营在售，官网 item/1849 佐证，能买到）——需补 i9-13900HX 跑分",
-     "B 改记为 R7-7745HX / RTX5070 / 16G（官网在售版本，¥8499）——内存降级影响判定",
-     "C 改记为 R7-7745HX / RTX5070 / 32G / 2T（京东第三方『定制』版 ¥13397，数码笔记本专营店，非自营）——配置成立但价格与渠道偏离库内口径",
-     "D 拆成两条独立记录——池子 71 → 72 台，需重跑覆盖率"
-    ],
-    "recommended": "A",
-    "note": "本 patch 只补不冲突的字段（ports/battery/weight/screen/ram.slots/efficiency），CPU/GPU/ram.gb/price 一律不动，等用户选完方案再改。官网 item/1800.html 属性表再次直接确认 R7-7745HX-RTX5070 版『原机内存：16G』，16G 是官方原装口径"
-   },
    "evidence": {
     "portsSpec": "主来源：雷神官网 www.thunderobot.com/item/1800.html（属性表：本地网络 2.5Gbps、屏幕 240Hz 100% DCI-P3、裸机 2.5Kg、原机内存 16G）+ 雷神官方渲染图接口标注（经 IT之家 ithome.com/0/873/257.htm 稿件呈现的官方物料）；交叉：什么值得买 wiki.smzdm.com/p/xz0ozzj/canshu、京东第三方定制版参数页",
     "portsSpecQuote": "官方渲染图标注：左侧 USB-C 3.2Gen2（10Gbps+DP+PD100W）、USB-A 3.2Gen1（5Gbps）、3.5mm 音频、RJ-45 网口（2.5G）；右侧 2×USB-A 3.2Gen1（5Gbps）；后侧 USB-C 3.2Gen2（10Gbps+PD100W&140W 私有协议）、DC 电源口、Mini DP、HDMI 2.1（48Gbps）、安全锁孔；80Wh 电池。官网属性表：「本地网络：2.5Gbps」「电池功率：250W（实为适配器功率）」「能效等级：一级」",
@@ -7828,7 +7818,12 @@
    "ssdGB": 1024,
    "screenSize": 16,
    "refreshHz": 240,
-   "verified": "用户核对（原记 R7-7745HX/32G/RTX5070/¥12599，实际不符）"
+   "verified": "用户核对（原记 R7-7745HX/32G/RTX5070/¥12599，实际不符）",
+   "conflictResolved": {
+    "was": "{'type': '跨 SKU 混合配置', 'detail': '库内记 R7-7745HX + RTX5070 + 32G。但雷神官网 12 个版本里没有这个组合：R7-7745HX-RTX5070 只有 16G 版（¥8499），32G 只出现在 i9-13900HX-RTX5060 版（京东自营 pid 100253916480）。当前记录是 CPU+显卡取自 R7 版、内存取自 32G ",
+    "resolvedBy": "用户核对（2026-12-04）",
+    "actual": "i9HX / 16G / 1T / RTX5060 / 240Hz / ¥18199"
+   }
   },
   {
    "id": "add-omen-pro15-jd",

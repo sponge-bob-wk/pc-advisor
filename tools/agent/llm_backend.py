@@ -252,12 +252,44 @@ def _call_bailian(msgs, tools, npred):
         body["tool_choice"] = "auto"
 
     d = json.dumps(body, ensure_ascii=False).encode("utf-8")
-    req = urllib.request.Request(
-        BAILIAN_URL + "/chat/completions", data=d,
-        headers={"Content-Type": "application/json; charset=utf-8",
-                 "Authorization": "Bearer " + BAILIAN_KEY})
-    with urllib.request.urlopen(req, timeout=BAILIAN_TIMEOUT) as r:
-        o = json.loads(r.read().decode("utf-8"))
+
+    # 🔴 2026-12-05：**429 自动重试。**
+    #    全量测试（3299 条连发）时实测出现 15 次 HTTP 429 Too Many Requests，
+    #    原来没有重试直接失败。答辩时多评委同时试也可能触发。
+    #    429（限流）和 5xx（服务端临时故障）都重试，指数退避。
+    _o = None
+    _last_err = None
+    for _attempt in range(4):          # 1 次原始 + 3 次重试
+        req = urllib.request.Request(
+            BAILIAN_URL + "/chat/completions", data=d,
+            headers={"Content-Type": "application/json; charset=utf-8",
+                     "Authorization": "Bearer " + BAILIAN_KEY})
+        try:
+            with urllib.request.urlopen(req, timeout=BAILIAN_TIMEOUT) as r:
+                _o = json.loads(r.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as e:
+            _last_err = e
+            # 只重试限流和服务端错误；401/400 这类重试也没用
+            if e.code not in (429, 500, 502, 503, 504) or _attempt >= 3:
+                raise
+            _wait = 1.5 * (2 ** _attempt)
+            try:
+                print("[llm_backend] HTTP %d，%.1f 秒后重试（第 %d 次）"
+                      % (e.code, _wait, _attempt + 1), flush=True)
+            except Exception:
+                pass
+            time.sleep(_wait)
+        except Exception as e:
+            _last_err = e
+            if _attempt >= 3:
+                raise
+            time.sleep(1.5 * (2 ** _attempt))
+
+    if _o is None:
+        raise _last_err or RuntimeError("百炼调用失败")
+
+    o = _o
 
     ch = (o.get("choices") or [{}])[0]
     msg = ch.get("message") or {}
