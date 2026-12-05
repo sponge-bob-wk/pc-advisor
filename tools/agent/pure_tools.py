@@ -221,43 +221,6 @@ TOOLS = [
 # 工具实现（纯数据，不猜意图）
 # ══════════════════════════════════════════════════════════════════
 
-def _fmt_one(o, with_review=False):
-    """一台机器 → 给模型看的一行（含链接）。"""
-    bits = [o.get("name") or ""]
-    if o.get("price"):
-        bits.append("¥%g" % o["price"])
-    if AP.CAT_CN.get(o.get("cat") or ""):
-        bits.append(AP.CAT_CN[o["cat"]])
-    if o.get("spec"):
-        bits.append(str(o["spec"])[:60])
-    # 2026-12-04：补模型需要的硬参数 —— 之前只有 spec 摘要，
-    # 用户问「续航怎么样」时模型答「库里查不到」，实际 91% 机型有电池容量。
-    _bw = o.get("batteryWh")
-    if _bw:
-        bits.append("电池%gWh" % _bw)
-    _w = core.effective_weight(o)
-    if _w:
-        bits.append("%gkg" % _w)
-    if o.get("url"):
-        bits.append(o["url"])
-    line = " | ".join(bits)
-    if with_review:
-        # 🔴 2026-12-03：走实时计算（core._fresh_notes），不读旧缓存 ——
-        #    缓存里有「未查到能效备案」等已废弃的条目。
-        dn = core._fresh_notes(o)
-        ps = [str(x.get("text")) for x in dn
-              if x.get("kind") == "pro" and x.get("text")]
-        cs = [str(x.get("text")) for x in dn
-              if x.get("kind") == "con" and x.get("text")]
-        if ps:
-            line += "\n    好处：" + "；".join(ps)[:160]
-        if cs:
-            line += "\n    短板：" + "；".join(cs)[:160]
-        if o.get("warrantyYears"):
-            line += "\n    质保：%s 年" % o["warrantyYears"]
-    return line
-
-
 def _parse_budget(v):
     """把模型可能传的预算写法归一成整数。解析不了返回 None。
 
